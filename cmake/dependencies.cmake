@@ -97,7 +97,7 @@ target_include_directories(gtest_main INTERFACE $<BUILD_INTERFACE:${CMAKE_HOME_D
 ###############################################################################
 # Google Benchmark
 ###############################################################################
-add_subdirectory(${CMAKE_SOURCE_DIR}/benchmark-v1.2.0)
+#add_subdirectory(${CMAKE_SOURCE_DIR}/benchmark-v1.2.0)
 
 
 ###############################################################################
