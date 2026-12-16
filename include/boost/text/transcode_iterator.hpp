@@ -2549,9 +2549,9 @@ namespace boost { namespace text {
         template<typename I, bool SupportReverse = is_bidi<I>>
         struct first_and_curr
         {
-            first_and_curr() = default;
-            first_and_curr(I curr) : curr{curr} {}
-            first_and_curr(const first_and_curr & other) = default;
+            constexpr first_and_curr() = default;
+            constexpr first_and_curr(I curr) : curr{curr} {}
+            constexpr first_and_curr(const first_and_curr & other) = default;
             template<
                 class I2
 #if !BOOST_TEXT_USE_CONCEPTS
@@ -2560,9 +2560,10 @@ namespace boost { namespace text {
 #endif
                 >
 #if BOOST_TEXT_USE_CONCEPTS // TODO
-            requires std::convertible_to<I2, I>
+                requires std::convertible_to<I2, I>
 #endif
-            first_and_curr(const first_and_curr<I2> & other) : curr{other.curr}
+            constexpr first_and_curr(const first_and_curr<I2> & other) :
+                curr{other.curr}
             {}
 
             I curr;
@@ -2570,9 +2571,10 @@ namespace boost { namespace text {
         template<typename I>
         struct first_and_curr<I, true>
         {
-            first_and_curr() = default;
-            first_and_curr(I first, I curr) : first{first}, curr{curr} {}
-            first_and_curr(const first_and_curr & other) = default;
+            constexpr first_and_curr() = default;
+            constexpr first_and_curr(I first, I curr) : first{first}, curr{curr}
+            {}
+            constexpr first_and_curr(const first_and_curr & other) = default;
             template<
                 class I2
 #if !BOOST_TEXT_USE_CONCEPTS
@@ -2581,9 +2583,9 @@ namespace boost { namespace text {
 #endif
                 >
 #if BOOST_TEXT_USE_CONCEPTS
-            requires std::convertible_to<I2, I>
+                requires std::convertible_to<I2, I>
 #endif
-            first_and_curr(const first_and_curr<I2> & other) :
+            constexpr first_and_curr(const first_and_curr<I2> & other) :
                 first{other.first}, curr{other.curr}
             {}
 
@@ -3188,7 +3190,7 @@ namespace boost { namespace text {
 #if BOOST_TEXT_USE_CONCEPTS
                 std::forward_iterator<I>
 #else
-            is_forward<I>
+                is_forward<I>
 #endif
             ) {
                 curr() = initial;
@@ -3239,7 +3241,7 @@ namespace boost { namespace text {
         constexpr I & curr() { return first_and_curr_.curr; }
         constexpr I curr() const { return first_and_curr_.curr; }
 
-        std::array<value_type, 4 / static_cast<int>(ToFormat)> buf_;
+        std::array<value_type, 4 / static_cast<int>(ToFormat)> buf_{};
 
         detail::first_and_curr<I> first_and_curr_;
 

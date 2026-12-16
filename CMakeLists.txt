@@ -77,7 +77,6 @@ add_library(text
     src/collation_data_0.cpp
     src/collation_data_1.cpp
     src/collation_data_2.cpp
-    src/case_mapping.cpp
     src/data_versions.cpp
 )
 

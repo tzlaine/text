@@ -40,7 +40,7 @@ namespace boost { namespace text {
 #else
 
         template<typename CPIter, typename Sentinel>
-        auto operator()(CPIter it, Sentinel last) const
+        constexpr auto operator()(CPIter it, Sentinel last) const
             -> detail::cp_iter_ret_t<CPIter, CPIter>
         {
             return boost::text::next_word_break(it, last);
@@ -66,7 +66,7 @@ namespace boost { namespace text {
             has_other_greek_diacritic = 0x20000
         };
 
-        inline uint32_t greek_case_data(uint32_t cp)
+        constexpr uint32_t greek_case_data(uint32_t cp)
         {
             // [U+0370, U+0400)
             constexpr static uint32_t _0370_0400[144] = {
@@ -488,7 +488,7 @@ namespace boost { namespace text {
             }
         }
 
-        inline uint32_t greek_diacritic_data(uint32_t cp)
+        constexpr uint32_t greek_diacritic_data(uint32_t cp)
         {
             switch (cp) {
             case 0x0300:
@@ -510,7 +510,7 @@ namespace boost { namespace text {
             return 0;
         }
 
-        inline uint16_t lang_to_condition(case_language lang)
+        constexpr uint16_t lang_to_condition(case_language lang)
         {
             switch (lang) {
             case case_language::azerbaijani:
@@ -540,14 +540,14 @@ namespace boost { namespace text {
         enum class map_case_mode { lower, title, upper };
         enum class final_sigma_state_t { none, after, before_after };
 
-        template<typename CPIter, typename Sentinel, typename OutIter>
-        case_mapping_result<CPIter, OutIter> map_case(
+        template<typename CPIter, typename Sentinel, typename OutIter, int N>
+        constexpr case_mapping_result<CPIter, OutIter> map_case(
             CPIter first,
             CPIter it,
             Sentinel last,
             OutIter out,
             case_language lang,
-            case_map_t const & map,
+            case_map_2<N> const & map,
             map_case_mode mode)
         {
             uint16_t const lang_conditions = lang_to_condition(lang);
@@ -668,10 +668,10 @@ namespace boost { namespace text {
                 }
 
                 auto const map_it = title_state_t::right_after <= title_state
-                                        ? to_lower_map().find(*it)
+                                        ? to_lower_map.find(*it)
                                         : map.find(*it);
                 auto const map_last = title_state_t::right_after <= title_state
-                                          ? to_lower_map().end()
+                                          ? to_lower_map.end()
                                           : map.end();
 
                 uint16_t conditions = lang_conditions;
@@ -993,7 +993,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
     }
 
     template<typename CPIter, typename Sentinel, typename OutIter>
-    auto to_lower(
+    constexpr auto to_lower(
         CPIter first,
         Sentinel last,
         OutIter out,
@@ -1005,16 +1005,16 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
             last,
             out,
             lang,
-            detail::to_lower_map(),
+            detail::to_lower_map,
             detail::map_case_mode::lower);
     }
 
     template<typename CPRange, typename OutIter>
-    auto to_lower(
+    constexpr auto to_lower(
         CPRange && range,
         OutIter out,
         case_language lang = case_language::other)
-        ->detail::cp_rng_alg_ret_t<
+        -> detail::cp_rng_alg_ret_t<
             case_mapping_result<detail::iterator_t<CPRange>, OutIter>,
             CPRange>
     {
@@ -1026,7 +1026,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
         typename GraphemeRange,
         typename OutIter,
         typename Enable = detail::graph_rng_alg_ret_t<void, GraphemeRange>>
-    auto to_lower(
+    constexpr auto to_lower(
         GraphemeRange && range,
         OutIter out,
         case_language lang = case_language::other)
@@ -1112,7 +1112,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
                 r.end(),
                 out,
                 lang,
-                detail::to_title_map(),
+                detail::to_title_map,
                 detail::map_case_mode::title).out;
         }
 
@@ -1188,7 +1188,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
     }
 
     template<typename CPIter, typename Sentinel, typename OutIter>
-    auto to_upper(
+    constexpr auto to_upper(
         CPIter first,
         Sentinel last,
         OutIter out,
@@ -1200,16 +1200,16 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
             last,
             out,
             lang,
-            detail::to_upper_map(),
+            detail::to_upper_map,
             detail::map_case_mode::upper);
     }
 
     template<typename CPRange, typename OutIter>
-    auto to_upper(
+    constexpr auto to_upper(
         CPRange && range,
         OutIter out,
         case_language lang = case_language::other)
-        ->detail::cp_rng_alg_ret_t<
+        -> detail::cp_rng_alg_ret_t<
             case_mapping_result<detail::iterator_t<CPRange>, OutIter>,
             CPRange>
     {
@@ -1221,7 +1221,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
         typename GraphemeRange,
         typename OutIter,
         typename Enable = detail::graph_rng_alg_ret_t<void, GraphemeRange>>
-    auto to_upper(
+    constexpr auto to_upper(
         GraphemeRange && range,
         OutIter out,
         case_language lang = case_language::other)
@@ -1246,7 +1246,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
     template<code_point_iter I, std::sentinel_for<I> S>
-    bool is_lower(I first, S last)
+    constexpr bool is_lower(I first, S last)
     {
         return boost::text::all_of(first, last, [](uint32_t cp) {
             return !detail::changes_when_lowered(cp);
@@ -1254,13 +1254,13 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     }
 
     template<code_point_range R>
-    bool is_lower(R && r)
+    constexpr bool is_lower(R && r)
     {
         return v2::is_lower(std::ranges::begin(r), std::ranges::end(r));
     }
 
     template<grapheme_range R>
-    bool is_lower(R && r)
+    constexpr bool is_lower(R && r)
     {
         return v2::is_lower(r.begin().base(), r.end().base());
     }
@@ -1269,8 +1269,8 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         code_point_iter I,
         std::sentinel_for<I> S,
         std::weakly_incrementable O>
-    requires indirectly_copyable<I, O> case_mapping_result<I, O>
-    to_lower(
+        requires indirectly_copyable<I, O>
+    constexpr case_mapping_result<I, O> to_lower(
         I first, S last, O out, case_language lang = case_language::other)
     {
         return map_case(
@@ -1279,21 +1279,22 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
             last,
             out,
             lang,
-            detail::to_lower_map(),
+            detail::to_lower_map,
             detail::map_case_mode::lower);
     }
 
     template<code_point_range R, std::weakly_incrementable O>
-    requires indirectly_copyable<std::ranges::iterator_t<R>, O>
-    case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
+        requires indirectly_copyable<std::ranges::iterator_t<R>, O>
+    constexpr case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
     to_lower(R && r, O out, case_language lang = case_language::other)
     {
         return v2::to_lower(std::ranges::begin(r), std::ranges::end(r), out, lang);
     }
 
     template<grapheme_range R, std::weakly_incrementable O>
-    requires indirectly_copyable<code_point_iterator_t<R>, O>
-    auto to_lower(R && r, O out, case_language lang = case_language::other)
+        requires indirectly_copyable<code_point_iterator_t<R>, O>
+    constexpr auto to_lower(
+        R && r, O out, case_language lang = case_language::other)
     {
         auto [in_, out_] =
             v2::to_lower(r.begin().base(), r.end().base(), out, lang);
@@ -1311,7 +1312,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         code_point_iter I,
         std::sentinel_for<I> S,
         typename NextWordBreakFunc = next_word_break_callable>
-    bool is_title(
+    constexpr bool is_title(
         I first,
         S last,
         NextWordBreakFunc next_word_break = NextWordBreakFunc{})
@@ -1332,7 +1333,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     template<
         code_point_range R,
         typename NextWordBreakFunc = next_word_break_callable>
-    bool is_title(
+    constexpr bool is_title(
         R && r, NextWordBreakFunc next_word_break = NextWordBreakFunc{})
     {
         return v2::is_title(std::ranges::begin(r), std::ranges::end(r), next_word_break);
@@ -1341,7 +1342,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     template<
         grapheme_range R,
         typename NextWordBreakFunc = next_word_break_callable>
-    bool is_title(
+    constexpr bool is_title(
         R && r, NextWordBreakFunc next_word_break = NextWordBreakFunc{})
     {
         return v2::is_title(r.begin().base(), r.end().base(), next_word_break);
@@ -1352,9 +1353,8 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         std::sentinel_for<I> S,
         std::weakly_incrementable O,
         typename NextWordBreakFunc = next_word_break_callable>
-    requires indirectly_copyable<I, O>
-    case_mapping_result<I, O>
-    to_title(
+        requires indirectly_copyable<I, O>
+    constexpr case_mapping_result<I, O> to_title(
         I first,
         S last,
         O out,
@@ -1374,7 +1374,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
                 r.end(),
                 out,
                 lang,
-                detail::to_title_map(),
+                detail::to_title_map,
                 detail::map_case_mode::title).out;
         }
 
@@ -1385,8 +1385,8 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         code_point_range R,
         std::weakly_incrementable O,
         typename NextWordBreakFunc = next_word_break_callable>
-    requires indirectly_copyable<std::ranges::iterator_t<R>, O>
-    case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
+        requires indirectly_copyable<std::ranges::iterator_t<R>, O>
+    constexpr case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
     to_title(
         R && r,
         O out,
@@ -1401,8 +1401,8 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         grapheme_range R,
         std::weakly_incrementable O,
         typename NextWordBreakFunc = next_word_break_callable>
-    requires indirectly_copyable<code_point_iterator_t<R>, O>
-    auto to_title(
+        requires indirectly_copyable<code_point_iterator_t<R>, O>
+    constexpr auto to_title(
         R && r,
         O out,
         case_language lang = case_language::other,
@@ -1421,7 +1421,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     }
 
     template<code_point_iter I, std::sentinel_for<I> S>
-    bool is_upper(I first, S last)
+    constexpr bool is_upper(I first, S last)
     {
         return boost::text::all_of(first, last, [](uint32_t cp) {
             return !detail::changes_when_uppered(cp);
@@ -1429,13 +1429,13 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     }
 
     template<code_point_range R>
-    bool is_upper(R && r)
+    constexpr bool is_upper(R && r)
     {
         return v2::is_upper(std::ranges::begin(r), std::ranges::end(r));
     }
 
     template<grapheme_range R>
-    bool is_upper(R && r)
+    constexpr bool is_upper(R && r)
     {
         return v2::is_upper(r.begin().base(), r.end().base());
     }
@@ -1444,9 +1444,9 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         code_point_iter I,
         std::sentinel_for<I> S,
         std::weakly_incrementable O>
-    requires indirectly_copyable<I, O>
-    case_mapping_result<I, O>
-    to_upper(I first, S last, O out, case_language lang = case_language::other)
+        requires indirectly_copyable<I, O>
+    constexpr case_mapping_result<I, O> to_upper(
+        I first, S last, O out, case_language lang = case_language::other)
     {
         return detail::map_case(
             first,
@@ -1454,21 +1454,22 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
             last,
             out,
             lang,
-            detail::to_upper_map(),
+            detail::to_upper_map,
             detail::map_case_mode::upper);
     }
 
     template<code_point_range R, std::weakly_incrementable O>
-    requires indirectly_copyable<std::ranges::iterator_t<R>, O>
-    case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
+        requires indirectly_copyable<std::ranges::iterator_t<R>, O>
+    constexpr case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
     to_upper(R && r, O out, case_language lang = case_language::other)
     {
         return v2::to_upper(std::ranges::begin(r), std::ranges::end(r), out, lang);
     }
 
     template<grapheme_range R, std::weakly_incrementable O>
-    requires indirectly_copyable<code_point_iterator_t<R>, O>
-    auto to_upper(R && r, O out, case_language lang = case_language::other)
+        requires indirectly_copyable<code_point_iterator_t<R>, O>
+    constexpr auto to_upper(
+        R && r, O out, case_language lang = case_language::other)
     {
         auto [in_, out_] =
             v2::to_upper(r.begin().base(), r.end().base(), out, lang);
