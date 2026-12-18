@@ -239,7 +239,7 @@ namespace boost { namespace text {
 
     /** Sentinel-friendly version of `std::all_of()`. */
     template<typename Iter, typename Sentinel, typename Pred>
-    bool all_of(Iter first, Sentinel last, Pred p)
+    constexpr bool all_of(Iter first, Sentinel last, Pred p)
     {
         for (; first != last; ++first) {
             if (!p(*first))
