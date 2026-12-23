@@ -24,10 +24,10 @@ namespace boost { namespace text {
                                     std::bidirectional_iterator_tag,
                                     CPRange>
         {
-            break_iterator() = default;
+            constexpr break_iterator() = default;
 
             // begin
-            break_iterator(
+            constexpr break_iterator(
                 CPIter first,
                 CPSentinel last,
                 PrevFunc * prev_func,
@@ -42,7 +42,7 @@ namespace boost { namespace text {
             }
 
             // end
-            break_iterator(
+            constexpr break_iterator(
                 CPIter first,
                 CPIter it,
                 CPSentinel last,
@@ -55,17 +55,18 @@ namespace boost { namespace text {
                 next_func_(next_func)
             {}
 
-            CPRange operator*() const
+            constexpr CPRange operator*() const
             {
                 return CPRange{BOOST_TEXT_SUBRANGE(seg_.first, seg_.second)};
             }
 
-            stl_interfaces::proxy_arrow_result<CPRange> operator->() const
+            constexpr stl_interfaces::proxy_arrow_result<CPRange>
+            operator->() const
             {
                 return {operator*()};
             }
 
-            break_iterator & operator++()
+            constexpr break_iterator & operator++()
             {
                 auto const next_it = (*next_func_)(seg_.second, last_);
                 seg_.first = seg_.second;
@@ -73,7 +74,7 @@ namespace boost { namespace text {
                 return *this;
             }
 
-            break_iterator & operator--()
+            constexpr break_iterator & operator--()
             {
                 if (seg_.first == first_) {
                     seg_.second = first_;
@@ -87,14 +88,14 @@ namespace boost { namespace text {
                 return *this;
             }
 
-            friend bool
+            friend constexpr bool
             operator==(break_iterator lhs, break_iterator rhs)
             {
                 return lhs.seg_ == rhs.seg_;
             }
 
             template<typename Sentinel>
-            friend std::enable_if_t<
+            friend constexpr std::enable_if_t<
                 !std::is_same<CPIter, CPSentinel>::value &&
                     std::is_same<Sentinel, CPSentinel>::value,
                 bool>
@@ -126,7 +127,7 @@ namespace boost { namespace text {
         struct make_break_iter_last
         {
             using type = CPSentinel;
-            static auto call(
+            static constexpr auto call(
                 CPIter first,
                 CPSentinel last,
                 PrevFunc * prev_func,
@@ -144,7 +145,7 @@ namespace boost { namespace text {
         struct make_break_iter_last<T, CPIter, CPIter, PrevFunc, NextFunc>
         {
             using type = T;
-            static auto call(
+            static constexpr auto call(
                 CPIter first,
                 CPIter last,
                 PrevFunc * prev_func,
@@ -183,15 +184,15 @@ namespace boost { namespace text {
             PrevFunc,
             NextFunc>::type;
 
-        break_view() {}
-        break_view(
+        constexpr break_view() {}
+        constexpr break_view(
             CPIter first,
             CPSentinel last,
             PrevFunc prev_func,
             NextFunc next_func) :
-            first_(first, last, &prev_func_, &next_func_),
             prev_func_(std::move(prev_func)),
-            next_func_(std::move(next_func))
+            next_func_(std::move(next_func)),
+            first_(first, last, &prev_func_, &next_func_)
         {
             last_ = detail::make_break_iter_last<
                 iterator,
@@ -201,20 +202,20 @@ namespace boost { namespace text {
                 NextFunc>::call(first, last, &prev_func_, &next_func_);
         }
 
-        iterator begin() const { return first_; }
-        sentinel end() const { return last_; }
+        constexpr iterator begin() const { return first_; }
+        constexpr sentinel end() const { return last_; }
 
         /** Moves the contained `PrevFunc` out of *this. */
-        PrevFunc && prev_func() && { return std::move(prev_func_); }
+        constexpr PrevFunc && prev_func() && { return std::move(prev_func_); }
 
         /** Moves the contained `NextFunc` out of *this. */
-        NextFunc && next_func() && { return std::move(next_func_); }
+        constexpr NextFunc && next_func() && { return std::move(next_func_); }
 
     private:
-        iterator first_;
-        [[no_unique_address]] sentinel last_;
         PrevFunc prev_func_;
         NextFunc next_func_;
+        iterator first_;
+        [[no_unique_address]] sentinel last_;
     };
 }}
 
