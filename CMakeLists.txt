@@ -67,7 +67,6 @@ include(dependencies)
 # text library
 ##################################################
 add_library(text
-    src/grapheme_break.cpp
     src/sentence_break.cpp
     src/line_break.cpp
     src/bidi.cpp
