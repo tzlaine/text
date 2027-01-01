@@ -10,7 +10,6 @@
 #include <boost/text/concepts.hpp>
 #include <boost/text/normalize_fwd.hpp>
 #include <boost/text/stream_safe.hpp>
-#include <boost/text/subrange.hpp>
 #include <boost/text/detail/algorithm.hpp>
 
 #include <boost/stl_interfaces/view_interface.hpp>
@@ -31,13 +30,13 @@ namespace boost { namespace text {
         underlying sequence may be a sequence of `char8_t` which is interpreted
         as UTF-8. */
     template<typename Iter>
-    struct replace_result : subrange<Iter>
+    struct replace_result : std::ranges::subrange<Iter>
     {
         using iterator = Iter;
 
         replace_result() = default;
         replace_result(iterator first, iterator last) :
-            subrange<iterator>(first, last)
+            std::ranges::subrange<iterator>(first, last)
         {}
 
         operator iterator() const { return this->begin(); }
@@ -323,10 +322,10 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 namespace boost { namespace text { namespace detail {
 
     template<typename CPIter>
-    struct stable_cps_result_t : subrange<CPIter>
+    struct stable_cps_result_t : std::ranges::subrange<CPIter>
     {
         stable_cps_result_t(CPIter first, CPIter last) :
-            subrange<CPIter>(first, last)
+            std::ranges::subrange<CPIter>(first, last)
         {}
     };
 
@@ -420,12 +419,12 @@ namespace boost { namespace text { namespace detail {
     };
 
     template<typename T, typename R1, typename R2>
-    struct cons_view_t : subrange<cons_iter<T, R1, R2>>
+    struct cons_view_t : std::ranges::subrange<cons_iter<T, R1, R2>>
     {
         using iterator = cons_iter<T, R1, R2>;
 
         cons_view_t(iterator first, iterator last) :
-            subrange<iterator>(first, last)
+            std::ranges::subrange<iterator>(first, last)
         {}
     };
 

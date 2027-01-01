@@ -57,7 +57,7 @@ namespace boost { namespace text {
 
             constexpr CPRange operator*() const
             {
-                return CPRange{BOOST_TEXT_SUBRANGE(seg_.first, seg_.second)};
+                return CPRange{std::ranges::subrange(seg_.first, seg_.second)};
             }
 
             constexpr stl_interfaces::proxy_arrow_result<CPRange>
@@ -170,7 +170,7 @@ namespace boost { namespace text {
         typename PrevFunc,
         typename NextFunc,
         typename Subrange =
-            utf_view<format::utf32, BOOST_TEXT_SUBRANGE<CPIter>>>
+            utf_view<format::utf32, std::ranges::subrange<CPIter>>>
     struct break_view
         : stl_interfaces::view_interface<
               break_view<CPIter, CPSentinel, PrevFunc, NextFunc, Subrange>>
@@ -223,21 +223,23 @@ namespace boost { namespace text {
 
 #include <ranges>
 
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
+namespace boost { namespace text {
+    BOOST_TEXT_NAMESPACE_V2
+    {
 
-    namespace dtl {
-        template<typename R>
-        std::ranges::iterator_t<R> iterator_for_range_like(R &&);
-        template<typename Ptr>
-            requires std::is_pointer_v<std::remove_reference_t<Ptr>>
-        Ptr iterator_for_range_like(Ptr &&);
+        namespace dtl {
+            template<typename R>
+            std::ranges::iterator_t<R> iterator_for_range_like(R &&);
+            template<typename Ptr>
+                requires std::is_pointer_v<std::remove_reference_t<Ptr>>
+            Ptr iterator_for_range_like(Ptr &&);
 
-        template<typename T>
-        using uc_range_like_iterator =
-            decltype(dtl::iterator_for_range_like(std::declval<T>()));
+            template<typename T>
+            using uc_range_like_iterator =
+                decltype(dtl::iterator_for_range_like(std::declval<T>()));
+        }
     }
-
-}}}
+}}
 
 namespace std::ranges {
     template<

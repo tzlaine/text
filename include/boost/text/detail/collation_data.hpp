@@ -53,14 +53,12 @@ namespace boost { namespace text { namespace detail {
     }
 #endif
 
-    inline bool
-    operator==(collation_element lhs, collation_element rhs)
+    inline bool operator==(collation_element lhs, collation_element rhs)
     {
         return lhs.l1_ == rhs.l1_ && lhs.l2_ == rhs.l2_ && lhs.l3_ == rhs.l3_ &&
                lhs.l4_ == rhs.l4_;
     }
-    inline bool
-    operator!=(collation_element lhs, collation_element rhs)
+    inline bool operator!=(collation_element lhs, collation_element rhs)
     {
         return !(lhs == rhs);
     }
@@ -83,8 +81,7 @@ namespace boost { namespace text { namespace detail {
 
         return lhs.l4_ < rhs.l4_;
     }
-    inline bool
-    operator<=(collation_element lhs, collation_element rhs)
+    inline bool operator<=(collation_element lhs, collation_element rhs)
     {
         return lhs == rhs || lhs < rhs;
     }
@@ -110,7 +107,7 @@ namespace boost { namespace text { namespace detail {
     }
 
     BOOST_TEXT_DECL void
-        make_collation_elements(std::array<collation_element, 39841> &);
+    make_collation_elements(std::array<collation_element, 39841> &);
 
     inline std::array<collation_element, 39841> const & collation_elements_()
     {
@@ -134,8 +131,7 @@ namespace boost { namespace text { namespace detail {
 
         constexpr collation_elements() : first_(0u), last_(0u) {}
         constexpr collation_elements(uint16_t first, uint16_t last) :
-            first_(first),
-            last_(last)
+            first_(first), last_(last)
         {}
         constexpr collation_elements(
             uint16_t first,
@@ -187,15 +183,13 @@ namespace boost { namespace text { namespace detail {
             lead_primary_shifted_ = 0;
         }
 
-        friend bool
-        operator==(collation_elements lhs, collation_elements rhs)
+        friend bool operator==(collation_elements lhs, collation_elements rhs)
         {
             return lhs.first_ == rhs.first_ && lhs.last_ == rhs.last_ &&
                    lhs.lead_primary_ == rhs.lead_primary_ &&
                    lhs.lead_primary_shifted_ == rhs.lead_primary_shifted_;
         }
-        friend bool
-        operator!=(collation_elements lhs, collation_elements rhs)
+        friend bool operator!=(collation_elements lhs, collation_elements rhs)
         {
             return !(lhs == rhs);
         }
@@ -218,8 +212,7 @@ namespace boost { namespace text { namespace detail {
         {
             constexpr storage_t() : values_{} {}
             constexpr storage_t(uint32_t x) : values_{x} {}
-            constexpr storage_t(uint32_t x, uint32_t y) : values_{x, y}
-            {}
+            constexpr storage_t(uint32_t x, uint32_t y) : values_{x, y} {}
             constexpr storage_t(uint32_t x, uint32_t y, uint32_t z) :
                 values_{x, y, z}
             {}
@@ -228,8 +221,7 @@ namespace boost { namespace text { namespace detail {
 
         constexpr collation_trie_key() : cps_(), size_(0) {}
         constexpr collation_trie_key(storage_t cps, int size) :
-            cps_(cps),
-            size_(size)
+            cps_(cps), size_(size)
         {}
 
         const_iterator begin() const { return cps_.values_; }
@@ -287,9 +279,11 @@ namespace boost { namespace text { namespace detail {
         template<typename KeyRange>
         bool contains(KeyRange const & key) const
         {
-            static_assert(std::is_same<
-                          std::decay_t<decltype(*std::ranges::begin(key))>,
-                          uint32_t>::value, "");
+            static_assert(
+                std::is_same<
+                    std::decay_t<decltype(*std::ranges::begin(key))>,
+                    uint32_t>::value,
+                "");
             return impl_.contains(key | as_utf16);
         }
 
@@ -297,9 +291,10 @@ namespace boost { namespace text { namespace detail {
         match_result longest_subsequence(KeyIter first, Sentinel last) const
         {
             static_assert(
-                std::is_same<std::decay_t<decltype(*first)>, uint32_t>::value, "");
+                std::is_same<std::decay_t<decltype(*first)>, uint32_t>::value,
+                "");
             return impl_.longest_subsequence(
-                BOOST_TEXT_SUBRANGE(first, last) | as_utf16);
+                std::ranges::subrange(first, last) | as_utf16);
         }
 
         match_result longest_subsequence(char16_t cu) const
@@ -309,7 +304,7 @@ namespace boost { namespace text { namespace detail {
 
         match_result longest_subsequence(char32_t cp) const
         {
-            auto const r = BOOST_TEXT_SUBRANGE(&cp, &cp + 1) | as_utf16;
+            auto const r = std::ranges::subrange(&cp, &cp + 1) | as_utf16;
             return impl_.longest_subsequence(r.begin(), r.end());
         }
 
@@ -317,9 +312,10 @@ namespace boost { namespace text { namespace detail {
         match_result longest_match(KeyIter first, Sentinel last) const
         {
             static_assert(
-                std::is_same<std::decay_t<decltype(*first)>, uint32_t>::value, "");
+                std::is_same<std::decay_t<decltype(*first)>, uint32_t>::value,
+                "");
             return impl_.longest_match(
-                BOOST_TEXT_SUBRANGE(first, last) | as_utf16);
+                std::ranges::subrange(first, last) | as_utf16);
         }
 
         match_result extend_subsequence(match_result prev, char16_t cu) const
@@ -329,7 +325,7 @@ namespace boost { namespace text { namespace detail {
 
         match_result extend_subsequence(match_result prev, char32_t cp) const
         {
-            auto const r = BOOST_TEXT_SUBRANGE(&cp, &cp + 1) | as_utf16;
+            auto const r = std::ranges::subrange(&cp, &cp + 1) | as_utf16;
             return impl_.extend_subsequence(prev, r.begin(), r.end());
         }
 
@@ -337,9 +333,11 @@ namespace boost { namespace text { namespace detail {
         boost::text::optional_ref<value_type const>
         operator[](KeyRange const & key) const
         {
-            static_assert(std::is_same<
-                          std::decay_t<decltype(*std::ranges::begin(key))>,
-                          uint32_t>::value, "");
+            static_assert(
+                std::is_same<
+                    std::decay_t<decltype(*std::ranges::begin(key))>,
+                    uint32_t>::value,
+                "");
             return impl_[key | as_utf16];
         }
 
@@ -358,9 +356,11 @@ namespace boost { namespace text { namespace detail {
         template<typename KeyRange>
         bool insert(KeyRange const & key, value_type value)
         {
-            static_assert(std::is_same<
-                          std::decay_t<decltype(*std::ranges::begin(key))>,
-                          uint32_t>::value, "");
+            static_assert(
+                std::is_same<
+                    std::decay_t<decltype(*std::ranges::begin(key))>,
+                    uint32_t>::value,
+                "");
             return impl_.insert(key | as_utf16, std::move(value));
         }
 
@@ -368,18 +368,21 @@ namespace boost { namespace text { namespace detail {
         void insert_or_assign(KeyIter first, Sentinel last, value_type value)
         {
             static_assert(
-                std::is_same<std::decay_t<decltype(*first)>, uint32_t>::value, "");
+                std::is_same<std::decay_t<decltype(*first)>, uint32_t>::value,
+                "");
             return impl_.insert_or_assign(
-                BOOST_TEXT_SUBRANGE(first, last) | as_utf16,
+                std::ranges::subrange(first, last) | as_utf16,
                 std::move(value));
         }
 
         template<typename KeyRange>
         void insert_or_assign(KeyRange const & key, value_type value)
         {
-            static_assert(std::is_same<
-                          std::decay_t<decltype(*std::ranges::begin(key))>,
-                          uint32_t>::value, "");
+            static_assert(
+                std::is_same<
+                    std::decay_t<decltype(*std::ranges::begin(key))>,
+                    uint32_t>::value,
+                "");
             return impl_.insert_or_assign(key | as_utf16, std::move(value));
         }
 
@@ -401,9 +404,9 @@ namespace boost { namespace text { namespace detail {
     using trie_match_t = collation_trie_t::match_result;
 
     BOOST_TEXT_DECL void
-        make_trie_keys(std::array<collation_trie_key<3>, 39272> &);
+    make_trie_keys(std::array<collation_trie_key<3>, 39272> &);
     BOOST_TEXT_DECL void
-        make_trie_values(std::array<collation_elements, 39272> &);
+    make_trie_values(std::array<collation_elements, 39272> &);
 
     inline std::array<collation_trie_key<3>, 39272> const & trie_keys()
     {
@@ -494,8 +497,7 @@ namespace boost { namespace text { namespace detail {
         using buffer_t = container::small_vector<unsigned char, 256>;
 
         lzw_to_coll_elem_iter(OutIter out, buffer_t & buf) :
-            out_(out),
-            buf_(&buf)
+            out_(out), buf_(&buf)
         {}
 
         template<typename BidiRange>
@@ -543,9 +545,7 @@ namespace boost { namespace text { namespace detail {
         using buffer_t = container::small_vector<unsigned char, 256>;
 
         lzw_to_trie_key_iter(OutIter out, buffer_t & buf) :
-            out_(out),
-            buf_(&buf),
-            element_bytes_(0)
+            out_(out), buf_(&buf), element_bytes_(0)
         {}
 
         template<typename BidiRange>

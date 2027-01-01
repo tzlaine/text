@@ -50,10 +50,13 @@ namespace boost { namespace text {
 #if BOOST_TEXT_USE_CONCEPTS
             requires std::copy_constructible<V>
 #endif
-        { return base_; }
+        {
+            return base_;
+        }
         constexpr V base() && { return std::move(base_); }
 
-        constexpr auto begin() const {
+        constexpr auto begin() const
+        {
             return grapheme_iterator(
                 std::ranges::begin(base_),
                 std::ranges::begin(base_),
@@ -105,7 +108,8 @@ namespace boost { namespace text {
     namespace detail {
 #if BOOST_TEXT_USE_CONCEPTS
         template<class R>
-        concept can_grapheme_view = requires { grapheme_view(std::declval<R &>()); };
+        concept can_grapheme_view =
+            requires { grapheme_view(std::declval<R &>()); };
 #endif
 
         template<class R>
@@ -118,7 +122,7 @@ namespace boost { namespace text {
                 auto unpacked = boost::text::unpack_iterator_and_sentinel(
                     std::ranges::begin(r), std::ranges::end(r));
 #if BOOST_TEXT_USE_CONCEPTS
-                return BOOST_TEXT_SUBRANGE(unpacked.first, unpacked.last) |
+                return std::ranges::subrange(unpacked.first, unpacked.last) |
                        as_utf32;
 #else
                 return subrange{unpacked.first, unpacked.last} | as_utf32;
@@ -148,7 +152,7 @@ namespace boost { namespace text {
                 } else if constexpr (std::is_pointer_v<T>) {
                     return grapheme_view(
 #if BOOST_TEXT_USE_CONCEPTS
-                        BOOST_TEXT_SUBRANGE(r, null_sentinel)
+                        std::ranges::subrange(r, null_sentinel)
 #else
                         subrange{r, null_sentinel}
 #endif

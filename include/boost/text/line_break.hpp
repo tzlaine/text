@@ -2248,15 +2248,16 @@ namespace boost::text {
     /** A range of code points that delimit a pair of line break
         boundaries. */
     template<code_point_iter I>
-    struct line_break_cp_view : utf_view<format::utf32, BOOST_TEXT_SUBRANGE<I>>
+    struct line_break_cp_view
+        : utf_view<format::utf32, std::ranges::subrange<I>>
     {
         line_break_cp_view() :
-            utf_view<format::utf32, BOOST_TEXT_SUBRANGE<I>>(), hard_break_()
+            utf_view<format::utf32, std::ranges::subrange<I>>(), hard_break_()
         {}
         line_break_cp_view(
             line_break_result<I> first, line_break_result<I> last) :
-            utf_view<format::utf32, BOOST_TEXT_SUBRANGE<I>>(
-                BOOST_TEXT_SUBRANGE(first.iter, last.iter)),
+            utf_view<format::utf32, std::ranges::subrange<I>>(
+                std::ranges::subrange(first.iter, last.iter)),
             hard_break_(last.hard_break)
         {}
 
@@ -4341,12 +4342,11 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 ExtentFunc cp_extent,
                 bool break_overlong_lines = true) const
             {
-                return closure(
-                    boost::text::bind_back(
-                        *this,
-                        std::move(max_extent),
-                        std::move(cp_extent),
-                        std::move(break_overlong_lines)));
+                return closure(boost::text::bind_back(
+                    *this,
+                    std::move(max_extent),
+                    std::move(cp_extent),
+                    std::move(break_overlong_lines)));
             }
 
             template<utf_iter I, std::sentinel_for<I> S>

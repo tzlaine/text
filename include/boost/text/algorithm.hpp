@@ -6,7 +6,6 @@
 #ifndef BOOST_TEXT_ALGORITHM_HPP
 #define BOOST_TEXT_ALGORITHM_HPP
 
-#include <boost/text/subrange.hpp>
 #include <boost/text/detail/sentinel_tag.hpp>
 
 #include <boost/stl_interfaces/view_interface.hpp>
@@ -157,7 +156,7 @@ namespace boost { namespace text {
 
     /** A utility range type returned by `foreach_subrange*()`. */
     template<typename Iter, typename Sentinel = Iter>
-    using foreach_subrange_range = subrange<Iter, Sentinel>;
+    using foreach_subrange_range = std::ranges::subrange<Iter, Sentinel>;
 
     /** Calls `f(sub)` for each subrange `sub` in `[first, last)`.  A subrange
         is a contiguous subsequence of elements that each compares equal to
@@ -307,7 +306,7 @@ namespace boost { namespace text {
 
     /** The view type returned by `boost::text::search()`. */
     template<typename Iter>
-    using search_result = subrange<Iter>;
+    using search_result = std::ranges::subrange<Iter>;
 
     /** Sentinel-friendly version of `std::search()`. */
     template<

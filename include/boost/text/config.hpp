@@ -73,13 +73,6 @@ namespace boost { namespace text { namespace detail {
 #include <boost/text/detail/begin_end.hpp>
 #endif
 
-#if BOOST_TEXT_USE_CONCEPTS
-#    define BOOST_TEXT_SUBRANGE std::ranges::subrange
-#else
-#    include <boost/text/subrange.hpp>
-#    define BOOST_TEXT_SUBRANGE boost::text::subrange
-#endif
-
 namespace boost { namespace text {
 #if defined(__cpp_char8_t)
     using char8_type = char8_t;

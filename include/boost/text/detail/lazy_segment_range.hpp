@@ -145,7 +145,7 @@ namespace boost::text::detail {
         typename CPIter,
         typename Sentinel,
         typename NextFunc,
-        typename CPRange = BOOST_TEXT_SUBRANGE<CPIter>,
+        typename CPRange = std::ranges::subrange<CPIter>,
         template<class, class, class, class> class IteratorTemplate =
             detail::const_lazy_segment_iterator,
         bool Reverse = false>

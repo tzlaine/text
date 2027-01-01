@@ -134,7 +134,7 @@ namespace boost { namespace text {
 #else
     template<typename I>
 #endif
-    struct grapheme_ref : utf32_view<BOOST_TEXT_SUBRANGE<I>>
+    struct grapheme_ref : utf32_view<std::ranges::subrange<I>>
     {
         /** Default ctor. */
         constexpr grapheme_ref() = default;
@@ -144,8 +144,8 @@ namespace boost { namespace text {
             \pre The code points in [first, last) comprise at most one
             grapheme. */
         constexpr grapheme_ref(I first, I last) :
-            utf32_view<BOOST_TEXT_SUBRANGE<I>>(
-                BOOST_TEXT_SUBRANGE(first, last))
+            utf32_view<std::ranges::subrange<I>>(
+                std::ranges::subrange(first, last))
         {
             BOOST_ASSERT(boost::text::next_grapheme_break(first, last) == last);
         }
@@ -155,13 +155,14 @@ namespace boost { namespace text {
             \pre The code points in r comprise at most one grapheme. */
 #if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::viewable_range R>
-            requires std::same_as<std::ranges::iterator_t<R>, I> && utf32_range<R> && std::ranges::common_range<R>
+            requires std::same_as<std::ranges::iterator_t<R>, I> &&
+                     utf32_range<R> && std::ranges::common_range<R>
 #else
         template<typename R>
 #endif
         constexpr grapheme_ref(R && r) :
-             utf32_view<BOOST_TEXT_SUBRANGE<I>>(
-                 BOOST_TEXT_SUBRANGE(std::ranges::begin(r), std::ranges::end(r)))
+            utf32_view<std::ranges::subrange<I>>(std::ranges::subrange(
+                std::ranges::begin(r), std::ranges::end(r)))
         {
             BOOST_ASSERT(
                 boost::text::next_grapheme_break(
@@ -174,7 +175,7 @@ namespace boost { namespace text {
 #if BOOST_TEXT_USE_CONCEPTS
             requires std::same_as<grapheme::iterator, I>
 #endif
-            : utf32_view<BOOST_TEXT_SUBRANGE<I>>(g)
+            : utf32_view<std::ranges::subrange<I>>(g)
         {}
     };
 

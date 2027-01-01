@@ -2147,12 +2147,12 @@ namespace boost::text {
 
         template<typename CPIter>
         struct level_run
-            : subrange<typename props_and_embeddings_t<CPIter>::iterator>
+            : std::ranges::subrange<typename props_and_embeddings_t<CPIter>::iterator>
         {
             using iterator = typename props_and_embeddings_t<CPIter>::iterator;
 
             level_run(iterator first, iterator last, bool used) :
-                subrange<iterator>(first, last), used_(used)
+                std::ranges::subrange<iterator>(first, last), used_(used)
             {}
 
             bool used() const { return used_; }
@@ -2619,12 +2619,12 @@ namespace boost::text {
 
         template<typename CPIter>
         struct bracket_pair
-            : subrange<typename run_sequence_t<CPIter>::iterator>
+            : std::ranges::subrange<typename run_sequence_t<CPIter>::iterator>
         {
             using iterator = typename run_sequence_t<CPIter>::iterator;
 
             bracket_pair(iterator first, iterator last) :
-                subrange<iterator>(first, last)
+                std::ranges::subrange<iterator>(first, last)
             {}
 
             friend bool operator<(bracket_pair lhs, bracket_pair rhs)
@@ -2991,12 +2991,12 @@ namespace boost::text {
 
         template<typename CPIter>
         struct reordered_run
-            : subrange<typename props_and_embeddings_t<CPIter>::iterator>
+            : std::ranges::subrange<typename props_and_embeddings_t<CPIter>::iterator>
         {
             using iterator = typename props_and_embeddings_t<CPIter>::iterator;
 
             reordered_run(iterator first, iterator last, bool reversed) :
-                subrange<iterator>(first, last), reversed_(reversed)
+                std::ranges::subrange<iterator>(first, last), reversed_(reversed)
             {}
 
             bool reversed() const { return reversed_; }
@@ -3159,7 +3159,7 @@ namespace boost::text {
         according to the Unicode line break algorithm.  This is the output
         type for the code point overloads of bidirectional_subranges(). */
     template<typename CPIter>
-    struct bidirectional_cp_subrange : subrange<detail::fwd_rev_cp_iter<CPIter>>
+    struct bidirectional_cp_subrange : std::ranges::subrange<detail::fwd_rev_cp_iter<CPIter>>
     {
         using iterator = detail::fwd_rev_cp_iter<CPIter>;
 
@@ -3174,7 +3174,7 @@ namespace boost::text {
             iterator last,
             detail::bidi_line_break_kind b =
                 detail::bidi_line_break_kind::none) :
-            subrange<iterator>(first, last), break_(b)
+            std::ranges::subrange<iterator>(first, last), break_(b)
         {}
 
         /** Returns true if this subrange ends with some kind of line

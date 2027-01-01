@@ -81,7 +81,7 @@ namespace boost { namespace text { namespace detail {
         template<typename CharIter>
         char_iter_ret_t<void, CharIter> append(CharIter first, CharIter last)
         {
-            auto utf32 = BOOST_TEXT_SUBRANGE(first, last)
+            auto utf32 = std::ranges::subrange(first, last)
 #if defined(__cpp_char8_t)
                          | as_char8_t
 #endif
@@ -134,7 +134,7 @@ namespace boost { namespace text { namespace detail {
             s_->resize(initial_size + dist * 3, typename String::value_type{});
             auto * s_first = &*s_->begin();
             auto * out = s_first + initial_size;
-            auto utf8 = BOOST_TEXT_SUBRANGE(utf16_first, utf16_last) |
+            auto utf8 = std::ranges::subrange(utf16_first, utf16_last) |
                         as_char16_t | as_utf8;
             out = std::copy(utf8.begin(), utf8.end(), out);
             s_->resize(out - s_first, typename String::value_type{});
@@ -154,7 +154,7 @@ namespace boost { namespace text { namespace detail {
         template<typename Iter>
         _16_iter_ret_t<void, Iter> append(Iter utf16_first, Iter utf16_last)
         {
-            auto utf32 = BOOST_TEXT_SUBRANGE(utf16_first, utf16_last) |
+            auto utf32 = std::ranges::subrange(utf16_first, utf16_last) |
                          as_char16_t | as_utf32;
             out_ = std::copy(utf32.begin(), utf32.end(), out_);
         }
@@ -240,7 +240,10 @@ namespace boost { namespace text { namespace detail {
 
         template<typename I>
         void append(
-            I const * first, I const * last, char8_type lead_cc, char8_type trail_cc)
+            I const * first,
+            I const * last,
+            char8_type lead_cc,
+            char8_type trail_cc)
         {
             auto next_cp = [](auto const *& first,
                               auto const * last) -> int32_t {
@@ -423,9 +426,9 @@ namespace boost { namespace text { namespace detail {
         case 1: return first[0];
         case 2: return ((first[0] & 0x1f) << 6) | ((char8_type)first[1] & 0x3f);
         case 3:
-            return (char16_t)(
-                (first[0] << 12) | (((char8_type)first[1] & 0x3f) << 6) |
-                ((char8_type)first[2] & 0x3f));
+            return (char16_t)((first[0] << 12) |
+                              (((char8_type)first[1] & 0x3f) << 6) |
+                              ((char8_type)first[2] & 0x3f));
         case 4:
             return ((first[0] & 0x7) << 18) |
                    (((char8_type)first[1] & 0x3f) << 12) |
@@ -636,9 +639,9 @@ namespace boost { namespace text { namespace detail {
                     return list[1];
             }
         } else {
-            key1 = (char16_t)(
-                table.comp_1_trail_limit +
-                (((trail >> table.comp_1_trail_shift)) & ~table.comp_1_triple));
+            key1 = (char16_t)(table.comp_1_trail_limit +
+                              (((trail >> table.comp_1_trail_shift)) &
+                               ~table.comp_1_triple));
             char16_t key2 = (char16_t)(trail << table.comp_2_trail_shift);
             char16_t second_unit;
             for (;;) {
@@ -652,8 +655,8 @@ namespace boost { namespace text { namespace detail {
                             list += 3;
                     } else if (
                         key2 == (second_unit & table.comp_2_trail_mask)) {
-                        return ((int32_t)(
-                                    second_unit & ~table.comp_2_trail_mask)
+                        return ((int32_t)(second_unit &
+                                          ~table.comp_2_trail_mask)
                                 << 16) |
                                list[2];
                     } else {
@@ -1067,11 +1070,10 @@ namespace boost { namespace text { namespace detail {
     {
         container::small_vector<char16_t, 1024> s16;
         char8_type min_no_maybe_lead =
-            table.min_comp_no_maybe_cp <= 0x7f
-                ? table.min_comp_no_maybe_cp
-                : table.min_comp_no_maybe_cp <= 0x7ff
-                      ? 0xc0 + (table.min_comp_no_maybe_cp >> 6)
-                      : 0xe0;
+            table.min_comp_no_maybe_cp <= 0x7f ? table.min_comp_no_maybe_cp
+            : table.min_comp_no_maybe_cp <= 0x7ff
+                ? 0xc0 + (table.min_comp_no_maybe_cp >> 6)
+                : 0xe0;
         CharIter prev_boundary = first;
 
         for (;;) {
@@ -1135,7 +1137,8 @@ namespace boost { namespace text { namespace detail {
                 }
             } else if (table.get_jamo_vt(norm16)) {
                 BOOST_ASSERT(
-                    (first - prev_first) == 3 && (char8_type)*prev_first == 0xe1);
+                    (first - prev_first) == 3 &&
+                    (char8_type)*prev_first == 0xe1);
                 int32_t prev =
                     detail::previous_hangul_or_jamo(prev_boundary, prev_first);
                 if ((char8_type)prev_first[1] == 0x85) {
@@ -1153,7 +1156,8 @@ namespace boost { namespace text { namespace detail {
                         if (0 <= t) {
                             int32_t syllable =
                                 SBase +
-                                (l * VCount + ((char8_type)prev_first[2] - 0xa1)) *
+                                (l * VCount +
+                                 ((char8_type)prev_first[2] - 0xa1)) *
                                     TCount +
                                 t;
                             prev_first -= 3;
