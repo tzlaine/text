@@ -34,7 +34,8 @@ namespace boost { namespace text { namespace detail {
             --it;
         }
         auto prev_it =
-            boost::text::find_if_backward(first, it, detail::paragraph_break);
+            std::ranges::find_last_if(first, it, detail::paragraph_break)
+                .begin();
         if (prev_it == it)
             return first;
         return ++prev_it;
@@ -45,7 +46,7 @@ namespace boost { namespace text { namespace detail {
     {
         if (first == last)
             return first;
-        first = boost::text::find_if(
+        first = std::ranges::find_if(
             std::ranges::next(first), last, detail::paragraph_break);
         if (first == last)
             return first;
