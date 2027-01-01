@@ -12,7 +12,6 @@
 #include <boost/text/line_break.hpp>
 #include <boost/text/paragraph_break.hpp>
 #include <boost/text/subrange.hpp>
-#include <boost/text/detail/normalization_data.hpp>
 #include <boost/text/detail/bidirectional.hpp>
 #include <boost/text/detail/iterator.hpp>
 #include <boost/text/detail/generator.hpp>
@@ -2308,47 +2307,44 @@ namespace boost { namespace text {
             bool for_emission = false)
         {
             all_runs_t<CPIter> retval;
-            using iter_t = decltype(first);
-            boost::text::foreach_subrange(
-                first,
-                last,
-                [for_emission, &retval](foreach_subrange_range<iter_t> r) {
-                    if (for_emission) {
-                        // The removal of values in X9 leaves gaps w.r.t. the
-                        // underlying input range.  Also, FSI, LRI, RLI, and
-                        // PDI are not removed then, so we remove them now.
-                        auto it = r.begin();
-                        auto const last = r.end();
-                        while (it != last) {
-                            while (detail::post_l1_removable(*it)) {
-                                ++it;
-                            }
-                            if (it == last)
-                                break;
-
-                            auto next_it = std::adjacent_find(
-                                it,
-                                last,
-                                [](prop_and_embedding_t<CPIter> lhs,
-                                   prop_and_embedding_t<CPIter> rhs) {
-                                    return detail::post_l1_removable(rhs) ||
-                                           std::ranges::next(lhs.it_) !=
-                                               rhs.it_;
-                                });
-                            if (next_it != last)
-                                ++next_it;
-                            retval.push_back(
-                                level_run<CPIter>{it, next_it, false});
-                            it = next_it;
-                        }
-                    } else {
-                        retval.push_back(
-                            level_run<CPIter>{r.begin(), r.end(), false});
-                    }
-                },
-                [](prop_and_embedding_t<CPIter> pae) {
-                    return pae.embedding_;
+            auto subranges =
+                std::ranges::subrange(first, last) |
+                std::views::chunk_by([](prop_and_embedding_t<CPIter> a,
+                                        prop_and_embedding_t<CPIter> b) {
+                    return a.embedding_ == b.embedding_;
                 });
+            for (auto r : subranges) {
+                if (for_emission) {
+                    // The removal of values in X9 leaves gaps w.r.t. the
+                    // underlying input range.  Also, FSI, LRI, RLI, and PDI
+                    // are not removed then, so we remove them now.
+                    auto it = r.begin();
+                    auto const last = r.end();
+                    while (it != last) {
+                        while (detail::post_l1_removable(*it)) {
+                            ++it;
+                        }
+                        if (it == last)
+                            break;
+
+                        auto next_it = std::adjacent_find(
+                            it,
+                            last,
+                            [](prop_and_embedding_t<CPIter> lhs,
+                               prop_and_embedding_t<CPIter> rhs) {
+                                return detail::post_l1_removable(rhs) ||
+                                       std::ranges::next(lhs.it_) != rhs.it_;
+                            });
+                        if (next_it != last)
+                            ++next_it;
+                        retval.push_back(level_run<CPIter>{it, next_it, false});
+                        it = next_it;
+                    }
+                } else {
+                    retval.push_back(
+                        level_run<CPIter>{r.begin(), r.end(), false});
+                }
+            }
             return retval;
         }
 
@@ -2484,11 +2480,11 @@ namespace boost { namespace text {
             auto const first = seq.begin();
             while (it != first) {
                 auto const from_it =
-                    boost::text::find_if_backward(first, it, en);
+                    std::ranges::find_last_if(first, it, en).begin();
                 if (from_it == it)
                     break;
                 auto const pred_it =
-                    boost::text::find_if_backward(first, from_it, strong);
+                    std::ranges::find_last_if(first, from_it, strong).begin();
                 if ((pred_it == from_it && seq.sos() == trigger) ||
                     (*pred_it).prop() == trigger) {
                     (*from_it).prop_ = (char8_type)replacement;
@@ -2578,26 +2574,30 @@ namespace boost { namespace text {
         template<typename CPIter>
         inline void w5(run_sequence_t<CPIter> & seq)
         {
-            using iter_t = decltype(seq.begin());
-            boost::text::foreach_subrange_if(
-                seq.begin(),
-                seq.end(),
-                [](prop_and_embedding_t<CPIter> pae) {
-                    return pae.prop() == bidi_property::ET;
-                },
-                [&seq](foreach_subrange_range<iter_t> r) {
-                    if ((r.begin() != seq.begin() &&
-                         (*std::ranges::prev(r.begin())).prop() ==
-                             bidi_property::EN) ||
-                        (r.end() != seq.end() &&
-                         (*r.end()).prop() == bidi_property::EN)) {
-                        std::transform(
-                            r.begin(),
-                            r.end(),
-                            r.begin(),
-                            set_prop<CPIter>(bidi_property::EN));
-                    }
+            auto const et_prop = [](prop_and_embedding_t<CPIter> pae) {
+                return pae.prop() == bidi_property::ET;
+            };
+            auto subranges =
+                seq | std::views::chunk_by([&](prop_and_embedding_t<CPIter> a,
+                                               prop_and_embedding_t<CPIter> b) {
+                    return et_prop(a) == et_prop(b);
                 });
+            for (auto r : subranges) {
+                if (r.empty() || !et_prop(*r.begin()))
+                    continue;
+
+                if ((r.begin() != seq.begin() &&
+                     (*std::ranges::prev(r.begin())).prop() ==
+                         bidi_property::EN) ||
+                    (r.end() != seq.end() &&
+                     (*r.end()).prop() == bidi_property::EN)) {
+                    std::transform(
+                        r.begin(),
+                        r.end(),
+                        r.begin(),
+                        set_prop<CPIter>(bidi_property::EN));
+                }
+            }
         }
 
         // https://unicode.org/reports/tr9/#W6
@@ -2864,36 +2864,40 @@ namespace boost { namespace text {
                 return pae.prop();
             };
 
-            using iter_t = decltype(seq.begin());
-            boost::text::foreach_subrange_if(
-                seq.begin(),
-                seq.end(),
-                neutral_or_isolate<CPIter>,
-                [&seq, &num_to_r](foreach_subrange_range<iter_t> r) {
-                    auto prev_prop = seq.sos();
-                    if (r.begin() != seq.begin())
-                        prev_prop = num_to_r(*std::ranges::prev(r.begin()));
-                    auto next_prop = seq.eos();
-                    if (r.end() != seq.end())
-                        next_prop = num_to_r(*r.end());
-
-                    if (prev_prop == bidi_property::L &&
-                        next_prop == bidi_property::L) {
-                        std::transform(
-                            r.begin(),
-                            r.end(),
-                            r.begin(),
-                            set_prop<CPIter>(bidi_property::L));
-                    } else if (
-                        prev_prop == bidi_property::R &&
-                        next_prop == bidi_property::R) {
-                        std::transform(
-                            r.begin(),
-                            r.end(),
-                            r.begin(),
-                            set_prop<CPIter>(bidi_property::R));
-                    }
+            auto subranges =
+                seq | std::views::chunk_by([](prop_and_embedding_t<CPIter> a,
+                                              prop_and_embedding_t<CPIter> b) {
+                    return neutral_or_isolate<CPIter>(a) ==
+                           neutral_or_isolate<CPIter>(b);
                 });
+            for (auto r : subranges) {
+                if (r.empty() || !neutral_or_isolate<CPIter>(*r.begin()))
+                    continue;
+
+                auto prev_prop = seq.sos();
+                if (r.begin() != seq.begin())
+                    prev_prop = num_to_r(*std::ranges::prev(r.begin()));
+                auto next_prop = seq.eos();
+                if (r.end() != seq.end())
+                    next_prop = num_to_r(*r.end());
+
+                if (prev_prop == bidi_property::L &&
+                    next_prop == bidi_property::L) {
+                    std::transform(
+                        r.begin(),
+                        r.end(),
+                        r.begin(),
+                        set_prop<CPIter>(bidi_property::L));
+                } else if (
+                    prev_prop == bidi_property::R &&
+                    next_prop == bidi_property::R) {
+                    std::transform(
+                        r.begin(),
+                        r.end(),
+                        r.begin(),
+                        set_prop<CPIter>(bidi_property::R));
+                }
+            }
         }
 
         // https://unicode.org/reports/tr9/#N2
@@ -2958,41 +2962,47 @@ namespace boost { namespace text {
             }
 
             // L1.3, L1.4
-            using iter_t = decltype(line.begin().base());
-            auto const last = line.end().base();
-            boost::text::foreach_subrange_if(
-                line.begin().base().base(),
-                line.end().base().base(),
-                [](prop_and_embedding_t<CPIter> pae) {
-                    auto const original_prop = boost::text::bidi_prop(pae.cp());
-                    return original_prop == bidi_property::WS ||
-                           original_prop == bidi_property::FSI ||
-                           original_prop == bidi_property::LRI ||
-                           original_prop == bidi_property::RLI ||
-                           original_prop == bidi_property::PDI;
-                },
-                [paragraph_embedding_level,
-                 last](foreach_subrange_range<iter_t> r) {
-                    bool reset = r.end() == last;
-                    if (!reset) {
-                        auto const original_next_prop =
-                            boost::text::bidi_prop(r.end().base()->cp());
-                        reset = original_next_prop == bidi_property::S ||
-                                original_next_prop == bidi_property::B;
-                    }
+            auto const prop_of_interest = [](prop_and_embedding_t<CPIter> pae) {
+                auto const original_prop = text::bidi_prop(pae.cp());
+                return original_prop == bidi_property::WS ||
+                       original_prop == bidi_property::FSI ||
+                       original_prop == bidi_property::LRI ||
+                       original_prop == bidi_property::RLI ||
+                       original_prop == bidi_property::PDI;
+            };
 
-                    if (reset) {
-                        std::transform(
-                            r.begin().base(),
-                            r.end().base(),
-                            r.begin().base(),
-                            [paragraph_embedding_level](
-                                prop_and_embedding_t<CPIter> pae) {
-                                pae.embedding_ = paragraph_embedding_level;
-                                return pae;
-                            });
-                    }
+            auto const last = line.end().base();
+            auto subranges =
+                std::ranges::subrange(
+                    line.begin().base().base(), line.end().base().base()) |
+                std::views::chunk_by([](prop_and_embedding_t<CPIter> a,
+                                        prop_and_embedding_t<CPIter> b) {
+                    return prop_of_interest(a) == prop_of_interest(b);
                 });
+            for (auto r : subranges) {
+                if (r.empty() || !prop_of_interest(*r.begin()))
+                    continue;
+
+                bool reset = r.end() == last;
+                if (!reset) {
+                    auto const original_next_prop =
+                        text::bidi_prop(r.end().base()->cp());
+                    reset = original_next_prop == bidi_property::S ||
+                            original_next_prop == bidi_property::B;
+                }
+
+                if (reset) {
+                    std::transform(
+                        r.begin().base(),
+                        r.end().base(),
+                        r.begin().base(),
+                        [paragraph_embedding_level](
+                            prop_and_embedding_t<CPIter> pae) {
+                            pae.embedding_ = paragraph_embedding_level;
+                            return pae;
+                        });
+                }
+            }
         }
 
         template<typename CPIter>
@@ -3048,19 +3058,23 @@ namespace boost { namespace text {
             if (detail::even(lo))
                 ++lo;
             for (int i = hi; i-- > lo;) {
-                boost::text::foreach_subrange_if(
-                    retval.begin(),
-                    retval.end(),
-                    [i](reordered_run<CPIter> run) {
-                        return i <= run.embedding();
-                    },
-                    [](foreach_subrange_range<
-                        typename reordered_runs_t<CPIter>::iterator> r) {
-                        std::reverse(r.begin(), r.end());
-                        for (auto & elem : r) {
-                            elem.reverse();
-                        }
+                auto const ge_i = [i](reordered_run<CPIter> run) {
+                    return i <= run.embedding();
+                };
+                auto subranges =
+                    retval | std::views::chunk_by([&](reordered_run<CPIter> a,
+                                                      reordered_run<CPIter> b) {
+                        return ge_i(a) == ge_i(b);
                     });
+                for (auto r : subranges) {
+                    if (r.empty() || !ge_i(*r.begin()))
+                        continue;
+
+                    std::ranges::reverse(r);
+                    for (auto & elem : r) {
+                        elem.reverse();
+                    }
+                }
             }
             return retval;
         }
@@ -4811,9 +4825,9 @@ namespace boost { namespace text {
 
                 auto operator()(int paragraph_embedding_level) const
                 {
-                    using closure_func_type = decltype(boost::text::bind_back(
+                    using closure_func_type = decltype(std::bind_back(
                         *this, paragraph_embedding_level));
-                    return closure<closure_func_type>(boost::text::bind_back(
+                    return closure<closure_func_type>(std::bind_back(
                         *this, paragraph_embedding_level));
                 }
 
@@ -4950,13 +4964,13 @@ namespace boost { namespace text {
                     int paragraph_embedding_level = -1,
                     bool break_overlong_lines = true) const
                 {
-                    using closure_func_type = decltype(boost::text::bind_back(
+                    using closure_func_type = decltype(std::bind_back(
                         *this,
                         std::move(max_extent),
                         std::move(cp_extent),
                         paragraph_embedding_level,
                         break_overlong_lines));
-                    return closure<closure_func_type>(boost::text::bind_back(
+                    return closure<closure_func_type>(std::bind_back(
                         *this,
                         std::move(max_extent),
                         std::move(cp_extent),
@@ -5050,7 +5064,7 @@ namespace boost { namespace text {
                 auto operator()(int paragraph_embedding_level) const
                 {
                     return closure(
-                        boost::text::bind_back(
+                        std::bind_back(
                             *this, paragraph_embedding_level));
                 }
 
@@ -5195,7 +5209,7 @@ namespace boost { namespace text {
                     bool break_overlong_lines = true) const
                 {
                     return closure(
-                        boost::text::bind_back(
+                        std::bind_back(
                             *this,
                             std::move(max_extent),
                             std::move(cp_extent),

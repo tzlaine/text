@@ -10,7 +10,6 @@
 #include <boost/text/word_break.hpp>
 #include <boost/text/detail/case_constants.hpp>
 #include <boost/text/detail/case_mapping_data.hpp>
-#include <boost/text/detail/normalization_data.hpp>
 #include <boost/text/detail/lazy_segment_range.hpp>
 
 #include <numeric>
