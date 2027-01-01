@@ -2465,9 +2465,9 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
             if (state.it != first && !detail::skippable(state.prev_prop) &&
                 detail::lb9_x(state.prev_prop) &&
                 detail::skippable(state.prop)) {
-                auto temp_it = boost::text::find_if_not(
+                auto temp_it = std::ranges::find_if(
                     std::ranges::next(state.it), last, [](uint32_t cp) {
-                        return detail::skippable(boost::text::line_prop(cp));
+                        return !detail::skippable(text::line_prop(cp));
                     });
                 if (temp_it == last) {
                     state.it = temp_it;
@@ -2498,8 +2498,8 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
         {
             if (before(state.prev_prop)) {
                 auto const it =
-                    boost::text::find_if_not(state.it, last, [](uint32_t cp) {
-                        return boost::text::line_prop(cp) == line_property::SP;
+                    std::ranges::find_if(state.it, last, [](uint32_t cp) {
+                        return text::line_prop(cp) != line_property::SP;
                     });
                 if (it == last)
                     return state;
@@ -2525,12 +2525,13 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
             AfterFunc after)
         {
             if (after(state.prop)) {
-                auto const it = boost::text::find_if_not_backward(
-                    first, state.it, [](uint32_t cp) {
-                        auto const prop = boost::text::line_prop(cp);
-                        return detail::skippable(prop) ||
-                               prop == line_property::SP;
-                    });
+                auto const it =
+                    std::ranges::find_last_if(first, state.it, [](uint32_t cp) {
+                        auto const prop = text::line_prop(cp);
+                        return !(
+                            detail::skippable(prop) ||
+                            prop == line_property::SP);
+                    }).begin();
                 if (it == state.it)
                     return state;
                 auto const temp_prop = boost::text::line_prop(*it);
@@ -2597,43 +2598,45 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
             // it.
             if (state.prop == line_property::SP ||
                 detail::skippable(state.prop)) {
-                auto space_or_skip = [](uint32_t cp) {
-                    auto const prop = boost::text::line_prop(cp);
-                    return prop == line_property::SP || detail::skippable(prop);
+                auto not_space_or_skip = [](uint32_t cp) {
+                    auto const prop = text::line_prop(cp);
+                    return !(
+                        prop == line_property::SP || detail::skippable(prop));
                 };
                 auto it_ =
-                    boost::text::find_if_not_backward(first, it, space_or_skip);
+                    std::ranges::find_last_if(first, it, not_space_or_skip)
+                        .begin();
                 bool in_space_skipper = false;
                 bool backed_up = false;
                 if (it_ != it) {
-                    auto const prop = boost::text::line_prop(*it_);
+                    auto const prop = text::line_prop(*it_);
                     switch (prop) {
                     case line_property::OP: // LB14
                         in_space_skipper = true;
                         break;
                     case line_property::QU: { // LB15
                         auto it_2 =
-                            boost::text::find_if_not(it, last, space_or_skip);
+                            std::ranges::find_if(it, last, not_space_or_skip);
                         in_space_skipper =
                             it_2 != last &&
-                            boost::text::line_prop(*it_2) == line_property::OP;
+                            text::line_prop(*it_2) == line_property::OP;
                         break;
                     }
                     case line_property::CL: // LB16
                     case line_property::CP: {
                         auto it_2 =
-                            boost::text::find_if_not(it, last, space_or_skip);
+                            std::ranges::find_if(it, last, not_space_or_skip);
                         in_space_skipper =
                             it_2 != last &&
-                            boost::text::line_prop(*it_2) == line_property::NS;
+                            text::line_prop(*it_2) == line_property::NS;
                         break;
                     }
                     case line_property::B2: { // LB17
                         auto it_2 =
-                            boost::text::find_if_not(it, last, space_or_skip);
+                            std::ranges::find_if(it, last, not_space_or_skip);
                         in_space_skipper =
                             it_2 != last &&
-                            boost::text::line_prop(*it_2) == line_property::B2;
+                            text::line_prop(*it_2) == line_property::B2;
                         break;
                     }
                     default: break;
@@ -2641,11 +2644,14 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
                     backed_up = in_space_skipper;
                     if (!in_space_skipper && detail::skippable(state.prop)) {
-                        it_ = boost::text::find_if_not_backward(
-                            first, it, [](uint32_t cp) {
-                                return detail::skippable(
-                                    boost::text::line_prop(cp));
-                            });
+                        it_ = std::ranges::find_last_if(
+                                  first,
+                                  it,
+                                  [](uint32_t cp) {
+                                      return !detail::skippable(
+                                          text::line_prop(cp));
+                                  })
+                                  .begin();
                         backed_up = it_ != it;
                     }
 
@@ -2689,11 +2695,14 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
             auto skip = [](detail::line_break_state<CPIter> state,
                            CPIter first) {
                 if (detail::skippable(state.prev_prop)) {
-                    auto temp_it = boost::text::find_if_not_backward(
-                        first, state.it, [](uint32_t cp) {
-                            return detail::skippable(
-                                boost::text::line_prop(cp));
-                        });
+                    auto temp_it =
+                        std::ranges::find_last_if(
+                            first,
+                            state.it,
+                            [](uint32_t cp) {
+                                return !detail::skippable(text::line_prop(cp));
+                            })
+                            .begin();
                     if (temp_it == state.it)
                         return state;
                     auto temp_prev_prop = boost::text::line_prop(*temp_it);
@@ -2811,11 +2820,14 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 }
                 if (state.prev_prop == line_property::SP &&
                     state.prop != line_property::SP) {
-                    auto it = boost::text::find_if_not_backward(
-                        first, state.it, [](uint32_t cp) {
-                            return boost::text::line_prop(cp) ==
-                                   line_property::SP;
-                        });
+                    auto it =
+                        std::ranges::find_last_if(
+                            first,
+                            state.it,
+                            [](uint32_t cp) {
+                                return text::line_prop(cp) != line_property::SP;
+                            })
+                            .begin();
                     if (it != state.it &&
                         boost::text::line_prop(*it) == line_property::ZW)
                         return result_t{state.it, false};
@@ -2861,11 +2873,11 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 }
 
                 // Used in LB24.
-                auto after_nu = [](uint32_t cp) {
+                auto not_after_nu = [](uint32_t cp) {
                     auto const prop = boost::text::line_prop(cp);
-                    return prop == line_property::NU ||
-                           prop == line_property::SY ||
-                           prop == line_property::IS;
+                    return !(
+                        prop == line_property::NU ||
+                        prop == line_property::SY || prop == line_property::IS);
                 };
 
                 // LB13
@@ -2947,9 +2959,10 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 }
 
                 // LB24
-                if (after_nu(*state.it)) {
-                    auto it = boost::text::find_if_not_backward(
-                        first, state.it, after_nu);
+                if (!not_after_nu(*state.it)) {
+                    auto it =
+                        std::ranges::find_last_if(first, state.it, not_after_nu)
+                            .begin();
                     if (it != state.it)
                         ++it;
                     if (it != state.it) {
@@ -3254,11 +3267,11 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 }
 
                 // Used in LB24.
-                auto after_nu = [](uint32_t cp) {
+                auto not_after_nu = [](uint32_t cp) {
                     auto const prop = boost::text::line_prop(cp);
-                    return prop == line_property::NU ||
-                           prop == line_property::SY ||
-                           prop == line_property::IS;
+                    return !(
+                        prop == line_property::NU ||
+                        prop == line_property::SY || prop == line_property::IS);
                 };
 
                 // LB13
@@ -3307,9 +3320,9 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                     // will still break here.
 
                     if (state.prev_prop == line_property::NU &&
-                        after_nu(*state.it)) {
+                        !not_after_nu(*state.it)) {
                         auto it =
-                            boost::text::find_if_not(state.it, last, after_nu);
+                            std::ranges::find_if(state.it, last, not_after_nu);
                         state.it = --it;
                         state.prop = boost::text::line_prop(*state.it);
                         state.next_prop = line_property::AL;
@@ -3400,9 +3413,9 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
                 // LB24
                 if (state.prev_prop == line_property::NU &&
-                    after_nu(*state.it)) {
+                    !not_after_nu(*state.it)) {
                     auto it =
-                        boost::text::find_if_not(state.it, last, after_nu);
+                        std::ranges::find_if(state.it, last, not_after_nu);
                     state.it = --it;
                     state.prop = boost::text::line_prop(*state.it);
                     state.next_prop = line_property::AL;
