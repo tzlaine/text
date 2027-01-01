@@ -6,7 +6,6 @@
 #ifndef BOOST_TEXT_COLLATE_HPP
 #define BOOST_TEXT_COLLATE_HPP
 
-#include <boost/text/algorithm.hpp>
 #include <boost/text/collation_fwd.hpp>
 #include <boost/text/normalize.hpp>
 #include <boost/text/normalize_string.hpp>

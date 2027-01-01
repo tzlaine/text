@@ -6,7 +6,7 @@
 #ifndef BOOST_TEXT_DETAIL_MAKE_CONTAINER_HPP
 #define BOOST_TEXT_DETAIL_MAKE_CONTAINER_HPP
 
-#include <boost/text/algorithm.hpp>
+#include <ranges>
 
 
 namespace boost { namespace text { namespace detail {
@@ -21,7 +21,7 @@ namespace boost { namespace text { namespace detail {
     {
         return Container(
             first,
-            std::ranges::next(first, boost::text::distance(first, last)));
+            std::ranges::next(first, std::ranges::distance(first, last)));
     }
 
 }}}

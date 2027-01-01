@@ -579,10 +579,9 @@ namespace boost::text {
                 if (find_it != last && detail::cased(*find_it))
                     return final_sigma_state_t::none;
 
-                find_it =
-                    boost::text::find_if_backward(first, it, [](uint32_t cp) {
-                        return !detail::case_ignorable(cp);
-                    });
+                find_it = std::ranges::find_last_if(first, it, [](uint32_t cp) {
+                              return !detail::case_ignorable(cp);
+                          }).begin();
                 if (find_it != it && detail::cased(*find_it))
                     return final_sigma_state_t::before_after;
 
@@ -698,10 +697,12 @@ namespace boost::text {
 
                     if (all_conditions &
                         (uint16_t)case_condition::After_Soft_Dotted) {
-                        auto find_it = boost::text::find_if_backward(
-                            first, it, [](uint32_t cp) {
-                                return ccc_230_0(cp);
-                            });
+                        auto find_it =
+                            std::ranges::find_last_if(
+                                first,
+                                it,
+                                [](uint32_t cp) { return ccc_230_0(cp); })
+                                .begin();
                         if (find_it != it) {
                             if (detail::soft_dotted(*find_it)) {
                                 conditions |=
@@ -746,10 +747,12 @@ namespace boost::text {
                     }
 
                     if (all_conditions & (uint16_t)case_condition::After_I) {
-                        auto find_it = boost::text::find_if_backward(
-                            first, it, [](uint32_t cp) {
-                                return ccc_230_0(cp);
-                            });
+                        auto find_it =
+                            std::ranges::find_last_if(
+                                first,
+                                it,
+                                [](uint32_t cp) { return ccc_230_0(cp); })
+                                .begin();
                         if (find_it != it) {
                             if (*find_it == 0x0049)
                                 conditions |= (uint16_t)case_condition::After_I;

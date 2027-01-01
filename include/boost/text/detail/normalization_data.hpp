@@ -6,13 +6,13 @@
 #ifndef BOOST_TEXT_DETAIL_NORMALIZATION_DATA_HPP
 #define BOOST_TEXT_DETAIL_NORMALIZATION_DATA_HPP
 
-#include <boost/text/algorithm.hpp>
 #include <boost/text/normalize_fwd.hpp>
 #include <boost/text/transcode_iterator.hpp>
 #include <boost/text/detail/lzw.hpp>
 
 #include <boost/container/small_vector.hpp>
 
+#include <algorithm>
 #include <array>
 #include <list>
 #include <unordered_map>
@@ -375,7 +375,8 @@ namespace boost { namespace text { namespace detail {
     I last_stable_cp(I first, S last)
     {
         auto const it =
-            find_if_backward(first, last, detail::stable_code_point<N>);
+            std::ranges::find_last_if(first, last, detail::stable_code_point<N>)
+                .begin();
         if (it == last)
             return first;
         return it;
@@ -388,7 +389,7 @@ namespace boost { namespace text { namespace detail {
 #endif
     I first_stable_cp(I first, S last)
     {
-        return find_if(first, last, detail::stable_code_point<N>);
+        return std::ranges::find_if(first, last, detail::stable_code_point<N>);
     }
 
     struct lzw_to_cp_props_iter

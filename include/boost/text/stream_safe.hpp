@@ -6,7 +6,6 @@
 #ifndef BOOST_TEXT_STREAM_SAFE_HPP
 #define BOOST_TEXT_STREAM_SAFE_HPP
 
-#include <boost/text/algorithm.hpp>
 #include <boost/text/concepts.hpp>
 #include <boost/text/dangling.hpp>
 #include <boost/text/in_out_result.hpp>
@@ -396,8 +395,9 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
                 --nonstarters_;
             } else {
                 auto const initial_it = it_;
-                auto it = text::find_if_backward(
-                    first, it_, [](auto cp) { return detail::ccc(cp) == 0; });
+                auto it = std::ranges::find_last_if(first, it_, [](auto cp) {
+                              return detail::ccc(cp) == 0;
+                          }).begin();
                 auto const from = it == it_ ? first : std::ranges::next(it);
                 std::ptrdiff_t const nonstarters = std::distance(from, it_);
                 nonstarters_ = (std::min)(

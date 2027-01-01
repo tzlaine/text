@@ -459,7 +459,7 @@ namespace boost { namespace text { namespace detail {
     template<typename CharIter, typename Sentinel>
     int32_t jamo_t_minus_base(CharIter first, Sentinel last)
     {
-        if (3 <= boost::text::distance(first, last) &&
+        if (3 <= std::ranges::distance(first, last) &&
             (char8_type)*first == 0xe1) {
             if ((char8_type)first[1] == 0x86) {
                 char8_type t = first[2];

@@ -6,7 +6,6 @@
 #ifndef BOOST_TEXT_UNENCODED_ROPE_HPP
 #define BOOST_TEXT_UNENCODED_ROPE_HPP
 
-#include <boost/text/algorithm.hpp>
 #include <boost/text/estimated_width.hpp>
 #include <boost/text/segmented_vector.hpp>
 #include <boost/text/transcode_view.hpp>
@@ -188,7 +187,7 @@ namespace boost { namespace text {
         {
             if (this->empty())
                 return rhs.empty() ? 0 : -1;
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                 begin(), end(), rhs.begin(), rhs.end());
         }
 
@@ -403,84 +402,84 @@ namespace boost { namespace text {
         friend bool
         operator==(value_type const * lhs, basic_unencoded_rope rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs, null_sentinel, rhs.begin(), rhs.end()) == 0;
         }
 
         friend bool
         operator==(basic_unencoded_rope lhs, value_type const * rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs.begin(), lhs.end(), rhs, null_sentinel) == 0;
         }
 
         friend bool
         operator!=(value_type const * lhs, basic_unencoded_rope rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs, null_sentinel, rhs.begin(), rhs.end()) != 0;
         }
 
         friend bool
         operator!=(basic_unencoded_rope lhs, value_type const * rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs.begin(), lhs.end(), rhs, null_sentinel) != 0;
         }
 
         friend bool
         operator<(value_type const * lhs, basic_unencoded_rope rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs, null_sentinel, rhs.begin(), rhs.end()) < 0;
         }
 
         friend bool
         operator<(basic_unencoded_rope lhs, value_type const * rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs.begin(), lhs.end(), rhs, null_sentinel) < 0;
         }
 
         friend bool
         operator<=(value_type const * lhs, basic_unencoded_rope rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs, null_sentinel, rhs.begin(), rhs.end()) <= 0;
         }
 
         friend bool
         operator<=(basic_unencoded_rope lhs, value_type const * rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs.begin(), lhs.end(), rhs, null_sentinel) <= 0;
         }
 
         friend bool
         operator>(value_type const * lhs, basic_unencoded_rope rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs, null_sentinel, rhs.begin(), rhs.end()) > 0;
         }
 
         friend bool
         operator>(basic_unencoded_rope lhs, value_type const * rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs.begin(), lhs.end(), rhs, null_sentinel) > 0;
         }
 
         friend bool
         operator>=(value_type const * lhs, basic_unencoded_rope rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs, null_sentinel, rhs.begin(), rhs.end()) >= 0;
         }
 
         friend bool
         operator>=(basic_unencoded_rope lhs, value_type const * rhs)
         {
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                        lhs.begin(), lhs.end(), rhs, null_sentinel) >= 0;
         }
 
@@ -574,7 +573,7 @@ namespace boost { namespace text {
             (!std::is_same_v<T, basic_unencoded_rope<Char, String>>)
     // clang-format on
     {
-        return boost::text::lexicographical_compare_three_way(
+        return std::lexicographical_compare_three_way(
                    std::ranges::begin(lhs),
                    std::ranges::end(lhs),
                    std::ranges::begin(rhs),
@@ -590,7 +589,7 @@ namespace boost { namespace text {
             (!std::is_same_v<T, basic_unencoded_rope<Char, String>>)
     // clang-format on
     {
-        return boost::text::lexicographical_compare_three_way(
+        return std::lexicographical_compare_three_way(
                    std::ranges::begin(lhs),
                    std::ranges::end(lhs),
                    std::ranges::begin(rhs),
@@ -606,7 +605,7 @@ namespace boost { namespace text {
             (!std::is_same_v<T, basic_unencoded_rope<Char, String>>)
     // clang-format on
     {
-        return boost::text::lexicographical_compare_three_way(
+        return std::lexicographical_compare_three_way(
                    std::ranges::begin(lhs),
                    std::ranges::end(lhs),
                    std::ranges::begin(rhs),
@@ -622,7 +621,7 @@ namespace boost { namespace text {
             (!std::is_same_v<T, basic_unencoded_rope<Char, String>>)
     // clang-format on
     {
-        return boost::text::lexicographical_compare_three_way(
+        return std::lexicographical_compare_three_way(
                    std::ranges::begin(lhs),
                    std::ranges::end(lhs),
                    std::ranges::begin(rhs),
@@ -638,7 +637,7 @@ namespace boost { namespace text {
             (!std::is_same_v<T, basic_unencoded_rope<Char, String>>)
     // clang-format on
     {
-        return boost::text::lexicographical_compare_three_way(
+        return std::lexicographical_compare_three_way(
                    std::ranges::begin(lhs),
                    std::ranges::end(lhs),
                    std::ranges::begin(rhs),
@@ -654,7 +653,7 @@ namespace boost { namespace text {
             (!std::is_same_v<T, basic_unencoded_rope<Char, String>>)
     // clang-format on
     {
-        return boost::text::lexicographical_compare_three_way(
+        return std::lexicographical_compare_three_way(
                    std::ranges::begin(lhs),
                    std::ranges::end(lhs),
                    std::ranges::begin(rhs),
@@ -670,7 +669,7 @@ namespace boost { namespace text {
             (!std::is_same_v<T, basic_unencoded_rope<Char, String>>)
     // clang-format on
     {
-        return boost::text::lexicographical_compare_three_way(
+        return std::lexicographical_compare_three_way(
                    std::ranges::begin(lhs),
                    std::ranges::end(lhs),
                    std::ranges::begin(rhs),
@@ -686,7 +685,7 @@ namespace boost { namespace text {
             (!std::is_same_v<T, basic_unencoded_rope<Char, String>>)
     // clang-format on
     {
-        return boost::text::lexicographical_compare_three_way(
+        return std::lexicographical_compare_three_way(
                    std::ranges::begin(lhs),
                    std::ranges::end(lhs),
                    std::ranges::begin(rhs),

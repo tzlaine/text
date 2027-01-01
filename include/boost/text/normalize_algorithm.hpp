@@ -6,7 +6,6 @@
 #ifndef BOOST_TEXT_NORMALIZE_ALGORITHM_HPP
 #define BOOST_TEXT_NORMALIZE_ALGORITHM_HPP
 
-#include <boost/text/algorithm.hpp>
 #include <boost/text/concepts.hpp>
 #include <boost/text/normalize_fwd.hpp>
 #include <boost/text/stream_safe.hpp>

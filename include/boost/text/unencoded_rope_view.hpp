@@ -210,7 +210,7 @@ namespace boost { namespace text {
                 return ref_.tv_.compare(rhs.ref_.tv_);
             if (this->empty())
                 return rhs.empty() ? 0 : -1;
-            return boost::text::lexicographical_compare_three_way(
+            return std::lexicographical_compare_three_way(
                 begin(), end(), rhs.begin(), rhs.end());
         }
 

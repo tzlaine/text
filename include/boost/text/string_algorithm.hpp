@@ -6,7 +6,6 @@
 #ifndef BOOST_TEXT_STRING_ALGORITHM_HPP
 #define BOOST_TEXT_STRING_ALGORITHM_HPP
 
-#include <boost/text/algorithm.hpp>
 #include <boost/text/concepts.hpp>
 #include <boost/text/grapheme_view.hpp>
 #include <boost/text/string_view.hpp>

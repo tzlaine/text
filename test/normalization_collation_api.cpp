@@ -105,7 +105,8 @@ TEST(sentinel_apis, nfd)
 
         {
             EXPECT_EQ(
-                distance(c1.begin(), c1.end()), distance(c3.begin(), c3.end()));
+                std::ranges::distance(c1.begin(), c1.end()),
+                std::ranges::distance(c3.begin(), c3.end()));
             auto c1_it = c1.begin();
             auto c3_it = c3.begin();
             int i = 0;
@@ -116,7 +117,8 @@ TEST(sentinel_apis, nfd)
 
         {
             EXPECT_EQ(
-                distance(c2.begin(), c2.end()), distance(c3.begin(), c3.end()));
+                std::ranges::distance(c2.begin(), c2.end()),
+                std::ranges::distance(c3.begin(), c3.end()));
             auto c2_it = c2.begin();
             auto c3_it = c3.begin();
             int i = 0;
@@ -127,7 +129,8 @@ TEST(sentinel_apis, nfd)
 
         {
             EXPECT_EQ(
-                distance(c4.begin(), c4.end()), distance(c5.begin(), c5.end()));
+                std::ranges::distance(c4.begin(), c4.end()),
+                std::ranges::distance(c5.begin(), c5.end()));
             auto c4_it = c4.begin();
             auto c5_it = c5.begin();
             int i = 0;
