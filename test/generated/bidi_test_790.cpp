@@ -25,7 +25,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI CS; 2 ('LTR') (line 395001)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -46,7 +46,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -65,7 +65,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -75,7 +75,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI NSM; 2 ('LTR') (line 395002)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -96,7 +96,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -115,7 +115,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -125,7 +125,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI B; 2 ('LTR') (line 395003)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -146,7 +146,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -165,7 +165,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -175,7 +175,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI S; 2 ('LTR') (line 395004)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -196,7 +196,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -215,7 +215,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -225,7 +225,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI WS; 2 ('LTR') (line 395005)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -246,7 +246,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -265,7 +265,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -275,7 +275,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI ON; 2 ('LTR') (line 395006)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -296,7 +296,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -315,7 +315,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -325,7 +325,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI LRI; 2 ('LTR') (line 395007)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -346,7 +346,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -365,7 +365,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -375,7 +375,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI RLI; 2 ('LTR') (line 395008)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -396,7 +396,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -415,7 +415,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -425,7 +425,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI FSI; 2 ('LTR') (line 395009)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -446,7 +446,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -465,7 +465,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -475,7 +475,7 @@ TEST(bidi, bidi_790_000)
 
     {
         // EN R PDI PDI; 2 ('LTR') (line 395010)
-        std::vector<uint32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x05BE, 0x2069, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -496,7 +496,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -515,7 +515,7 @@ TEST(bidi, bidi_790_000)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -532,7 +532,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L L; 2 ('LTR') (line 395011)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -553,7 +553,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -572,7 +572,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -582,7 +582,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L EN; 2 ('LTR') (line 395012)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0030 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0030 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -603,7 +603,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -622,7 +622,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -632,7 +632,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L ES; 2 ('LTR') (line 395013)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x002B };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -653,7 +653,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -672,7 +672,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -682,7 +682,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L ET; 2 ('LTR') (line 395014)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -703,7 +703,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -722,7 +722,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -732,7 +732,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L CS; 2 ('LTR') (line 395015)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -753,7 +753,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -772,7 +772,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -782,7 +782,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L NSM; 2 ('LTR') (line 395016)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -803,7 +803,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -822,7 +822,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -832,7 +832,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L B; 2 ('LTR') (line 395017)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -853,7 +853,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -872,7 +872,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -882,7 +882,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L S; 2 ('LTR') (line 395018)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -903,7 +903,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -922,7 +922,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -932,7 +932,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L WS; 2 ('LTR') (line 395019)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -953,7 +953,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -972,7 +972,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -982,7 +982,7 @@ TEST(bidi, bidi_790_001)
 
     {
         // EN AL L ON; 2 ('LTR') (line 395020)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1003,7 +1003,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1022,7 +1022,7 @@ TEST(bidi, bidi_790_001)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1039,7 +1039,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL L LRI; 2 ('LTR') (line 395021)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1060,7 +1060,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1079,7 +1079,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1089,7 +1089,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL L RLI; 2 ('LTR') (line 395022)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1110,7 +1110,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1129,7 +1129,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1139,7 +1139,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL L FSI; 2 ('LTR') (line 395023)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1160,7 +1160,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1179,7 +1179,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1189,7 +1189,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL L PDI; 2 ('LTR') (line 395024)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0041, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1210,7 +1210,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1229,7 +1229,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1239,7 +1239,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL ES L; 2 ('LTR') (line 395025)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1260,7 +1260,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1279,7 +1279,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1289,7 +1289,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL ES ES; 2 ('LTR') (line 395026)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x002B };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1310,7 +1310,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1329,7 +1329,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1339,7 +1339,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL ES ET; 2 ('LTR') (line 395027)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1360,7 +1360,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1379,7 +1379,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1389,7 +1389,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL ES CS; 2 ('LTR') (line 395028)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1410,7 +1410,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1429,7 +1429,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1439,7 +1439,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL ES NSM; 2 ('LTR') (line 395029)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1460,7 +1460,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1479,7 +1479,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1489,7 +1489,7 @@ TEST(bidi, bidi_790_002)
 
     {
         // EN AL ES B; 2 ('LTR') (line 395030)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1510,7 +1510,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1529,7 +1529,7 @@ TEST(bidi, bidi_790_002)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1546,7 +1546,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ES S; 2 ('LTR') (line 395031)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1567,7 +1567,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1586,7 +1586,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1596,7 +1596,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ES WS; 2 ('LTR') (line 395032)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1617,7 +1617,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1636,7 +1636,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1646,7 +1646,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ES ON; 2 ('LTR') (line 395033)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1667,7 +1667,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1686,7 +1686,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1696,7 +1696,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ES LRI; 2 ('LTR') (line 395034)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1717,7 +1717,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1736,7 +1736,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1746,7 +1746,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ES RLI; 2 ('LTR') (line 395035)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1767,7 +1767,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1786,7 +1786,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1796,7 +1796,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ES FSI; 2 ('LTR') (line 395036)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1817,7 +1817,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1836,7 +1836,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1846,7 +1846,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ES PDI; 2 ('LTR') (line 395037)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002B, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1867,7 +1867,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1886,7 +1886,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1896,7 +1896,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ET L; 2 ('LTR') (line 395038)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1917,7 +1917,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1936,7 +1936,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1946,7 +1946,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ET ES; 2 ('LTR') (line 395039)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x002B };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -1967,7 +1967,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1986,7 +1986,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -1996,7 +1996,7 @@ TEST(bidi, bidi_790_003)
 
     {
         // EN AL ET ET; 2 ('LTR') (line 395040)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2017,7 +2017,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2036,7 +2036,7 @@ TEST(bidi, bidi_790_003)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2053,7 +2053,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET CS; 2 ('LTR') (line 395041)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2074,7 +2074,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2093,7 +2093,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2103,7 +2103,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET NSM; 2 ('LTR') (line 395042)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2124,7 +2124,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2143,7 +2143,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2153,7 +2153,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET B; 2 ('LTR') (line 395043)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2174,7 +2174,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2193,7 +2193,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2203,7 +2203,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET S; 2 ('LTR') (line 395044)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2224,7 +2224,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2243,7 +2243,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2253,7 +2253,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET WS; 2 ('LTR') (line 395045)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2274,7 +2274,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2293,7 +2293,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2303,7 +2303,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET ON; 2 ('LTR') (line 395046)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2324,7 +2324,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2343,7 +2343,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2353,7 +2353,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET LRI; 2 ('LTR') (line 395047)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2374,7 +2374,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2393,7 +2393,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2403,7 +2403,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET RLI; 2 ('LTR') (line 395048)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2424,7 +2424,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2443,7 +2443,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2453,7 +2453,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET FSI; 2 ('LTR') (line 395049)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2474,7 +2474,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2493,7 +2493,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2503,7 +2503,7 @@ TEST(bidi, bidi_790_004)
 
     {
         // EN AL ET PDI; 2 ('LTR') (line 395050)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0023, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2524,7 +2524,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2543,7 +2543,7 @@ TEST(bidi, bidi_790_004)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2560,7 +2560,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS L; 2 ('LTR') (line 395051)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2581,7 +2581,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2600,7 +2600,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2610,7 +2610,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS ES; 2 ('LTR') (line 395052)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x002B };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2631,7 +2631,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2650,7 +2650,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2660,7 +2660,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS ET; 2 ('LTR') (line 395053)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2681,7 +2681,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2700,7 +2700,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2710,7 +2710,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS CS; 2 ('LTR') (line 395054)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2731,7 +2731,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2750,7 +2750,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2760,7 +2760,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS NSM; 2 ('LTR') (line 395055)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2781,7 +2781,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2800,7 +2800,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2810,7 +2810,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS B; 2 ('LTR') (line 395056)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2831,7 +2831,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2850,7 +2850,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2860,7 +2860,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS S; 2 ('LTR') (line 395057)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2881,7 +2881,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2900,7 +2900,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2910,7 +2910,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS WS; 2 ('LTR') (line 395058)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2931,7 +2931,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2950,7 +2950,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -2960,7 +2960,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS ON; 2 ('LTR') (line 395059)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -2981,7 +2981,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3000,7 +3000,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3010,7 +3010,7 @@ TEST(bidi, bidi_790_005)
 
     {
         // EN AL CS LRI; 2 ('LTR') (line 395060)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3031,7 +3031,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3050,7 +3050,7 @@ TEST(bidi, bidi_790_005)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3067,7 +3067,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL CS RLI; 2 ('LTR') (line 395061)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3088,7 +3088,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3107,7 +3107,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3117,7 +3117,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL CS FSI; 2 ('LTR') (line 395062)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3138,7 +3138,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3157,7 +3157,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3167,7 +3167,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL CS PDI; 2 ('LTR') (line 395063)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x002C, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3188,7 +3188,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3207,7 +3207,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3217,7 +3217,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL S L; 2 ('LTR') (line 395064)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3238,7 +3238,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3257,7 +3257,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3267,7 +3267,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL S ES; 2 ('LTR') (line 395065)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x002B };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3288,7 +3288,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3307,7 +3307,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3317,7 +3317,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL S ET; 2 ('LTR') (line 395066)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3338,7 +3338,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3357,7 +3357,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3367,7 +3367,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL S CS; 2 ('LTR') (line 395067)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3388,7 +3388,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3407,7 +3407,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3417,7 +3417,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL S NSM; 2 ('LTR') (line 395068)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3438,7 +3438,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3457,7 +3457,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3467,7 +3467,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL S B; 2 ('LTR') (line 395069)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3488,7 +3488,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3507,7 +3507,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3517,7 +3517,7 @@ TEST(bidi, bidi_790_006)
 
     {
         // EN AL S S; 2 ('LTR') (line 395070)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3538,7 +3538,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3557,7 +3557,7 @@ TEST(bidi, bidi_790_006)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3574,7 +3574,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL S WS; 2 ('LTR') (line 395071)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3595,7 +3595,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3614,7 +3614,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3624,7 +3624,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL S ON; 2 ('LTR') (line 395072)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3645,7 +3645,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3664,7 +3664,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3674,7 +3674,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL S LRI; 2 ('LTR') (line 395073)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3695,7 +3695,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3714,7 +3714,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3724,7 +3724,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL S RLI; 2 ('LTR') (line 395074)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3745,7 +3745,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3764,7 +3764,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3774,7 +3774,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL S FSI; 2 ('LTR') (line 395075)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3795,7 +3795,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3814,7 +3814,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3824,7 +3824,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL S PDI; 2 ('LTR') (line 395076)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0009, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3845,7 +3845,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3864,7 +3864,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3874,7 +3874,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL WS L; 2 ('LTR') (line 395077)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3895,7 +3895,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3914,7 +3914,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3924,7 +3924,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL WS ES; 2 ('LTR') (line 395078)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x002B };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3945,7 +3945,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3964,7 +3964,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -3974,7 +3974,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL WS ET; 2 ('LTR') (line 395079)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -3995,7 +3995,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4014,7 +4014,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4024,7 +4024,7 @@ TEST(bidi, bidi_790_007)
 
     {
         // EN AL WS CS; 2 ('LTR') (line 395080)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4045,7 +4045,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4064,7 +4064,7 @@ TEST(bidi, bidi_790_007)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4081,7 +4081,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS NSM; 2 ('LTR') (line 395081)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4102,7 +4102,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4121,7 +4121,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4131,7 +4131,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS B; 2 ('LTR') (line 395082)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4152,7 +4152,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4171,7 +4171,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4181,7 +4181,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS S; 2 ('LTR') (line 395083)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4202,7 +4202,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4221,7 +4221,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4231,7 +4231,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS WS; 2 ('LTR') (line 395084)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4252,7 +4252,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4271,7 +4271,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4281,7 +4281,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS ON; 2 ('LTR') (line 395085)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4302,7 +4302,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4321,7 +4321,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4331,7 +4331,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS LRI; 2 ('LTR') (line 395086)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4352,7 +4352,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4371,7 +4371,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4381,7 +4381,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS RLI; 2 ('LTR') (line 395087)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4402,7 +4402,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4421,7 +4421,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4431,7 +4431,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS FSI; 2 ('LTR') (line 395088)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4452,7 +4452,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4471,7 +4471,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4481,7 +4481,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL WS PDI; 2 ('LTR') (line 395089)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0020, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4502,7 +4502,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4521,7 +4521,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4531,7 +4531,7 @@ TEST(bidi, bidi_790_008)
 
     {
         // EN AL ON L; 2 ('LTR') (line 395090)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4552,7 +4552,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4571,7 +4571,7 @@ TEST(bidi, bidi_790_008)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4588,7 +4588,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON ES; 2 ('LTR') (line 395091)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x002B };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4609,7 +4609,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4628,7 +4628,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4638,7 +4638,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON ET; 2 ('LTR') (line 395092)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4659,7 +4659,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4678,7 +4678,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4688,7 +4688,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON CS; 2 ('LTR') (line 395093)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4709,7 +4709,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4728,7 +4728,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4738,7 +4738,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON NSM; 2 ('LTR') (line 395094)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4759,7 +4759,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4778,7 +4778,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4788,7 +4788,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON B; 2 ('LTR') (line 395095)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4809,7 +4809,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4828,7 +4828,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4838,7 +4838,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON S; 2 ('LTR') (line 395096)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4859,7 +4859,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4878,7 +4878,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4888,7 +4888,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON WS; 2 ('LTR') (line 395097)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4909,7 +4909,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4928,7 +4928,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4938,7 +4938,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON ON; 2 ('LTR') (line 395098)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -4959,7 +4959,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4978,7 +4978,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -4988,7 +4988,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON LRI; 2 ('LTR') (line 395099)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5009,7 +5009,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5028,7 +5028,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5038,7 +5038,7 @@ TEST(bidi, bidi_790_009)
 
     {
         // EN AL ON RLI; 2 ('LTR') (line 395100)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5059,7 +5059,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5078,7 +5078,7 @@ TEST(bidi, bidi_790_009)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5095,7 +5095,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL ON FSI; 2 ('LTR') (line 395101)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5116,7 +5116,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5135,7 +5135,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5145,7 +5145,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL ON PDI; 2 ('LTR') (line 395102)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x0021, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5166,7 +5166,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5185,7 +5185,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5195,7 +5195,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL LRI B; 2 ('LTR') (line 395103)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5216,7 +5216,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5235,7 +5235,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5245,7 +5245,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL LRI S; 2 ('LTR') (line 395104)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5266,7 +5266,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5285,7 +5285,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5295,7 +5295,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL LRI WS; 2 ('LTR') (line 395105)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5316,7 +5316,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5335,7 +5335,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5345,7 +5345,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL LRI LRI; 2 ('LTR') (line 395106)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5366,7 +5366,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5385,7 +5385,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5395,7 +5395,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL LRI RLI; 2 ('LTR') (line 395107)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5416,7 +5416,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5435,7 +5435,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5445,7 +5445,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL LRI FSI; 2 ('LTR') (line 395108)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5466,7 +5466,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5485,7 +5485,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5495,7 +5495,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL LRI PDI; 2 ('LTR') (line 395109)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2066, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5516,7 +5516,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5535,7 +5535,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5545,7 +5545,7 @@ TEST(bidi, bidi_790_010)
 
     {
         // EN AL RLI B; 2 ('LTR') (line 395110)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5566,7 +5566,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5585,7 +5585,7 @@ TEST(bidi, bidi_790_010)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5602,7 +5602,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL RLI S; 2 ('LTR') (line 395111)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5623,7 +5623,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5642,7 +5642,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5652,7 +5652,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL RLI WS; 2 ('LTR') (line 395112)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5673,7 +5673,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5692,7 +5692,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5702,7 +5702,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL RLI LRI; 2 ('LTR') (line 395113)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5723,7 +5723,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5742,7 +5742,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5752,7 +5752,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL RLI RLI; 2 ('LTR') (line 395114)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5773,7 +5773,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5792,7 +5792,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5802,7 +5802,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL RLI FSI; 2 ('LTR') (line 395115)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5823,7 +5823,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5842,7 +5842,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5852,7 +5852,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL RLI PDI; 2 ('LTR') (line 395116)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2067, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5873,7 +5873,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5892,7 +5892,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5902,7 +5902,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL FSI B; 2 ('LTR') (line 395117)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5923,7 +5923,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5942,7 +5942,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5952,7 +5952,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL FSI S; 2 ('LTR') (line 395118)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -5973,7 +5973,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -5992,7 +5992,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6002,7 +6002,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL FSI WS; 2 ('LTR') (line 395119)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6023,7 +6023,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6042,7 +6042,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6052,7 +6052,7 @@ TEST(bidi, bidi_790_011)
 
     {
         // EN AL FSI LRI; 2 ('LTR') (line 395120)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6073,7 +6073,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6092,7 +6092,7 @@ TEST(bidi, bidi_790_011)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6109,7 +6109,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL FSI RLI; 2 ('LTR') (line 395121)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6130,7 +6130,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6149,7 +6149,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6159,7 +6159,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL FSI FSI; 2 ('LTR') (line 395122)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6180,7 +6180,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6199,7 +6199,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6209,7 +6209,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL FSI PDI; 2 ('LTR') (line 395123)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2068, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6230,7 +6230,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6249,7 +6249,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6259,7 +6259,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL PDI L; 2 ('LTR') (line 395124)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6280,7 +6280,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6299,7 +6299,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6309,7 +6309,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL PDI ES; 2 ('LTR') (line 395125)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x002B };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6330,7 +6330,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6349,7 +6349,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6359,7 +6359,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL PDI ET; 2 ('LTR') (line 395126)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6380,7 +6380,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6399,7 +6399,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6409,7 +6409,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL PDI CS; 2 ('LTR') (line 395127)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x002C };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6430,7 +6430,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6449,7 +6449,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6459,7 +6459,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL PDI NSM; 2 ('LTR') (line 395128)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6480,7 +6480,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6499,7 +6499,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6509,7 +6509,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL PDI B; 2 ('LTR') (line 395129)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6530,7 +6530,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6549,7 +6549,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6559,7 +6559,7 @@ TEST(bidi, bidi_790_012)
 
     {
         // EN AL PDI S; 2 ('LTR') (line 395130)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6580,7 +6580,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6599,7 +6599,7 @@ TEST(bidi, bidi_790_012)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6616,7 +6616,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // EN AL PDI WS; 2 ('LTR') (line 395131)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6637,7 +6637,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6656,7 +6656,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6666,7 +6666,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // EN AL PDI ON; 2 ('LTR') (line 395132)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6687,7 +6687,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6706,7 +6706,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6716,7 +6716,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // EN AL PDI LRI; 2 ('LTR') (line 395133)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6737,7 +6737,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6756,7 +6756,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6766,7 +6766,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // EN AL PDI RLI; 2 ('LTR') (line 395134)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6787,7 +6787,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6806,7 +6806,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6816,7 +6816,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // EN AL PDI FSI; 2 ('LTR') (line 395135)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6837,7 +6837,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6856,7 +6856,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6866,7 +6866,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // EN AL PDI PDI; 2 ('LTR') (line 395136)
-        std::vector<uint32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0030, 0x0608, 0x2069, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6887,7 +6887,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6906,7 +6906,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6916,7 +6916,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // ES R L L; 2 ('LTR') (line 395137)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6937,7 +6937,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6956,7 +6956,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -6966,7 +6966,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // ES R L EN; 2 ('LTR') (line 395138)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0030 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0030 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -6987,7 +6987,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7006,7 +7006,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7016,7 +7016,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // ES R L ES; 2 ('LTR') (line 395139)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7037,7 +7037,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7056,7 +7056,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7066,7 +7066,7 @@ TEST(bidi, bidi_790_013)
 
     {
         // ES R L ET; 2 ('LTR') (line 395140)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7087,7 +7087,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7106,7 +7106,7 @@ TEST(bidi, bidi_790_013)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7123,7 +7123,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L CS; 2 ('LTR') (line 395141)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7144,7 +7144,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7163,7 +7163,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7173,7 +7173,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L NSM; 2 ('LTR') (line 395142)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7194,7 +7194,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7213,7 +7213,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7223,7 +7223,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L B; 2 ('LTR') (line 395143)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7244,7 +7244,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7263,7 +7263,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7273,7 +7273,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L S; 2 ('LTR') (line 395144)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7294,7 +7294,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7313,7 +7313,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7323,7 +7323,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L WS; 2 ('LTR') (line 395145)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7344,7 +7344,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7363,7 +7363,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7373,7 +7373,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L ON; 2 ('LTR') (line 395146)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7394,7 +7394,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7413,7 +7413,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7423,7 +7423,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L LRI; 2 ('LTR') (line 395147)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7444,7 +7444,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7463,7 +7463,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7473,7 +7473,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L RLI; 2 ('LTR') (line 395148)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7494,7 +7494,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7513,7 +7513,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7523,7 +7523,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L FSI; 2 ('LTR') (line 395149)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7544,7 +7544,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7563,7 +7563,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7573,7 +7573,7 @@ TEST(bidi, bidi_790_014)
 
     {
         // ES R L PDI; 2 ('LTR') (line 395150)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0041, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7594,7 +7594,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7613,7 +7613,7 @@ TEST(bidi, bidi_790_014)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7630,7 +7630,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES L; 2 ('LTR') (line 395151)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7651,7 +7651,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7670,7 +7670,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7680,7 +7680,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES ES; 2 ('LTR') (line 395152)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7701,7 +7701,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7720,7 +7720,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7730,7 +7730,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES ET; 2 ('LTR') (line 395153)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7751,7 +7751,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7770,7 +7770,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7780,7 +7780,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES CS; 2 ('LTR') (line 395154)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7801,7 +7801,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7820,7 +7820,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7830,7 +7830,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES NSM; 2 ('LTR') (line 395155)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7851,7 +7851,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7870,7 +7870,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7880,7 +7880,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES B; 2 ('LTR') (line 395156)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7901,7 +7901,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7920,7 +7920,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7930,7 +7930,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES S; 2 ('LTR') (line 395157)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -7951,7 +7951,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7970,7 +7970,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -7980,7 +7980,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES WS; 2 ('LTR') (line 395158)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8001,7 +8001,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8020,7 +8020,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8030,7 +8030,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES ON; 2 ('LTR') (line 395159)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8051,7 +8051,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8070,7 +8070,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8080,7 +8080,7 @@ TEST(bidi, bidi_790_015)
 
     {
         // ES R ES LRI; 2 ('LTR') (line 395160)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8101,7 +8101,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8120,7 +8120,7 @@ TEST(bidi, bidi_790_015)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8137,7 +8137,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ES RLI; 2 ('LTR') (line 395161)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8158,7 +8158,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8177,7 +8177,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8187,7 +8187,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ES FSI; 2 ('LTR') (line 395162)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8208,7 +8208,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8227,7 +8227,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8237,7 +8237,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ES PDI; 2 ('LTR') (line 395163)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002B, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8258,7 +8258,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8277,7 +8277,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8287,7 +8287,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ET L; 2 ('LTR') (line 395164)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8308,7 +8308,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8327,7 +8327,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8337,7 +8337,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ET ES; 2 ('LTR') (line 395165)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8358,7 +8358,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8377,7 +8377,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8387,7 +8387,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ET ET; 2 ('LTR') (line 395166)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8408,7 +8408,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8427,7 +8427,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8437,7 +8437,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ET CS; 2 ('LTR') (line 395167)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8458,7 +8458,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8477,7 +8477,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8487,7 +8487,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ET NSM; 2 ('LTR') (line 395168)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8508,7 +8508,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8527,7 +8527,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8537,7 +8537,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ET B; 2 ('LTR') (line 395169)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8558,7 +8558,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8577,7 +8577,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8587,7 +8587,7 @@ TEST(bidi, bidi_790_016)
 
     {
         // ES R ET S; 2 ('LTR') (line 395170)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8608,7 +8608,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8627,7 +8627,7 @@ TEST(bidi, bidi_790_016)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8644,7 +8644,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R ET WS; 2 ('LTR') (line 395171)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8665,7 +8665,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8684,7 +8684,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8694,7 +8694,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R ET ON; 2 ('LTR') (line 395172)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8715,7 +8715,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8734,7 +8734,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8744,7 +8744,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R ET LRI; 2 ('LTR') (line 395173)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8765,7 +8765,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8784,7 +8784,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8794,7 +8794,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R ET RLI; 2 ('LTR') (line 395174)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8815,7 +8815,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8834,7 +8834,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8844,7 +8844,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R ET FSI; 2 ('LTR') (line 395175)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8865,7 +8865,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8884,7 +8884,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8894,7 +8894,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R ET PDI; 2 ('LTR') (line 395176)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0023, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8915,7 +8915,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8934,7 +8934,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8944,7 +8944,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R CS L; 2 ('LTR') (line 395177)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -8965,7 +8965,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8984,7 +8984,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -8994,7 +8994,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R CS ES; 2 ('LTR') (line 395178)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9015,7 +9015,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9034,7 +9034,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9044,7 +9044,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R CS ET; 2 ('LTR') (line 395179)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9065,7 +9065,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9084,7 +9084,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9094,7 +9094,7 @@ TEST(bidi, bidi_790_017)
 
     {
         // ES R CS CS; 2 ('LTR') (line 395180)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9115,7 +9115,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9134,7 +9134,7 @@ TEST(bidi, bidi_790_017)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9151,7 +9151,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS NSM; 2 ('LTR') (line 395181)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9172,7 +9172,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9191,7 +9191,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9201,7 +9201,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS B; 2 ('LTR') (line 395182)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9222,7 +9222,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9241,7 +9241,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9251,7 +9251,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS S; 2 ('LTR') (line 395183)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9272,7 +9272,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9291,7 +9291,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9301,7 +9301,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS WS; 2 ('LTR') (line 395184)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9322,7 +9322,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9341,7 +9341,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9351,7 +9351,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS ON; 2 ('LTR') (line 395185)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9372,7 +9372,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9391,7 +9391,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9401,7 +9401,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS LRI; 2 ('LTR') (line 395186)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9422,7 +9422,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9441,7 +9441,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9451,7 +9451,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS RLI; 2 ('LTR') (line 395187)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9472,7 +9472,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9491,7 +9491,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9501,7 +9501,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS FSI; 2 ('LTR') (line 395188)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9522,7 +9522,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9541,7 +9541,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9551,7 +9551,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R CS PDI; 2 ('LTR') (line 395189)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x002C, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9572,7 +9572,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9591,7 +9591,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9601,7 +9601,7 @@ TEST(bidi, bidi_790_018)
 
     {
         // ES R S L; 2 ('LTR') (line 395190)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9622,7 +9622,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9641,7 +9641,7 @@ TEST(bidi, bidi_790_018)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9658,7 +9658,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S ES; 2 ('LTR') (line 395191)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9679,7 +9679,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9698,7 +9698,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9708,7 +9708,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S ET; 2 ('LTR') (line 395192)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9729,7 +9729,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9748,7 +9748,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9758,7 +9758,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S CS; 2 ('LTR') (line 395193)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9779,7 +9779,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9798,7 +9798,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9808,7 +9808,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S NSM; 2 ('LTR') (line 395194)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9829,7 +9829,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9848,7 +9848,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9858,7 +9858,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S B; 2 ('LTR') (line 395195)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9879,7 +9879,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9898,7 +9898,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9908,7 +9908,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S S; 2 ('LTR') (line 395196)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9929,7 +9929,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9948,7 +9948,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9958,7 +9958,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S WS; 2 ('LTR') (line 395197)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -9979,7 +9979,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -9998,7 +9998,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10008,7 +10008,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S ON; 2 ('LTR') (line 395198)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10029,7 +10029,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10048,7 +10048,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10058,7 +10058,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S LRI; 2 ('LTR') (line 395199)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10079,7 +10079,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10098,7 +10098,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10108,7 +10108,7 @@ TEST(bidi, bidi_790_019)
 
     {
         // ES R S RLI; 2 ('LTR') (line 395200)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10129,7 +10129,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10148,7 +10148,7 @@ TEST(bidi, bidi_790_019)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10165,7 +10165,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R S FSI; 2 ('LTR') (line 395201)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10186,7 +10186,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10205,7 +10205,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10215,7 +10215,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R S PDI; 2 ('LTR') (line 395202)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0009, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10236,7 +10236,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10255,7 +10255,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10265,7 +10265,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R WS L; 2 ('LTR') (line 395203)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10286,7 +10286,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10305,7 +10305,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10315,7 +10315,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R WS ES; 2 ('LTR') (line 395204)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10336,7 +10336,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10355,7 +10355,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10365,7 +10365,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R WS ET; 2 ('LTR') (line 395205)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10386,7 +10386,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10405,7 +10405,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10415,7 +10415,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R WS CS; 2 ('LTR') (line 395206)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10436,7 +10436,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10455,7 +10455,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10465,7 +10465,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R WS NSM; 2 ('LTR') (line 395207)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10486,7 +10486,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10505,7 +10505,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10515,7 +10515,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R WS B; 2 ('LTR') (line 395208)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10536,7 +10536,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10555,7 +10555,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10565,7 +10565,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R WS S; 2 ('LTR') (line 395209)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10586,7 +10586,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10605,7 +10605,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10615,7 +10615,7 @@ TEST(bidi, bidi_790_020)
 
     {
         // ES R WS WS; 2 ('LTR') (line 395210)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10636,7 +10636,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10655,7 +10655,7 @@ TEST(bidi, bidi_790_020)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10672,7 +10672,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R WS ON; 2 ('LTR') (line 395211)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10693,7 +10693,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10712,7 +10712,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10722,7 +10722,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R WS LRI; 2 ('LTR') (line 395212)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10743,7 +10743,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10762,7 +10762,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10772,7 +10772,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R WS RLI; 2 ('LTR') (line 395213)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10793,7 +10793,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10812,7 +10812,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10822,7 +10822,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R WS FSI; 2 ('LTR') (line 395214)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10843,7 +10843,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10862,7 +10862,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10872,7 +10872,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R WS PDI; 2 ('LTR') (line 395215)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0020, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10893,7 +10893,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10912,7 +10912,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10922,7 +10922,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R ON L; 2 ('LTR') (line 395216)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10943,7 +10943,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10962,7 +10962,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -10972,7 +10972,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R ON ES; 2 ('LTR') (line 395217)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -10993,7 +10993,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11012,7 +11012,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11022,7 +11022,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R ON ET; 2 ('LTR') (line 395218)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11043,7 +11043,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11062,7 +11062,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11072,7 +11072,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R ON CS; 2 ('LTR') (line 395219)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11093,7 +11093,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11112,7 +11112,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11122,7 +11122,7 @@ TEST(bidi, bidi_790_021)
 
     {
         // ES R ON NSM; 2 ('LTR') (line 395220)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11143,7 +11143,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11162,7 +11162,7 @@ TEST(bidi, bidi_790_021)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11179,7 +11179,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R ON B; 2 ('LTR') (line 395221)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11200,7 +11200,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11219,7 +11219,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11229,7 +11229,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R ON S; 2 ('LTR') (line 395222)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11250,7 +11250,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11269,7 +11269,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11279,7 +11279,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R ON WS; 2 ('LTR') (line 395223)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11300,7 +11300,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11319,7 +11319,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11329,7 +11329,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R ON ON; 2 ('LTR') (line 395224)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11350,7 +11350,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11369,7 +11369,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11379,7 +11379,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R ON LRI; 2 ('LTR') (line 395225)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11400,7 +11400,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11419,7 +11419,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11429,7 +11429,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R ON RLI; 2 ('LTR') (line 395226)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11450,7 +11450,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11469,7 +11469,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11479,7 +11479,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R ON FSI; 2 ('LTR') (line 395227)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11500,7 +11500,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11519,7 +11519,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11529,7 +11529,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R ON PDI; 2 ('LTR') (line 395228)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x0021, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11550,7 +11550,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11569,7 +11569,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11579,7 +11579,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R LRI B; 2 ('LTR') (line 395229)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11600,7 +11600,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11619,7 +11619,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11629,7 +11629,7 @@ TEST(bidi, bidi_790_022)
 
     {
         // ES R LRI S; 2 ('LTR') (line 395230)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11650,7 +11650,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11669,7 +11669,7 @@ TEST(bidi, bidi_790_022)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11686,7 +11686,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R LRI WS; 2 ('LTR') (line 395231)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11707,7 +11707,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11726,7 +11726,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11736,7 +11736,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R LRI LRI; 2 ('LTR') (line 395232)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11757,7 +11757,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11776,7 +11776,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11786,7 +11786,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R LRI RLI; 2 ('LTR') (line 395233)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11807,7 +11807,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11826,7 +11826,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11836,7 +11836,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R LRI FSI; 2 ('LTR') (line 395234)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11857,7 +11857,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11876,7 +11876,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11886,7 +11886,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R LRI PDI; 2 ('LTR') (line 395235)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2066, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11907,7 +11907,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11926,7 +11926,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11936,7 +11936,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R RLI B; 2 ('LTR') (line 395236)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -11957,7 +11957,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11976,7 +11976,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -11986,7 +11986,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R RLI S; 2 ('LTR') (line 395237)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12007,7 +12007,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12026,7 +12026,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12036,7 +12036,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R RLI WS; 2 ('LTR') (line 395238)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12057,7 +12057,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12076,7 +12076,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12086,7 +12086,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R RLI LRI; 2 ('LTR') (line 395239)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12107,7 +12107,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12126,7 +12126,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12136,7 +12136,7 @@ TEST(bidi, bidi_790_023)
 
     {
         // ES R RLI RLI; 2 ('LTR') (line 395240)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12157,7 +12157,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12176,7 +12176,7 @@ TEST(bidi, bidi_790_023)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12193,7 +12193,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R RLI FSI; 2 ('LTR') (line 395241)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12214,7 +12214,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12233,7 +12233,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12243,7 +12243,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R RLI PDI; 2 ('LTR') (line 395242)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2067, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12264,7 +12264,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12283,7 +12283,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12293,7 +12293,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R FSI B; 2 ('LTR') (line 395243)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12314,7 +12314,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12333,7 +12333,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12343,7 +12343,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R FSI S; 2 ('LTR') (line 395244)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12364,7 +12364,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12383,7 +12383,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12393,7 +12393,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R FSI WS; 2 ('LTR') (line 395245)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12414,7 +12414,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12433,7 +12433,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12443,7 +12443,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R FSI LRI; 2 ('LTR') (line 395246)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12464,7 +12464,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12483,7 +12483,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12493,7 +12493,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R FSI RLI; 2 ('LTR') (line 395247)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12514,7 +12514,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12533,7 +12533,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12543,7 +12543,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R FSI FSI; 2 ('LTR') (line 395248)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12564,7 +12564,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12583,7 +12583,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12593,7 +12593,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R FSI PDI; 2 ('LTR') (line 395249)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2068, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12614,7 +12614,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12633,7 +12633,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12643,7 +12643,7 @@ TEST(bidi, bidi_790_024)
 
     {
         // ES R PDI L; 2 ('LTR') (line 395250)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12664,7 +12664,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12683,7 +12683,7 @@ TEST(bidi, bidi_790_024)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12700,7 +12700,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI ES; 2 ('LTR') (line 395251)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12721,7 +12721,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12740,7 +12740,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12750,7 +12750,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI ET; 2 ('LTR') (line 395252)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12771,7 +12771,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12790,7 +12790,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12800,7 +12800,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI CS; 2 ('LTR') (line 395253)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12821,7 +12821,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12840,7 +12840,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12850,7 +12850,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI NSM; 2 ('LTR') (line 395254)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12871,7 +12871,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12890,7 +12890,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12900,7 +12900,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI B; 2 ('LTR') (line 395255)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12921,7 +12921,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12940,7 +12940,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12950,7 +12950,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI S; 2 ('LTR') (line 395256)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -12971,7 +12971,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -12990,7 +12990,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13000,7 +13000,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI WS; 2 ('LTR') (line 395257)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13021,7 +13021,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13040,7 +13040,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13050,7 +13050,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI ON; 2 ('LTR') (line 395258)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13071,7 +13071,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13090,7 +13090,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13100,7 +13100,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI LRI; 2 ('LTR') (line 395259)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13121,7 +13121,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13140,7 +13140,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13150,7 +13150,7 @@ TEST(bidi, bidi_790_025)
 
     {
         // ES R PDI RLI; 2 ('LTR') (line 395260)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13171,7 +13171,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13190,7 +13190,7 @@ TEST(bidi, bidi_790_025)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13207,7 +13207,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES R PDI FSI; 2 ('LTR') (line 395261)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13228,7 +13228,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13247,7 +13247,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13257,7 +13257,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES R PDI PDI; 2 ('LTR') (line 395262)
-        std::vector<uint32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x05BE, 0x2069, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13278,7 +13278,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13297,7 +13297,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13307,7 +13307,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES AL L L; 2 ('LTR') (line 395263)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13328,7 +13328,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13347,7 +13347,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13357,7 +13357,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES AL L EN; 2 ('LTR') (line 395264)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0030 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0030 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13378,7 +13378,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13397,7 +13397,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13407,7 +13407,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES AL L ES; 2 ('LTR') (line 395265)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13428,7 +13428,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13447,7 +13447,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13457,7 +13457,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES AL L ET; 2 ('LTR') (line 395266)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13478,7 +13478,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13497,7 +13497,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13507,7 +13507,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES AL L CS; 2 ('LTR') (line 395267)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13528,7 +13528,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13547,7 +13547,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13557,7 +13557,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES AL L NSM; 2 ('LTR') (line 395268)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13578,7 +13578,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13597,7 +13597,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13607,7 +13607,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES AL L B; 2 ('LTR') (line 395269)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13628,7 +13628,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13647,7 +13647,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13657,7 +13657,7 @@ TEST(bidi, bidi_790_026)
 
     {
         // ES AL L S; 2 ('LTR') (line 395270)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13678,7 +13678,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13697,7 +13697,7 @@ TEST(bidi, bidi_790_026)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13714,7 +13714,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL L WS; 2 ('LTR') (line 395271)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13735,7 +13735,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13754,7 +13754,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13764,7 +13764,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL L ON; 2 ('LTR') (line 395272)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13785,7 +13785,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13804,7 +13804,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13814,7 +13814,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL L LRI; 2 ('LTR') (line 395273)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13835,7 +13835,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13854,7 +13854,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13864,7 +13864,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL L RLI; 2 ('LTR') (line 395274)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13885,7 +13885,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13904,7 +13904,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13914,7 +13914,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL L FSI; 2 ('LTR') (line 395275)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13935,7 +13935,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13954,7 +13954,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -13964,7 +13964,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL L PDI; 2 ('LTR') (line 395276)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0041, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -13985,7 +13985,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14004,7 +14004,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14014,7 +14014,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL ES L; 2 ('LTR') (line 395277)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14035,7 +14035,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14054,7 +14054,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14064,7 +14064,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL ES ES; 2 ('LTR') (line 395278)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14085,7 +14085,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14104,7 +14104,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14114,7 +14114,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL ES ET; 2 ('LTR') (line 395279)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14135,7 +14135,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14154,7 +14154,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14164,7 +14164,7 @@ TEST(bidi, bidi_790_027)
 
     {
         // ES AL ES CS; 2 ('LTR') (line 395280)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14185,7 +14185,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14204,7 +14204,7 @@ TEST(bidi, bidi_790_027)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14221,7 +14221,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES NSM; 2 ('LTR') (line 395281)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14242,7 +14242,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14261,7 +14261,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14271,7 +14271,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES B; 2 ('LTR') (line 395282)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14292,7 +14292,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14311,7 +14311,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14321,7 +14321,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES S; 2 ('LTR') (line 395283)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14342,7 +14342,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14361,7 +14361,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14371,7 +14371,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES WS; 2 ('LTR') (line 395284)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14392,7 +14392,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14411,7 +14411,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14421,7 +14421,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES ON; 2 ('LTR') (line 395285)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14442,7 +14442,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14461,7 +14461,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14471,7 +14471,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES LRI; 2 ('LTR') (line 395286)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14492,7 +14492,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14511,7 +14511,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14521,7 +14521,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES RLI; 2 ('LTR') (line 395287)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14542,7 +14542,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14561,7 +14561,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14571,7 +14571,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES FSI; 2 ('LTR') (line 395288)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14592,7 +14592,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14611,7 +14611,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14621,7 +14621,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ES PDI; 2 ('LTR') (line 395289)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002B, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14642,7 +14642,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14661,7 +14661,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14671,7 +14671,7 @@ TEST(bidi, bidi_790_028)
 
     {
         // ES AL ET L; 2 ('LTR') (line 395290)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14692,7 +14692,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14711,7 +14711,7 @@ TEST(bidi, bidi_790_028)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14728,7 +14728,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET ES; 2 ('LTR') (line 395291)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14749,7 +14749,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14768,7 +14768,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14778,7 +14778,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET ET; 2 ('LTR') (line 395292)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14799,7 +14799,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14818,7 +14818,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14828,7 +14828,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET CS; 2 ('LTR') (line 395293)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14849,7 +14849,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14868,7 +14868,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14878,7 +14878,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET NSM; 2 ('LTR') (line 395294)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14899,7 +14899,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14918,7 +14918,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14928,7 +14928,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET B; 2 ('LTR') (line 395295)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14949,7 +14949,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14968,7 +14968,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -14978,7 +14978,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET S; 2 ('LTR') (line 395296)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -14999,7 +14999,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15018,7 +15018,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15028,7 +15028,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET WS; 2 ('LTR') (line 395297)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15049,7 +15049,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15068,7 +15068,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15078,7 +15078,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET ON; 2 ('LTR') (line 395298)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15099,7 +15099,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15118,7 +15118,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15128,7 +15128,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET LRI; 2 ('LTR') (line 395299)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15149,7 +15149,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15168,7 +15168,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15178,7 +15178,7 @@ TEST(bidi, bidi_790_029)
 
     {
         // ES AL ET RLI; 2 ('LTR') (line 395300)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15199,7 +15199,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15218,7 +15218,7 @@ TEST(bidi, bidi_790_029)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15235,7 +15235,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL ET FSI; 2 ('LTR') (line 395301)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15256,7 +15256,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15275,7 +15275,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15285,7 +15285,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL ET PDI; 2 ('LTR') (line 395302)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0023, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15306,7 +15306,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15325,7 +15325,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15335,7 +15335,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL CS L; 2 ('LTR') (line 395303)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15356,7 +15356,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15375,7 +15375,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15385,7 +15385,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL CS ES; 2 ('LTR') (line 395304)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15406,7 +15406,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15425,7 +15425,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15435,7 +15435,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL CS ET; 2 ('LTR') (line 395305)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15456,7 +15456,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15475,7 +15475,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15485,7 +15485,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL CS CS; 2 ('LTR') (line 395306)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15506,7 +15506,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15525,7 +15525,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15535,7 +15535,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL CS NSM; 2 ('LTR') (line 395307)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15556,7 +15556,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15575,7 +15575,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15585,7 +15585,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL CS B; 2 ('LTR') (line 395308)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15606,7 +15606,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15625,7 +15625,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15635,7 +15635,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL CS S; 2 ('LTR') (line 395309)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15656,7 +15656,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15675,7 +15675,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15685,7 +15685,7 @@ TEST(bidi, bidi_790_030)
 
     {
         // ES AL CS WS; 2 ('LTR') (line 395310)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15706,7 +15706,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15725,7 +15725,7 @@ TEST(bidi, bidi_790_030)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15742,7 +15742,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL CS ON; 2 ('LTR') (line 395311)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15763,7 +15763,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15782,7 +15782,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15792,7 +15792,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL CS LRI; 2 ('LTR') (line 395312)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15813,7 +15813,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15832,7 +15832,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15842,7 +15842,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL CS RLI; 2 ('LTR') (line 395313)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15863,7 +15863,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15882,7 +15882,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15892,7 +15892,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL CS FSI; 2 ('LTR') (line 395314)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15913,7 +15913,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15932,7 +15932,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15942,7 +15942,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL CS PDI; 2 ('LTR') (line 395315)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x002C, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -15963,7 +15963,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15982,7 +15982,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -15992,7 +15992,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL S L; 2 ('LTR') (line 395316)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16013,7 +16013,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16032,7 +16032,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16042,7 +16042,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL S ES; 2 ('LTR') (line 395317)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16063,7 +16063,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16082,7 +16082,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16092,7 +16092,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL S ET; 2 ('LTR') (line 395318)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16113,7 +16113,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16132,7 +16132,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16142,7 +16142,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL S CS; 2 ('LTR') (line 395319)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16163,7 +16163,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16182,7 +16182,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16192,7 +16192,7 @@ TEST(bidi, bidi_790_031)
 
     {
         // ES AL S NSM; 2 ('LTR') (line 395320)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16213,7 +16213,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16232,7 +16232,7 @@ TEST(bidi, bidi_790_031)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16249,7 +16249,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL S B; 2 ('LTR') (line 395321)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16270,7 +16270,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16289,7 +16289,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16299,7 +16299,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL S S; 2 ('LTR') (line 395322)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16320,7 +16320,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16339,7 +16339,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16349,7 +16349,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL S WS; 2 ('LTR') (line 395323)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16370,7 +16370,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16389,7 +16389,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16399,7 +16399,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL S ON; 2 ('LTR') (line 395324)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16420,7 +16420,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16439,7 +16439,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16449,7 +16449,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL S LRI; 2 ('LTR') (line 395325)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16470,7 +16470,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16489,7 +16489,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16499,7 +16499,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL S RLI; 2 ('LTR') (line 395326)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16520,7 +16520,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16539,7 +16539,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16549,7 +16549,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL S FSI; 2 ('LTR') (line 395327)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16570,7 +16570,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16589,7 +16589,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16599,7 +16599,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL S PDI; 2 ('LTR') (line 395328)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0009, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16620,7 +16620,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16639,7 +16639,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16649,7 +16649,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL WS L; 2 ('LTR') (line 395329)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16670,7 +16670,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16689,7 +16689,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16699,7 +16699,7 @@ TEST(bidi, bidi_790_032)
 
     {
         // ES AL WS ES; 2 ('LTR') (line 395330)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16720,7 +16720,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16739,7 +16739,7 @@ TEST(bidi, bidi_790_032)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16756,7 +16756,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS ET; 2 ('LTR') (line 395331)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16777,7 +16777,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16796,7 +16796,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16806,7 +16806,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS CS; 2 ('LTR') (line 395332)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16827,7 +16827,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16846,7 +16846,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16856,7 +16856,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS NSM; 2 ('LTR') (line 395333)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16877,7 +16877,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16896,7 +16896,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16906,7 +16906,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS B; 2 ('LTR') (line 395334)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16927,7 +16927,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16946,7 +16946,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16956,7 +16956,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS S; 2 ('LTR') (line 395335)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -16977,7 +16977,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -16996,7 +16996,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17006,7 +17006,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS WS; 2 ('LTR') (line 395336)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17027,7 +17027,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17046,7 +17046,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17056,7 +17056,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS ON; 2 ('LTR') (line 395337)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17077,7 +17077,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17096,7 +17096,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17106,7 +17106,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS LRI; 2 ('LTR') (line 395338)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17127,7 +17127,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17146,7 +17146,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17156,7 +17156,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS RLI; 2 ('LTR') (line 395339)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17177,7 +17177,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17196,7 +17196,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17206,7 +17206,7 @@ TEST(bidi, bidi_790_033)
 
     {
         // ES AL WS FSI; 2 ('LTR') (line 395340)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17227,7 +17227,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17246,7 +17246,7 @@ TEST(bidi, bidi_790_033)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17263,7 +17263,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL WS PDI; 2 ('LTR') (line 395341)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0020, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17284,7 +17284,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17303,7 +17303,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17313,7 +17313,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON L; 2 ('LTR') (line 395342)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17334,7 +17334,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17353,7 +17353,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17363,7 +17363,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON ES; 2 ('LTR') (line 395343)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17384,7 +17384,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17403,7 +17403,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17413,7 +17413,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON ET; 2 ('LTR') (line 395344)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17434,7 +17434,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17453,7 +17453,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17463,7 +17463,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON CS; 2 ('LTR') (line 395345)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17484,7 +17484,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17503,7 +17503,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17513,7 +17513,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON NSM; 2 ('LTR') (line 395346)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17534,7 +17534,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17553,7 +17553,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17563,7 +17563,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON B; 2 ('LTR') (line 395347)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17584,7 +17584,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17603,7 +17603,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17613,7 +17613,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON S; 2 ('LTR') (line 395348)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17634,7 +17634,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17653,7 +17653,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17663,7 +17663,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON WS; 2 ('LTR') (line 395349)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17684,7 +17684,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17703,7 +17703,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17713,7 +17713,7 @@ TEST(bidi, bidi_790_034)
 
     {
         // ES AL ON ON; 2 ('LTR') (line 395350)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17734,7 +17734,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17753,7 +17753,7 @@ TEST(bidi, bidi_790_034)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17770,7 +17770,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL ON LRI; 2 ('LTR') (line 395351)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17791,7 +17791,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17810,7 +17810,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17820,7 +17820,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL ON RLI; 2 ('LTR') (line 395352)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17841,7 +17841,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17860,7 +17860,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17870,7 +17870,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL ON FSI; 2 ('LTR') (line 395353)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17891,7 +17891,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17910,7 +17910,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17920,7 +17920,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL ON PDI; 2 ('LTR') (line 395354)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x0021, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17941,7 +17941,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17960,7 +17960,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -17970,7 +17970,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL LRI B; 2 ('LTR') (line 395355)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -17991,7 +17991,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18010,7 +18010,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18020,7 +18020,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL LRI S; 2 ('LTR') (line 395356)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18041,7 +18041,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18060,7 +18060,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18070,7 +18070,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL LRI WS; 2 ('LTR') (line 395357)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18091,7 +18091,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18110,7 +18110,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18120,7 +18120,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL LRI LRI; 2 ('LTR') (line 395358)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18141,7 +18141,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18160,7 +18160,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18170,7 +18170,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL LRI RLI; 2 ('LTR') (line 395359)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18191,7 +18191,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18210,7 +18210,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18220,7 +18220,7 @@ TEST(bidi, bidi_790_035)
 
     {
         // ES AL LRI FSI; 2 ('LTR') (line 395360)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18241,7 +18241,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18260,7 +18260,7 @@ TEST(bidi, bidi_790_035)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18277,7 +18277,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL LRI PDI; 2 ('LTR') (line 395361)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2066, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18298,7 +18298,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18317,7 +18317,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18327,7 +18327,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL RLI B; 2 ('LTR') (line 395362)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18348,7 +18348,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18367,7 +18367,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18377,7 +18377,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL RLI S; 2 ('LTR') (line 395363)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18398,7 +18398,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18417,7 +18417,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18427,7 +18427,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL RLI WS; 2 ('LTR') (line 395364)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18448,7 +18448,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18467,7 +18467,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18477,7 +18477,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL RLI LRI; 2 ('LTR') (line 395365)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18498,7 +18498,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18517,7 +18517,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18527,7 +18527,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL RLI RLI; 2 ('LTR') (line 395366)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18548,7 +18548,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18567,7 +18567,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18577,7 +18577,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL RLI FSI; 2 ('LTR') (line 395367)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18598,7 +18598,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18617,7 +18617,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18627,7 +18627,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL RLI PDI; 2 ('LTR') (line 395368)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2067, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18648,7 +18648,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18667,7 +18667,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18677,7 +18677,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL FSI B; 2 ('LTR') (line 395369)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18698,7 +18698,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18717,7 +18717,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18727,7 +18727,7 @@ TEST(bidi, bidi_790_036)
 
     {
         // ES AL FSI S; 2 ('LTR') (line 395370)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18748,7 +18748,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18767,7 +18767,7 @@ TEST(bidi, bidi_790_036)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18784,7 +18784,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL FSI WS; 2 ('LTR') (line 395371)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18805,7 +18805,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18824,7 +18824,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18834,7 +18834,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL FSI LRI; 2 ('LTR') (line 395372)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18855,7 +18855,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18874,7 +18874,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18884,7 +18884,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL FSI RLI; 2 ('LTR') (line 395373)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18905,7 +18905,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18924,7 +18924,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18934,7 +18934,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL FSI FSI; 2 ('LTR') (line 395374)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -18955,7 +18955,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18974,7 +18974,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -18984,7 +18984,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL FSI PDI; 2 ('LTR') (line 395375)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2068, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19005,7 +19005,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19024,7 +19024,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19034,7 +19034,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL PDI L; 2 ('LTR') (line 395376)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0041 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19055,7 +19055,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19074,7 +19074,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19084,7 +19084,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL PDI ES; 2 ('LTR') (line 395377)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x002B };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19105,7 +19105,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19124,7 +19124,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19134,7 +19134,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL PDI ET; 2 ('LTR') (line 395378)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0023 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19155,7 +19155,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19174,7 +19174,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19184,7 +19184,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL PDI CS; 2 ('LTR') (line 395379)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x002C };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19205,7 +19205,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19224,7 +19224,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19234,7 +19234,7 @@ TEST(bidi, bidi_790_037)
 
     {
         // ES AL PDI NSM; 2 ('LTR') (line 395380)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0300 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19255,7 +19255,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19274,7 +19274,7 @@ TEST(bidi, bidi_790_037)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19291,7 +19291,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ES AL PDI B; 2 ('LTR') (line 395381)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2029 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19312,7 +19312,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19331,7 +19331,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19341,7 +19341,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ES AL PDI S; 2 ('LTR') (line 395382)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0009 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19362,7 +19362,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19381,7 +19381,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19391,7 +19391,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ES AL PDI WS; 2 ('LTR') (line 395383)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0020 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19412,7 +19412,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19431,7 +19431,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19441,7 +19441,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ES AL PDI ON; 2 ('LTR') (line 395384)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0021 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19462,7 +19462,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19481,7 +19481,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19491,7 +19491,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ES AL PDI LRI; 2 ('LTR') (line 395385)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2066 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19512,7 +19512,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19531,7 +19531,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19541,7 +19541,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ES AL PDI RLI; 2 ('LTR') (line 395386)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2067 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19562,7 +19562,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19581,7 +19581,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19591,7 +19591,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ES AL PDI FSI; 2 ('LTR') (line 395387)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2068 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19612,7 +19612,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19631,7 +19631,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19641,7 +19641,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ES AL PDI PDI; 2 ('LTR') (line 395388)
-        std::vector<uint32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2069 };
+        std::vector<char32_t> const cps = { 0x002B, 0x0608, 0x2069, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19662,7 +19662,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19681,7 +19681,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19691,7 +19691,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ET R L L; 2 ('LTR') (line 395389)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19712,7 +19712,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19731,7 +19731,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19741,7 +19741,7 @@ TEST(bidi, bidi_790_038)
 
     {
         // ET R L EN; 2 ('LTR') (line 395390)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0030 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0030 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19762,7 +19762,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19781,7 +19781,7 @@ TEST(bidi, bidi_790_038)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19798,7 +19798,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L ES; 2 ('LTR') (line 395391)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x002B };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19819,7 +19819,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19838,7 +19838,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19848,7 +19848,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L ET; 2 ('LTR') (line 395392)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19869,7 +19869,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19888,7 +19888,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19898,7 +19898,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L CS; 2 ('LTR') (line 395393)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x002C };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19919,7 +19919,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19938,7 +19938,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19948,7 +19948,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L NSM; 2 ('LTR') (line 395394)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -19969,7 +19969,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19988,7 +19988,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -19998,7 +19998,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L B; 2 ('LTR') (line 395395)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20019,7 +20019,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20038,7 +20038,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20048,7 +20048,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L S; 2 ('LTR') (line 395396)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20069,7 +20069,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20088,7 +20088,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20098,7 +20098,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L WS; 2 ('LTR') (line 395397)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20119,7 +20119,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20138,7 +20138,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20148,7 +20148,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L ON; 2 ('LTR') (line 395398)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20169,7 +20169,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20188,7 +20188,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20198,7 +20198,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L LRI; 2 ('LTR') (line 395399)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20219,7 +20219,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20238,7 +20238,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20248,7 +20248,7 @@ TEST(bidi, bidi_790_039)
 
     {
         // ET R L RLI; 2 ('LTR') (line 395400)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20269,7 +20269,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20288,7 +20288,7 @@ TEST(bidi, bidi_790_039)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20305,7 +20305,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R L FSI; 2 ('LTR') (line 395401)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20326,7 +20326,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20345,7 +20345,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20355,7 +20355,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R L PDI; 2 ('LTR') (line 395402)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0041, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20376,7 +20376,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20395,7 +20395,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20405,7 +20405,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R ES L; 2 ('LTR') (line 395403)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20426,7 +20426,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20445,7 +20445,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20455,7 +20455,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R ES ES; 2 ('LTR') (line 395404)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x002B };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20476,7 +20476,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20495,7 +20495,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20505,7 +20505,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R ES ET; 2 ('LTR') (line 395405)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20526,7 +20526,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20545,7 +20545,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20555,7 +20555,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R ES CS; 2 ('LTR') (line 395406)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x002C };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20576,7 +20576,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20595,7 +20595,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20605,7 +20605,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R ES NSM; 2 ('LTR') (line 395407)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20626,7 +20626,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20645,7 +20645,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20655,7 +20655,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R ES B; 2 ('LTR') (line 395408)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20676,7 +20676,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20695,7 +20695,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20705,7 +20705,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R ES S; 2 ('LTR') (line 395409)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20726,7 +20726,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20745,7 +20745,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20755,7 +20755,7 @@ TEST(bidi, bidi_790_040)
 
     {
         // ET R ES WS; 2 ('LTR') (line 395410)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20776,7 +20776,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20795,7 +20795,7 @@ TEST(bidi, bidi_790_040)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20812,7 +20812,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ES ON; 2 ('LTR') (line 395411)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20833,7 +20833,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20852,7 +20852,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20862,7 +20862,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ES LRI; 2 ('LTR') (line 395412)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20883,7 +20883,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20902,7 +20902,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20912,7 +20912,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ES RLI; 2 ('LTR') (line 395413)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20933,7 +20933,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20952,7 +20952,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -20962,7 +20962,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ES FSI; 2 ('LTR') (line 395414)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -20983,7 +20983,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21002,7 +21002,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21012,7 +21012,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ES PDI; 2 ('LTR') (line 395415)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002B, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21033,7 +21033,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21052,7 +21052,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21062,7 +21062,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ET L; 2 ('LTR') (line 395416)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21083,7 +21083,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21102,7 +21102,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21112,7 +21112,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ET ES; 2 ('LTR') (line 395417)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x002B };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21133,7 +21133,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21152,7 +21152,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21162,7 +21162,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ET ET; 2 ('LTR') (line 395418)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21183,7 +21183,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21202,7 +21202,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21212,7 +21212,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ET CS; 2 ('LTR') (line 395419)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x002C };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21233,7 +21233,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21252,7 +21252,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21262,7 +21262,7 @@ TEST(bidi, bidi_790_041)
 
     {
         // ET R ET NSM; 2 ('LTR') (line 395420)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21283,7 +21283,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21302,7 +21302,7 @@ TEST(bidi, bidi_790_041)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21319,7 +21319,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R ET B; 2 ('LTR') (line 395421)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21340,7 +21340,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21359,7 +21359,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21369,7 +21369,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R ET S; 2 ('LTR') (line 395422)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21390,7 +21390,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21409,7 +21409,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21419,7 +21419,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R ET WS; 2 ('LTR') (line 395423)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21440,7 +21440,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21459,7 +21459,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21469,7 +21469,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R ET ON; 2 ('LTR') (line 395424)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21490,7 +21490,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21509,7 +21509,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21519,7 +21519,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R ET LRI; 2 ('LTR') (line 395425)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21540,7 +21540,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21559,7 +21559,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21569,7 +21569,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R ET RLI; 2 ('LTR') (line 395426)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21590,7 +21590,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21609,7 +21609,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21619,7 +21619,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R ET FSI; 2 ('LTR') (line 395427)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21640,7 +21640,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21659,7 +21659,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21669,7 +21669,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R ET PDI; 2 ('LTR') (line 395428)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0023, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21690,7 +21690,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21709,7 +21709,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21719,7 +21719,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R CS L; 2 ('LTR') (line 395429)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21740,7 +21740,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21759,7 +21759,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21769,7 +21769,7 @@ TEST(bidi, bidi_790_042)
 
     {
         // ET R CS ES; 2 ('LTR') (line 395430)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x002B };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21790,7 +21790,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21809,7 +21809,7 @@ TEST(bidi, bidi_790_042)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21826,7 +21826,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS ET; 2 ('LTR') (line 395431)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21847,7 +21847,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21866,7 +21866,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21876,7 +21876,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS CS; 2 ('LTR') (line 395432)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x002C };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21897,7 +21897,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21916,7 +21916,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21926,7 +21926,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS NSM; 2 ('LTR') (line 395433)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21947,7 +21947,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21966,7 +21966,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -21976,7 +21976,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS B; 2 ('LTR') (line 395434)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -21997,7 +21997,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22016,7 +22016,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22026,7 +22026,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS S; 2 ('LTR') (line 395435)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22047,7 +22047,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22066,7 +22066,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22076,7 +22076,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS WS; 2 ('LTR') (line 395436)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22097,7 +22097,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22116,7 +22116,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22126,7 +22126,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS ON; 2 ('LTR') (line 395437)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22147,7 +22147,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22166,7 +22166,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22176,7 +22176,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS LRI; 2 ('LTR') (line 395438)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22197,7 +22197,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22216,7 +22216,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22226,7 +22226,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS RLI; 2 ('LTR') (line 395439)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22247,7 +22247,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22266,7 +22266,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22276,7 +22276,7 @@ TEST(bidi, bidi_790_043)
 
     {
         // ET R CS FSI; 2 ('LTR') (line 395440)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22297,7 +22297,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22316,7 +22316,7 @@ TEST(bidi, bidi_790_043)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22333,7 +22333,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R CS PDI; 2 ('LTR') (line 395441)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x002C, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22354,7 +22354,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22373,7 +22373,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22383,7 +22383,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S L; 2 ('LTR') (line 395442)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22404,7 +22404,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22423,7 +22423,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22433,7 +22433,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S ES; 2 ('LTR') (line 395443)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x002B };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22454,7 +22454,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22473,7 +22473,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22483,7 +22483,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S ET; 2 ('LTR') (line 395444)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22504,7 +22504,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22523,7 +22523,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22533,7 +22533,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S CS; 2 ('LTR') (line 395445)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x002C };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22554,7 +22554,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22573,7 +22573,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22583,7 +22583,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S NSM; 2 ('LTR') (line 395446)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22604,7 +22604,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22623,7 +22623,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22633,7 +22633,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S B; 2 ('LTR') (line 395447)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22654,7 +22654,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22673,7 +22673,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22683,7 +22683,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S S; 2 ('LTR') (line 395448)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22704,7 +22704,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22723,7 +22723,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22733,7 +22733,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S WS; 2 ('LTR') (line 395449)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22754,7 +22754,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22773,7 +22773,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22783,7 +22783,7 @@ TEST(bidi, bidi_790_044)
 
     {
         // ET R S ON; 2 ('LTR') (line 395450)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22804,7 +22804,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22823,7 +22823,7 @@ TEST(bidi, bidi_790_044)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22840,7 +22840,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R S LRI; 2 ('LTR') (line 395451)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22861,7 +22861,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22880,7 +22880,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22890,7 +22890,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R S RLI; 2 ('LTR') (line 395452)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22911,7 +22911,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22930,7 +22930,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22940,7 +22940,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R S FSI; 2 ('LTR') (line 395453)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -22961,7 +22961,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22980,7 +22980,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -22990,7 +22990,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R S PDI; 2 ('LTR') (line 395454)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0009, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23011,7 +23011,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23030,7 +23030,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23040,7 +23040,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R WS L; 2 ('LTR') (line 395455)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23061,7 +23061,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23080,7 +23080,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23090,7 +23090,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R WS ES; 2 ('LTR') (line 395456)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x002B };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23111,7 +23111,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23130,7 +23130,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23140,7 +23140,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R WS ET; 2 ('LTR') (line 395457)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23161,7 +23161,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23180,7 +23180,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23190,7 +23190,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R WS CS; 2 ('LTR') (line 395458)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x002C };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23211,7 +23211,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23230,7 +23230,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23240,7 +23240,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R WS NSM; 2 ('LTR') (line 395459)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23261,7 +23261,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23280,7 +23280,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23290,7 +23290,7 @@ TEST(bidi, bidi_790_045)
 
     {
         // ET R WS B; 2 ('LTR') (line 395460)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23311,7 +23311,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23330,7 +23330,7 @@ TEST(bidi, bidi_790_045)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23347,7 +23347,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R WS S; 2 ('LTR') (line 395461)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23368,7 +23368,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23387,7 +23387,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23397,7 +23397,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R WS WS; 2 ('LTR') (line 395462)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23418,7 +23418,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23437,7 +23437,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23447,7 +23447,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R WS ON; 2 ('LTR') (line 395463)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23468,7 +23468,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23487,7 +23487,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23497,7 +23497,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R WS LRI; 2 ('LTR') (line 395464)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23518,7 +23518,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23537,7 +23537,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23547,7 +23547,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R WS RLI; 2 ('LTR') (line 395465)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23568,7 +23568,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23587,7 +23587,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23597,7 +23597,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R WS FSI; 2 ('LTR') (line 395466)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23618,7 +23618,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23637,7 +23637,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23647,7 +23647,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R WS PDI; 2 ('LTR') (line 395467)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0020, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23668,7 +23668,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23687,7 +23687,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23697,7 +23697,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R ON L; 2 ('LTR') (line 395468)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0041 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0041 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23718,7 +23718,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23737,7 +23737,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23747,7 +23747,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R ON ES; 2 ('LTR') (line 395469)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x002B };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x002B };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23768,7 +23768,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23787,7 +23787,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23797,7 +23797,7 @@ TEST(bidi, bidi_790_046)
 
     {
         // ET R ON ET; 2 ('LTR') (line 395470)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0023 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0023 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23818,7 +23818,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23837,7 +23837,7 @@ TEST(bidi, bidi_790_046)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23854,7 +23854,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON CS; 2 ('LTR') (line 395471)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x002C };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x002C };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23875,7 +23875,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23894,7 +23894,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23904,7 +23904,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON NSM; 2 ('LTR') (line 395472)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0300 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0300 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23925,7 +23925,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23944,7 +23944,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23954,7 +23954,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON B; 2 ('LTR') (line 395473)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -23975,7 +23975,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -23994,7 +23994,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24004,7 +24004,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON S; 2 ('LTR') (line 395474)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24025,7 +24025,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24044,7 +24044,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24054,7 +24054,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON WS; 2 ('LTR') (line 395475)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24075,7 +24075,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24094,7 +24094,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24104,7 +24104,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON ON; 2 ('LTR') (line 395476)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0021 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x0021 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24125,7 +24125,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24144,7 +24144,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24154,7 +24154,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON LRI; 2 ('LTR') (line 395477)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24175,7 +24175,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24194,7 +24194,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24204,7 +24204,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON RLI; 2 ('LTR') (line 395478)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24225,7 +24225,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24244,7 +24244,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24254,7 +24254,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON FSI; 2 ('LTR') (line 395479)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24275,7 +24275,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24294,7 +24294,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24304,7 +24304,7 @@ TEST(bidi, bidi_790_047)
 
     {
         // ET R ON PDI; 2 ('LTR') (line 395480)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x0021, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24325,7 +24325,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24344,7 +24344,7 @@ TEST(bidi, bidi_790_047)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24361,7 +24361,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R LRI B; 2 ('LTR') (line 395481)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24382,7 +24382,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24401,7 +24401,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24411,7 +24411,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R LRI S; 2 ('LTR') (line 395482)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24432,7 +24432,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24451,7 +24451,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24461,7 +24461,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R LRI WS; 2 ('LTR') (line 395483)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24482,7 +24482,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24501,7 +24501,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24511,7 +24511,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R LRI LRI; 2 ('LTR') (line 395484)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24532,7 +24532,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24551,7 +24551,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24561,7 +24561,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R LRI RLI; 2 ('LTR') (line 395485)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24582,7 +24582,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24601,7 +24601,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24611,7 +24611,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R LRI FSI; 2 ('LTR') (line 395486)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24632,7 +24632,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24651,7 +24651,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24661,7 +24661,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R LRI PDI; 2 ('LTR') (line 395487)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2066, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24682,7 +24682,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24701,7 +24701,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24711,7 +24711,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R RLI B; 2 ('LTR') (line 395488)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24732,7 +24732,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24751,7 +24751,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24761,7 +24761,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R RLI S; 2 ('LTR') (line 395489)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24782,7 +24782,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24801,7 +24801,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24811,7 +24811,7 @@ TEST(bidi, bidi_790_048)
 
     {
         // ET R RLI WS; 2 ('LTR') (line 395490)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24832,7 +24832,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24851,7 +24851,7 @@ TEST(bidi, bidi_790_048)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24868,7 +24868,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R RLI LRI; 2 ('LTR') (line 395491)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24889,7 +24889,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24908,7 +24908,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24918,7 +24918,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R RLI RLI; 2 ('LTR') (line 395492)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24939,7 +24939,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24958,7 +24958,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -24968,7 +24968,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R RLI FSI; 2 ('LTR') (line 395493)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -24989,7 +24989,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25008,7 +25008,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25018,7 +25018,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R RLI PDI; 2 ('LTR') (line 395494)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2069 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2067, 0x2069 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -25039,7 +25039,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25058,7 +25058,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25068,7 +25068,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R FSI B; 2 ('LTR') (line 395495)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x2029 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x2029 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -25089,7 +25089,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25108,7 +25108,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25118,7 +25118,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R FSI S; 2 ('LTR') (line 395496)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x0009 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x0009 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -25139,7 +25139,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25158,7 +25158,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25168,7 +25168,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R FSI WS; 2 ('LTR') (line 395497)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x0020 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x0020 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -25189,7 +25189,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25208,7 +25208,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25218,7 +25218,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R FSI LRI; 2 ('LTR') (line 395498)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x2066 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x2066 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -25239,7 +25239,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25258,7 +25258,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25268,7 +25268,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R FSI RLI; 2 ('LTR') (line 395499)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x2067 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x2067 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -25289,7 +25289,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25308,7 +25308,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25318,7 +25318,7 @@ TEST(bidi, bidi_790_049)
 
     {
         // ET R FSI FSI; 2 ('LTR') (line 395500)
-        std::vector<uint32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x2068 };
+        std::vector<char32_t> const cps = { 0x0023, 0x05BE, 0x2068, 0x2068 };
         std::vector<int> const levels =
             bidi_levels(cps.begin(), cps.end(), 0);
         int i = 0;
@@ -25339,7 +25339,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;
@@ -25358,7 +25358,7 @@ TEST(bidi, bidi_790_049)
                 EXPECT_EQ(reordered_2[i], (int)cps[idx])
                     << std::hex
                     << " 0x" << reordered_2[i]
-                    << " 0x" << cps[idx]
+                    << " 0x" << (uint32_t)cps[idx]
                     << std::dec << " i=" << i;
             }
             ++i;

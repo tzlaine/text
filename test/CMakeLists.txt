@@ -71,9 +71,9 @@ macro(add_test_executable name group)
     else ()
         target_compile_definitions(${local_name} PRIVATE -DNO_ICU)
     endif ()
-    if (NOT MSVC AND NOT LIMIT_TESTING_FOR_CI) # Boost auto-linking handles this with MSVC.
-        target_link_libraries(${local_name} boost_system boost_filesystem)
-    endif ()
+#    if (NOT MSVC AND NOT LIMIT_TESTING_FOR_CI) # Boost auto-linking handles this with MSVC.
+#        target_link_libraries(${local_name} boost_system boost_filesystem)
+#    endif ()
     if (MSVC)
         target_compile_options(${local_name} PRIVATE /source-charset:utf-8)
     endif ()

@@ -17,7 +17,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0020 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] SPACE (WSegSpace) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x300, 0x20 }};
+        std::array<char32_t, 2> cps = {{ 0x300, 0x20 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -30,7 +30,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0020 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] SPACE (WSegSpace) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x308, 0x20 }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x308, 0x20 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -45,7 +45,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 00AD ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] SOFT HYPHEN (Format_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x300, 0xad }};
+        std::array<char32_t, 2> cps = {{ 0x300, 0xad }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -58,7 +58,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 × 00AD ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) × [4.0] SOFT HYPHEN (Format_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x308, 0xad }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x308, 0xad }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -73,7 +73,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0300 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING GRAVE ACCENT (Extend_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x300, 0x300 }};
+        std::array<char32_t, 2> cps = {{ 0x300, 0x300 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -86,7 +86,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 × 0300 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) × [4.0] COMBINING GRAVE ACCENT (Extend_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x308, 0x300 }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x308, 0x300 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -101,7 +101,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 200D ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] ZERO WIDTH JOINER (ZWJ_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x300, 0x200d }};
+        std::array<char32_t, 2> cps = {{ 0x300, 0x200d }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -114,7 +114,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 × 200D ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) × [4.0] ZERO WIDTH JOINER (ZWJ_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x308, 0x200d }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x308, 0x200d }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -129,7 +129,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0061 × 2060 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) × [4.0] WORD JOINER (Format_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x61, 0x2060 }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x61, 0x2060 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -144,7 +144,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0061 × 2060 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) × [4.0] WORD JOINER (Format_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x308, 0x61, 0x2060 }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x308, 0x61, 0x2060 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -161,7 +161,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0061 ÷ 003A ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x61, 0x3a }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x61, 0x3a }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -176,7 +176,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0061 ÷ 003A ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x308, 0x61, 0x3a }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x308, 0x61, 0x3a }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -193,7 +193,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0061 ÷ 0027 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [999.0] APOSTROPHE (Single_Quote) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x61, 0x27 }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x61, 0x27 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -208,7 +208,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0061 ÷ 0027 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [999.0] APOSTROPHE (Single_Quote) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x308, 0x61, 0x27 }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x308, 0x61, 0x27 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -225,7 +225,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0061 ÷ 0027 × 2060 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [999.0] APOSTROPHE (Single_Quote) × [4.0] WORD JOINER (Format_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x61, 0x27, 0x2060 }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x61, 0x27, 0x2060 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -242,7 +242,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0061 ÷ 0027 × 2060 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [999.0] APOSTROPHE (Single_Quote) × [4.0] WORD JOINER (Format_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 5> cps = {{ 0x300, 0x308, 0x61, 0x27, 0x2060 }};
+        std::array<char32_t, 5> cps = {{ 0x300, 0x308, 0x61, 0x27, 0x2060 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -261,7 +261,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0061 ÷ 002C ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COMMA (MidNum) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x61, 0x2c }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x61, 0x2c }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -276,7 +276,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0061 ÷ 002C ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COMMA (MidNum) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x308, 0x61, 0x2c }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x308, 0x61, 0x2c }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -293,7 +293,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0031 ÷ 003A ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] DIGIT ONE (Numeric) ÷ [999.0] COLON (MidLetter) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x31, 0x3a }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x31, 0x3a }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -308,7 +308,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0031 ÷ 003A ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] DIGIT ONE (Numeric) ÷ [999.0] COLON (MidLetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x308, 0x31, 0x3a }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x308, 0x31, 0x3a }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -325,7 +325,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0031 ÷ 0027 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] DIGIT ONE (Numeric) ÷ [999.0] APOSTROPHE (Single_Quote) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x31, 0x27 }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x31, 0x27 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -340,7 +340,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0031 ÷ 0027 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] DIGIT ONE (Numeric) ÷ [999.0] APOSTROPHE (Single_Quote) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x308, 0x31, 0x27 }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x308, 0x31, 0x27 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -357,7 +357,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0031 ÷ 002C ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x300, 0x31, 0x2c }};
+        std::array<char32_t, 3> cps = {{ 0x300, 0x31, 0x2c }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -372,7 +372,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0031 ÷ 002C ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x308, 0x31, 0x2c }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x308, 0x31, 0x2c }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -389,7 +389,7 @@ TEST(word, breaks_22)
     // ÷ 0300 ÷ 0031 ÷ 002E × 2060 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) ÷ [999.0] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) × [4.0] WORD JOINER (Format_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x300, 0x31, 0x2e, 0x2060 }};
+        std::array<char32_t, 4> cps = {{ 0x300, 0x31, 0x2e, 0x2060 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -406,7 +406,7 @@ TEST(word, breaks_22)
     // ÷ 0300 × 0308 ÷ 0031 ÷ 002E × 2060 ÷	
     // ÷ [0.2] COMBINING GRAVE ACCENT (Extend_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) × [4.0] WORD JOINER (Format_FE) ÷ [0.3]
     {
-        std::array<uint32_t, 5> cps = {{ 0x300, 0x308, 0x31, 0x2e, 0x2060 }};
+        std::array<char32_t, 5> cps = {{ 0x300, 0x308, 0x31, 0x2e, 0x2060 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -425,7 +425,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 0001 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] <START OF HEADING> (Other) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x1 }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x1 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -438,7 +438,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 0001 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] <START OF HEADING> (Other) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x1 }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x1 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -453,7 +453,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 000D ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [3.2] <CARRIAGE RETURN (CR)> (CR) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0xd }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0xd }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -466,7 +466,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 000D ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [3.2] <CARRIAGE RETURN (CR)> (CR) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0xd }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0xd }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -481,7 +481,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 000A ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [3.2] <LINE FEED (LF)> (LF) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0xa }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0xa }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -494,7 +494,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 000A ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [3.2] <LINE FEED (LF)> (LF) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0xa }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0xa }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -509,7 +509,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 000B ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [3.2] <LINE TABULATION> (Newline) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0xb }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0xb }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -522,7 +522,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 000B ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [3.2] <LINE TABULATION> (Newline) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0xb }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0xb }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -537,7 +537,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 3031 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] VERTICAL KANA REPEAT MARK (Katakana) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x3031 }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x3031 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -550,7 +550,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 3031 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] VERTICAL KANA REPEAT MARK (Katakana) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x3031 }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x3031 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -565,7 +565,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 0041 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] LATIN CAPITAL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x41 }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x41 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -578,7 +578,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 0041 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] LATIN CAPITAL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x41 }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x41 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -593,7 +593,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 003A ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] COLON (MidLetter) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x3a }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x3a }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -606,7 +606,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 003A ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] COLON (MidLetter) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x3a }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x3a }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -621,7 +621,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 002C ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] COMMA (MidNum) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x2c }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x2c }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -634,7 +634,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 002C ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] COMMA (MidNum) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x2c }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x2c }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -649,7 +649,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 002E ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] FULL STOP (MidNumLet) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x2e }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x2e }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -662,7 +662,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 002E ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] FULL STOP (MidNumLet) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x2e }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x2e }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -677,7 +677,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 0030 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] DIGIT ZERO (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x30 }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x30 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -690,7 +690,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 0030 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] DIGIT ZERO (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x30 }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x30 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -705,7 +705,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 005F ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] LOW LINE (ExtendNumLet) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x5f }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x5f }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -718,7 +718,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 005F ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] LOW LINE (ExtendNumLet) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x5f }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x5f }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -733,7 +733,7 @@ TEST(word, breaks_22)
     // ÷ 200D ÷ 1F1E6 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER A (RI) ÷ [0.3]
     {
-        std::array<uint32_t, 2> cps = {{ 0x200d, 0x1f1e6 }};
+        std::array<char32_t, 2> cps = {{ 0x200d, 0x1f1e6 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -746,7 +746,7 @@ TEST(word, breaks_22)
     // ÷ 200D × 0308 ÷ 1F1E6 ÷	
     // ÷ [0.2] ZERO WIDTH JOINER (ZWJ_FE) × [4.0] COMBINING DIAERESIS (Extend_FE) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER A (RI) ÷ [0.3]
     {
-        std::array<uint32_t, 3> cps = {{ 0x200d, 0x308, 0x1f1e6 }};
+        std::array<char32_t, 3> cps = {{ 0x200d, 0x308, 0x1f1e6 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 2);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);

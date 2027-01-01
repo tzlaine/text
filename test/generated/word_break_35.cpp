@@ -17,7 +17,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 003A ÷ 002E ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x3a, 0x2e, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x3a, 0x2e, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -38,7 +38,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 003A ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x3a, 0x2c, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x3a, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -55,7 +55,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 003A ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x3a, 0x2c, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x3a, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -76,7 +76,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 003A ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x3a, 0x2c, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x3a, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -97,7 +97,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 003A ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x3a, 0x2c, 0x61 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x3a, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -114,7 +114,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 003A ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x3a, 0x2c, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x3a, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -135,7 +135,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 003A ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x3a, 0x2c, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x3a, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -156,7 +156,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002E ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2e, 0x3a, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2e, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -173,7 +173,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002E ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x3a, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -194,7 +194,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002E ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x3a, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -215,7 +215,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002E ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2e, 0x3a, 0x61 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2e, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -232,7 +232,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002E ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x3a, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -253,7 +253,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002E ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x3a, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -274,7 +274,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002E ÷ 002E ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2e, 0x2e, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2e, 0x2e, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -291,7 +291,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002E ÷ 002E ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x2e, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x2e, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -312,7 +312,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002E ÷ 002E ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x2e, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x2e, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -333,7 +333,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002E ÷ 002E ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2e, 0x2e, 0x61 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2e, 0x2e, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -350,7 +350,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002E ÷ 002E ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x2e, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x2e, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -371,7 +371,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002E ÷ 002E ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x2e, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x2e, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -392,7 +392,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002E ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2e, 0x2c, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2e, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -409,7 +409,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002E ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x2c, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -430,7 +430,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002E ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x2c, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -451,7 +451,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002E ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2e, 0x2c, 0x61 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2e, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -468,7 +468,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002E ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x2c, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2e, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -489,7 +489,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002E ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x2c, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2e, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -510,7 +510,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002C ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2c, 0x3a, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2c, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -527,7 +527,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002C ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x3a, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -548,7 +548,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002C ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x3a, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -569,7 +569,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002C ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2c, 0x3a, 0x61 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2c, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -586,7 +586,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002C ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x3a, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -607,7 +607,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002C ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x3a, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -628,7 +628,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002C ÷ 002E ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2c, 0x2e, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2c, 0x2e, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -645,7 +645,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002C ÷ 002E ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x2e, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x2e, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -666,7 +666,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002C ÷ 002E ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x2e, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x2e, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -687,7 +687,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002C ÷ 002E ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2c, 0x2e, 0x61 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2c, 0x2e, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -704,7 +704,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002C ÷ 002E ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x2e, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x2e, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -725,7 +725,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002C ÷ 002E ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x2e, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x2e, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -746,7 +746,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002C ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2c, 0x2c, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2c, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -763,7 +763,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002C ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x2c, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -784,7 +784,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002C ÷ 002C ÷ 0031 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COMMA (MidNum) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x2c, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x2c, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -805,7 +805,7 @@ TEST(word, breaks_35)
     // ÷ 0031 ÷ 002C ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x31, 0x2c, 0x2c, 0x61 }};
+        std::array<char32_t, 4> cps = {{ 0x31, 0x2c, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -822,7 +822,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0031 ÷ 002C ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x2c, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x31, 0x2c, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -843,7 +843,7 @@ TEST(word, breaks_35)
     // ÷ 0031 × 005F × 0061 ÷ 002C ÷ 002C ÷ 0061 ÷	
     // ÷ [0.2] DIGIT ONE (Numeric) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COMMA (MidNum) ÷ [999.0] COMMA (MidNum) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x2c, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x31, 0x5f, 0x61, 0x2c, 0x2c, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -864,7 +864,7 @@ TEST(word, breaks_35)
     // ÷ 0061 ÷ 003A ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x61, 0x3a, 0x3a, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x61, 0x3a, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -881,7 +881,7 @@ TEST(word, breaks_35)
     // ÷ 0061 × 005F × 0031 ÷ 003A ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (ALetter) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x61, 0x5f, 0x31, 0x3a, 0x3a, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x61, 0x5f, 0x31, 0x3a, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -902,7 +902,7 @@ TEST(word, breaks_35)
     // ÷ 0061 × 005F × 0061 ÷ 003A ÷ 003A ÷ 0031 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (ALetter) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x61, 0x5f, 0x61, 0x3a, 0x3a, 0x31 }};
+        std::array<char32_t, 6> cps = {{ 0x61, 0x5f, 0x61, 0x3a, 0x3a, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -923,7 +923,7 @@ TEST(word, breaks_35)
     // ÷ 0061 ÷ 003A ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x61, 0x3a, 0x3a, 0x61 }};
+        std::array<char32_t, 4> cps = {{ 0x61, 0x3a, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);
@@ -940,7 +940,7 @@ TEST(word, breaks_35)
     // ÷ 0061 × 005F × 0031 ÷ 003A ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (ALetter) × [13.1] LOW LINE (ExtendNumLet) × [13.2] DIGIT ONE (Numeric) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x61, 0x5f, 0x31, 0x3a, 0x3a, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x61, 0x5f, 0x31, 0x3a, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -961,7 +961,7 @@ TEST(word, breaks_35)
     // ÷ 0061 × 005F × 0061 ÷ 003A ÷ 003A ÷ 0061 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (ALetter) × [13.1] LOW LINE (ExtendNumLet) × [13.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] LATIN SMALL LETTER A (ALetter) ÷ [0.3]
     {
-        std::array<uint32_t, 6> cps = {{ 0x61, 0x5f, 0x61, 0x3a, 0x3a, 0x61 }};
+        std::array<char32_t, 6> cps = {{ 0x61, 0x5f, 0x61, 0x3a, 0x3a, 0x61 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 3);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 0);
@@ -982,7 +982,7 @@ TEST(word, breaks_35)
     // ÷ 0061 ÷ 003A ÷ 002E ÷ 0031 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (ALetter) ÷ [999.0] COLON (MidLetter) ÷ [999.0] FULL STOP (MidNumLet) ÷ [999.0] DIGIT ONE (Numeric) ÷ [0.3]
     {
-        std::array<uint32_t, 4> cps = {{ 0x61, 0x3a, 0x2e, 0x31 }};
+        std::array<char32_t, 4> cps = {{ 0x61, 0x3a, 0x2e, 0x31 }};
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 0, cps.end()) - cps.begin(), 0);
         EXPECT_EQ(boost::text::next_word_break(cps.begin() + 0, cps.end()) - cps.begin(), 1);
         EXPECT_EQ(boost::text::prev_word_break(cps.begin(), cps.begin() + 1, cps.end()) - cps.begin(), 1);

@@ -2975,8 +2975,8 @@ namespace boost { namespace text {
             auto subranges =
                 std::ranges::subrange(
                     line.begin().base().base(), line.end().base().base()) |
-                std::views::chunk_by([](prop_and_embedding_t<CPIter> a,
-                                        prop_and_embedding_t<CPIter> b) {
+                std::views::chunk_by([&](prop_and_embedding_t<CPIter> a,
+                                         prop_and_embedding_t<CPIter> b) {
                     return prop_of_interest(a) == prop_of_interest(b);
                 });
             for (auto r : subranges) {
@@ -2986,16 +2986,16 @@ namespace boost { namespace text {
                 bool reset = r.end() == last;
                 if (!reset) {
                     auto const original_next_prop =
-                        text::bidi_prop(r.end().base()->cp());
+                        text::bidi_prop(r.end()->cp());
                     reset = original_next_prop == bidi_property::S ||
                             original_next_prop == bidi_property::B;
                 }
 
                 if (reset) {
                     std::transform(
-                        r.begin().base(),
-                        r.end().base(),
-                        r.begin().base(),
+                        r.begin(),
+                        r.end(),
+                        r.begin(),
                         [paragraph_embedding_level](
                             prop_and_embedding_t<CPIter> pae) {
                             pae.embedding_ = paragraph_embedding_level;
@@ -4286,7 +4286,7 @@ namespace boost { namespace text {
                         for (auto it = line.begin(), end = line.end();
                              it != end;
                              ++it) {
-                            co_yield int(it.base()->embedding_);
+                            co_yield int(it.base().base()->embedding_);
                         }
                         continue;
                     }

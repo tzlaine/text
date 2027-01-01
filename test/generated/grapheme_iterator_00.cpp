@@ -750,10 +750,7 @@ TEST(grapheme, iterator_00_3_utf8)
                 break;
         }
 
-        using iter_t = decltype(boost::text::utf32_iterator(
-            std::declval<char8_t const *>(),
-            std::declval<char8_t const *>(),
-            boost::text::null_sentinel_t{}));
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 

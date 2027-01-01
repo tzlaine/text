@@ -19,8 +19,8 @@ TEST(grapheme, iterator_13_0_fwd)
     // ÷ D800 ÷ 0903 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] DEVANAGARI SIGN VISARGA (SpacingMark) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0903 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0903 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -42,8 +42,8 @@ TEST(grapheme, iterator_13_0_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0903 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0903 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -65,8 +65,8 @@ TEST(grapheme, iterator_13_0_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0903 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0903 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -112,8 +112,8 @@ TEST(grapheme, iterator_13_0_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0903 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0903 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -160,8 +160,8 @@ TEST(grapheme, iterator_13_1_fwd)
     // ÷ D800 ÷ 0308 × 0903 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) × [9.1] DEVANAGARI SIGN VISARGA (SpacingMark) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0903 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0903 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -183,8 +183,8 @@ TEST(grapheme, iterator_13_1_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0903 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0903 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -206,8 +206,8 @@ TEST(grapheme, iterator_13_1_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0903 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0903 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -253,8 +253,8 @@ TEST(grapheme, iterator_13_1_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0903 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0903 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -301,8 +301,8 @@ TEST(grapheme, iterator_13_2_fwd)
     // ÷ D800 ÷ 1100 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] HANGUL CHOSEONG KIYEOK (L) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -324,8 +324,8 @@ TEST(grapheme, iterator_13_2_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -347,8 +347,8 @@ TEST(grapheme, iterator_13_2_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -394,8 +394,8 @@ TEST(grapheme, iterator_13_2_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -442,8 +442,8 @@ TEST(grapheme, iterator_13_3_fwd)
     // ÷ D800 ÷ 0308 ÷ 1100 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [999.0] HANGUL CHOSEONG KIYEOK (L) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -471,8 +471,8 @@ TEST(grapheme, iterator_13_3_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -500,8 +500,8 @@ TEST(grapheme, iterator_13_3_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -583,8 +583,8 @@ TEST(grapheme, iterator_13_3_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -666,8 +666,8 @@ TEST(grapheme, iterator_13_4_fwd)
     // ÷ D800 ÷ 1160 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] HANGUL JUNGSEONG FILLER (V) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x1160 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x1160 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -689,8 +689,8 @@ TEST(grapheme, iterator_13_4_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x1160 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x1160 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -712,8 +712,8 @@ TEST(grapheme, iterator_13_4_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x1160 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x1160 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -759,8 +759,8 @@ TEST(grapheme, iterator_13_4_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x1160 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x1160 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -807,8 +807,8 @@ TEST(grapheme, iterator_13_5_fwd)
     // ÷ D800 ÷ 0308 ÷ 1160 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [999.0] HANGUL JUNGSEONG FILLER (V) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x1160 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x1160 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -836,8 +836,8 @@ TEST(grapheme, iterator_13_5_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x1160 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x1160 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -865,8 +865,8 @@ TEST(grapheme, iterator_13_5_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x1160 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x1160 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -948,8 +948,8 @@ TEST(grapheme, iterator_13_5_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x1160 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x1160 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1031,8 +1031,8 @@ TEST(grapheme, iterator_13_6_fwd)
     // ÷ D800 ÷ 11A8 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] HANGUL JONGSEONG KIYEOK (T) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x11A8 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x11A8 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1054,8 +1054,8 @@ TEST(grapheme, iterator_13_6_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x11A8 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x11A8 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1077,8 +1077,8 @@ TEST(grapheme, iterator_13_6_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x11A8 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x11A8 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1124,8 +1124,8 @@ TEST(grapheme, iterator_13_6_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x11A8 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x11A8 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1172,8 +1172,8 @@ TEST(grapheme, iterator_13_7_fwd)
     // ÷ D800 ÷ 0308 ÷ 11A8 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [999.0] HANGUL JONGSEONG KIYEOK (T) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x11A8 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x11A8 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1201,8 +1201,8 @@ TEST(grapheme, iterator_13_7_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x11A8 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x11A8 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1230,8 +1230,8 @@ TEST(grapheme, iterator_13_7_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x11A8 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x11A8 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1313,8 +1313,8 @@ TEST(grapheme, iterator_13_7_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x11A8 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x11A8 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1396,8 +1396,8 @@ TEST(grapheme, iterator_13_8_fwd)
     // ÷ D800 ÷ AC00 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] HANGUL SYLLABLE GA (LV) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0xAC00 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xAC00 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1419,8 +1419,8 @@ TEST(grapheme, iterator_13_8_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0xAC00 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xAC00 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1442,8 +1442,8 @@ TEST(grapheme, iterator_13_8_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0xAC00 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xAC00 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1489,8 +1489,8 @@ TEST(grapheme, iterator_13_8_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0xAC00 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xAC00 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1537,8 +1537,8 @@ TEST(grapheme, iterator_13_9_fwd)
     // ÷ D800 ÷ 0308 ÷ AC00 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [999.0] HANGUL SYLLABLE GA (LV) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xAC00 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xAC00 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1566,8 +1566,8 @@ TEST(grapheme, iterator_13_9_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xAC00 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xAC00 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1595,8 +1595,8 @@ TEST(grapheme, iterator_13_9_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xAC00 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xAC00 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1678,8 +1678,8 @@ TEST(grapheme, iterator_13_9_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xAC00 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xAC00 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1761,8 +1761,8 @@ TEST(grapheme, iterator_13_10_fwd)
     // ÷ D800 ÷ AC01 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] HANGUL SYLLABLE GAG (LVT) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0xAC01 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xAC01 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1784,8 +1784,8 @@ TEST(grapheme, iterator_13_10_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0xAC01 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xAC01 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1807,8 +1807,8 @@ TEST(grapheme, iterator_13_10_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0xAC01 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xAC01 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1854,8 +1854,8 @@ TEST(grapheme, iterator_13_10_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0xAC01 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xAC01 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1902,8 +1902,8 @@ TEST(grapheme, iterator_13_11_fwd)
     // ÷ D800 ÷ 0308 ÷ AC01 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [999.0] HANGUL SYLLABLE GAG (LVT) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xAC01 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xAC01 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -1931,8 +1931,8 @@ TEST(grapheme, iterator_13_11_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xAC01 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xAC01 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -1960,8 +1960,8 @@ TEST(grapheme, iterator_13_11_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xAC01 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xAC01 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2043,8 +2043,8 @@ TEST(grapheme, iterator_13_11_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xAC01 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xAC01 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2126,8 +2126,8 @@ TEST(grapheme, iterator_13_12_fwd)
     // ÷ D800 ÷ 231A ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] WATCH (ExtPict) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x231A };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x231A };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2149,8 +2149,8 @@ TEST(grapheme, iterator_13_12_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x231A };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x231A };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2172,8 +2172,8 @@ TEST(grapheme, iterator_13_12_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x231A };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x231A };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2219,8 +2219,8 @@ TEST(grapheme, iterator_13_12_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x231A };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x231A };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2267,8 +2267,8 @@ TEST(grapheme, iterator_13_13_fwd)
     // ÷ D800 ÷ 0308 ÷ 231A ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [999.0] WATCH (ExtPict) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x231A };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x231A };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2296,8 +2296,8 @@ TEST(grapheme, iterator_13_13_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x231A };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x231A };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2325,8 +2325,8 @@ TEST(grapheme, iterator_13_13_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x231A };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x231A };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2408,8 +2408,8 @@ TEST(grapheme, iterator_13_13_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x231A };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x231A };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2491,8 +2491,8 @@ TEST(grapheme, iterator_13_14_fwd)
     // ÷ D800 ÷ 0300 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING GRAVE ACCENT (Extend_ExtCccZwj) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0300 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0300 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2514,8 +2514,8 @@ TEST(grapheme, iterator_13_14_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0300 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0300 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2537,8 +2537,8 @@ TEST(grapheme, iterator_13_14_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0300 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0300 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2584,8 +2584,8 @@ TEST(grapheme, iterator_13_14_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0300 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0300 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2632,8 +2632,8 @@ TEST(grapheme, iterator_13_15_fwd)
     // ÷ D800 ÷ 0308 × 0300 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) × [9.0] COMBINING GRAVE ACCENT (Extend_ExtCccZwj) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0300 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0300 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2655,8 +2655,8 @@ TEST(grapheme, iterator_13_15_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0300 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0300 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2678,8 +2678,8 @@ TEST(grapheme, iterator_13_15_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0300 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0300 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2725,8 +2725,8 @@ TEST(grapheme, iterator_13_15_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0300 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0300 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2773,8 +2773,8 @@ TEST(grapheme, iterator_13_16_fwd)
     // ÷ D800 ÷ 200D ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2796,8 +2796,8 @@ TEST(grapheme, iterator_13_16_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2819,8 +2819,8 @@ TEST(grapheme, iterator_13_16_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2866,8 +2866,8 @@ TEST(grapheme, iterator_13_16_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2914,8 +2914,8 @@ TEST(grapheme, iterator_13_17_fwd)
     // ÷ D800 ÷ 0308 × 200D ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -2937,8 +2937,8 @@ TEST(grapheme, iterator_13_17_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -2960,8 +2960,8 @@ TEST(grapheme, iterator_13_17_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3007,8 +3007,8 @@ TEST(grapheme, iterator_13_17_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3055,8 +3055,8 @@ TEST(grapheme, iterator_13_18_fwd)
     // ÷ D800 ÷ 0378 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] <reserved-0378> (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0378 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0378 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3078,8 +3078,8 @@ TEST(grapheme, iterator_13_18_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0378 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0378 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3101,8 +3101,8 @@ TEST(grapheme, iterator_13_18_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0378 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0378 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3148,8 +3148,8 @@ TEST(grapheme, iterator_13_18_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0378 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0x0378 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3196,8 +3196,8 @@ TEST(grapheme, iterator_13_19_fwd)
     // ÷ D800 ÷ 0308 ÷ 0378 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [999.0] <reserved-0378> (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0378 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0378 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3225,8 +3225,8 @@ TEST(grapheme, iterator_13_19_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0378 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0378 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3254,8 +3254,8 @@ TEST(grapheme, iterator_13_19_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0378 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0378 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3337,8 +3337,8 @@ TEST(grapheme, iterator_13_19_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0x0378 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0x0378 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3420,8 +3420,8 @@ TEST(grapheme, iterator_13_20_fwd)
     // ÷ D800 ÷ D800 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] <surrogate-D800> (Control) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0xD800 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xD800 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3443,8 +3443,8 @@ TEST(grapheme, iterator_13_20_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0xD800 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xD800 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3466,8 +3466,8 @@ TEST(grapheme, iterator_13_20_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0xD800 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xD800 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3513,8 +3513,8 @@ TEST(grapheme, iterator_13_20_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0xD800 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0xD800, 0xD800 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3561,8 +3561,8 @@ TEST(grapheme, iterator_13_21_fwd)
     // ÷ D800 ÷ 0308 ÷ D800 ÷	
     // ÷ [0.2] <surrogate-D800> (Control) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [5.0] <surrogate-D800> (Control) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xD800 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xD800 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3590,8 +3590,8 @@ TEST(grapheme, iterator_13_21_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xD800 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xD800 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3619,8 +3619,8 @@ TEST(grapheme, iterator_13_21_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xD800 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xD800 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3702,8 +3702,8 @@ TEST(grapheme, iterator_13_21_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xD800, 0x0308, 0xD800 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xD800, 0x0308, 0xD800 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3785,8 +3785,8 @@ TEST(grapheme, iterator_13_22_fwd)
     // ÷ 000D × 000A ÷ 0061 ÷ 000A ÷ 0308 ÷	
     // ÷ [0.2] <CARRIAGE RETURN (CR)> (CR) × [3.0] <LINE FEED (LF)> (LF) ÷ [4.0] LATIN SMALL LETTER A (Other) ÷ [5.0] <LINE FEED (LF)> (LF) ÷ [4.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 5);
+        char32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3820,8 +3820,8 @@ TEST(grapheme, iterator_13_22_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 5, cps + 5);
+        char32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 5, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 5);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -3855,8 +3855,8 @@ TEST(grapheme, iterator_13_22_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 5);
+        char32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -3986,8 +3986,8 @@ TEST(grapheme, iterator_13_22_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 5, cps + 5);
+        char32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 5, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 5);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4113,64 +4113,61 @@ TEST(grapheme, iterator_13_22_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x000D, 0x000A, 0x0061, 0x000A, 0x0308 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 5),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 5, cps + 5),
+            boost::text::utf8_iterator(cps, cps, cps + 5),
+            boost::text::utf8_iterator(cps, cps + 5, cps + 5),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
-        EXPECT_EQ(*it->end(), cps[3]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[3]);
-        EXPECT_EQ(*it->begin(), cps[3]);
-        EXPECT_EQ(*it->end(), cps[4]);
+        EXPECT_EQ(*(*it).begin(), cps[3]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[4]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[4]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[4]);
-        EXPECT_EQ(*it->begin(), cps[4]);
+        EXPECT_EQ(*(*it).begin(), cps[4]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[4]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[4]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[4]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[5]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -4179,8 +4176,8 @@ TEST(grapheme, iterator_13_23_fwd)
     // ÷ 0061 × 0308 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) × [9.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x0308 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0x0061, 0x0308 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4196,8 +4193,8 @@ TEST(grapheme, iterator_13_23_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x0308 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0x0061, 0x0308 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4213,8 +4210,8 @@ TEST(grapheme, iterator_13_23_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x0308 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0x0061, 0x0308 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4236,8 +4233,8 @@ TEST(grapheme, iterator_13_23_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x0308 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0x0061, 0x0308 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4258,37 +4255,37 @@ TEST(grapheme, iterator_13_23_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x0308 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x0308 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 2),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 2, cps + 2),
+            boost::text::utf8_iterator(cps, cps, cps + 2),
+            boost::text::utf8_iterator(cps, cps + 2, cps + 2),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -4297,8 +4294,8 @@ TEST(grapheme, iterator_13_24_fwd)
     // ÷ 0020 × 200D ÷ 0646 ÷	
     // ÷ [0.2] SPACE (Other) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [999.0] ARABIC LETTER NOON (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4320,8 +4317,8 @@ TEST(grapheme, iterator_13_24_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4343,8 +4340,8 @@ TEST(grapheme, iterator_13_24_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4390,8 +4387,8 @@ TEST(grapheme, iterator_13_24_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4435,46 +4432,45 @@ TEST(grapheme, iterator_13_24_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0020, 0x200D, 0x0646 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -4483,8 +4479,8 @@ TEST(grapheme, iterator_13_25_fwd)
     // ÷ 0646 × 200D ÷ 0020 ÷	
     // ÷ [0.2] ARABIC LETTER NOON (Other) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [999.0] SPACE (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4506,8 +4502,8 @@ TEST(grapheme, iterator_13_25_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4529,8 +4525,8 @@ TEST(grapheme, iterator_13_25_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4576,8 +4572,8 @@ TEST(grapheme, iterator_13_25_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4621,46 +4617,45 @@ TEST(grapheme, iterator_13_25_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0646, 0x200D, 0x0020 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -4669,8 +4664,8 @@ TEST(grapheme, iterator_13_26_fwd)
     // ÷ 1100 × 1100 ÷	
     // ÷ [0.2] HANGUL CHOSEONG KIYEOK (L) × [6.0] HANGUL CHOSEONG KIYEOK (L) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x1100, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0x1100, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4686,8 +4681,8 @@ TEST(grapheme, iterator_13_26_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x1100, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0x1100, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4703,8 +4698,8 @@ TEST(grapheme, iterator_13_26_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x1100, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0x1100, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4726,8 +4721,8 @@ TEST(grapheme, iterator_13_26_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x1100, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0x1100, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4748,37 +4743,37 @@ TEST(grapheme, iterator_13_26_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x1100, 0x1100 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x1100, 0x1100 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 2),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 2, cps + 2),
+            boost::text::utf8_iterator(cps, cps, cps + 2),
+            boost::text::utf8_iterator(cps, cps + 2, cps + 2),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -4787,8 +4782,8 @@ TEST(grapheme, iterator_13_27_fwd)
     // ÷ AC00 × 11A8 ÷ 1100 ÷	
     // ÷ [0.2] HANGUL SYLLABLE GA (LV) × [7.0] HANGUL JONGSEONG KIYEOK (T) ÷ [999.0] HANGUL CHOSEONG KIYEOK (L) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4810,8 +4805,8 @@ TEST(grapheme, iterator_13_27_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4833,8 +4828,8 @@ TEST(grapheme, iterator_13_27_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4880,8 +4875,8 @@ TEST(grapheme, iterator_13_27_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -4925,46 +4920,45 @@ TEST(grapheme, iterator_13_27_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0xAC00, 0x11A8, 0x1100 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -4973,8 +4967,8 @@ TEST(grapheme, iterator_13_28_fwd)
     // ÷ AC01 × 11A8 ÷ 1100 ÷	
     // ÷ [0.2] HANGUL SYLLABLE GAG (LVT) × [8.0] HANGUL JONGSEONG KIYEOK (T) ÷ [999.0] HANGUL CHOSEONG KIYEOK (L) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -4996,8 +4990,8 @@ TEST(grapheme, iterator_13_28_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -5019,8 +5013,8 @@ TEST(grapheme, iterator_13_28_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -5066,8 +5060,8 @@ TEST(grapheme, iterator_13_28_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -5111,46 +5105,45 @@ TEST(grapheme, iterator_13_28_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0xAC01, 0x11A8, 0x1100 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -5159,8 +5152,8 @@ TEST(grapheme, iterator_13_29_fwd)
     // ÷ 1F1E6 × 1F1E7 ÷ 1F1E8 ÷ 0062 ÷	
     // ÷ [0.2] REGIONAL INDICATOR SYMBOL LETTER A (RI) × [12.0] REGIONAL INDICATOR SYMBOL LETTER B (RI) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER C (RI) ÷ [999.0] LATIN SMALL LETTER B (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 4);
+        char32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 4);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -5188,8 +5181,8 @@ TEST(grapheme, iterator_13_29_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 4, cps + 4);
+        char32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 4, cps + 4);
 
         EXPECT_EQ(it.base(), cps + 4);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -5217,8 +5210,8 @@ TEST(grapheme, iterator_13_29_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 4);
+        char32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 4);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -5300,8 +5293,8 @@ TEST(grapheme, iterator_13_29_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 4, cps + 4);
+        char32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 4, cps + 4);
 
         EXPECT_EQ(it.base(), cps + 4);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -5380,55 +5373,53 @@ TEST(grapheme, iterator_13_29_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 4),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 4, cps + 4),
+            boost::text::utf8_iterator(cps, cps, cps + 4),
+            boost::text::utf8_iterator(cps, cps + 4, cps + 4),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
-        EXPECT_EQ(*it->end(), cps[3]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[3]);
-        EXPECT_EQ(*it->begin(), cps[3]);
+        EXPECT_EQ(*(*it).begin(), cps[3]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[4]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[4]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[4]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -5437,8 +5428,8 @@ TEST(grapheme, iterator_13_30_fwd)
     // ÷ 0061 ÷ 1F1E6 × 1F1E7 ÷ 1F1E8 ÷ 0062 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER A (RI) × [13.0] REGIONAL INDICATOR SYMBOL LETTER B (RI) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER C (RI) ÷ [999.0] LATIN SMALL LETTER B (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 5);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -5472,8 +5463,8 @@ TEST(grapheme, iterator_13_30_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 5, cps + 5);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 5, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 5);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -5507,8 +5498,8 @@ TEST(grapheme, iterator_13_30_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 5);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -5638,8 +5629,8 @@ TEST(grapheme, iterator_13_30_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 5, cps + 5);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 5, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 5);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -5765,64 +5756,61 @@ TEST(grapheme, iterator_13_30_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x0062 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 5),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 5, cps + 5),
+            boost::text::utf8_iterator(cps, cps, cps + 5),
+            boost::text::utf8_iterator(cps, cps + 5, cps + 5),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[1]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[1]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[1]);
-        EXPECT_EQ(*it->begin(), cps[1]);
-        EXPECT_EQ(*it->end(), cps[3]);
+        EXPECT_EQ(*(*it).begin(), cps[1]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[3]);
-        EXPECT_EQ(*it->begin(), cps[3]);
-        EXPECT_EQ(*it->end(), cps[4]);
+        EXPECT_EQ(*(*it).begin(), cps[3]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[4]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[4]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[4]);
-        EXPECT_EQ(*it->begin(), cps[4]);
+        EXPECT_EQ(*(*it).begin(), cps[4]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[4]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[4]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[4]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[5]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -5831,8 +5819,8 @@ TEST(grapheme, iterator_13_31_fwd)
     // ÷ 0061 ÷ 1F1E6 × 1F1E7 × 200D ÷ 1F1E8 ÷ 0062 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER A (RI) × [13.0] REGIONAL INDICATOR SYMBOL LETTER B (RI) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER C (RI) ÷ [999.0] LATIN SMALL LETTER B (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -5866,8 +5854,8 @@ TEST(grapheme, iterator_13_31_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 6, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 6, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 6);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -5901,8 +5889,8 @@ TEST(grapheme, iterator_13_31_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -6032,8 +6020,8 @@ TEST(grapheme, iterator_13_31_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 6, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 6, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 6);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -6159,64 +6147,61 @@ TEST(grapheme, iterator_13_31_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x200D, 0x1F1E8, 0x0062 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 6),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 6, cps + 6),
+            boost::text::utf8_iterator(cps, cps, cps + 6),
+            boost::text::utf8_iterator(cps, cps + 6, cps + 6),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[1]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[1]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[1]);
-        EXPECT_EQ(*it->begin(), cps[1]);
-        EXPECT_EQ(*it->end(), cps[4]);
+        EXPECT_EQ(*(*it).begin(), cps[1]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[4]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[4]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[4]);
-        EXPECT_EQ(*it->begin(), cps[4]);
-        EXPECT_EQ(*it->end(), cps[5]);
+        EXPECT_EQ(*(*it).begin(), cps[4]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[4]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[4]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[4]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[5]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[5]);
-        EXPECT_EQ(*it->begin(), cps[5]);
+        EXPECT_EQ(*(*it).begin(), cps[5]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[6]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[6]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[6]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -6225,8 +6210,8 @@ TEST(grapheme, iterator_13_32_fwd)
     // ÷ 0061 ÷ 1F1E6 × 200D ÷ 1F1E7 × 1F1E8 ÷ 0062 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER A (RI) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER B (RI) × [13.0] REGIONAL INDICATOR SYMBOL LETTER C (RI) ÷ [999.0] LATIN SMALL LETTER B (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -6260,8 +6245,8 @@ TEST(grapheme, iterator_13_32_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 6, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 6, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 6);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -6295,8 +6280,8 @@ TEST(grapheme, iterator_13_32_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -6426,8 +6411,8 @@ TEST(grapheme, iterator_13_32_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 6, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 6, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 6);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -6553,64 +6538,61 @@ TEST(grapheme, iterator_13_32_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x200D, 0x1F1E7, 0x1F1E8, 0x0062 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 6),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 6, cps + 6),
+            boost::text::utf8_iterator(cps, cps, cps + 6),
+            boost::text::utf8_iterator(cps, cps + 6, cps + 6),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[1]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[1]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[1]);
-        EXPECT_EQ(*it->begin(), cps[1]);
-        EXPECT_EQ(*it->end(), cps[3]);
+        EXPECT_EQ(*(*it).begin(), cps[1]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[3]);
-        EXPECT_EQ(*it->begin(), cps[3]);
-        EXPECT_EQ(*it->end(), cps[5]);
+        EXPECT_EQ(*(*it).begin(), cps[3]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[5]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[5]);
-        EXPECT_EQ(*it->begin(), cps[5]);
+        EXPECT_EQ(*(*it).begin(), cps[5]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[6]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[6]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[6]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -6619,8 +6601,8 @@ TEST(grapheme, iterator_13_33_fwd)
     // ÷ 0061 ÷ 1F1E6 × 1F1E7 ÷ 1F1E8 × 1F1E9 ÷ 0062 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER A (RI) × [13.0] REGIONAL INDICATOR SYMBOL LETTER B (RI) ÷ [999.0] REGIONAL INDICATOR SYMBOL LETTER C (RI) × [13.0] REGIONAL INDICATOR SYMBOL LETTER D (RI) ÷ [999.0] LATIN SMALL LETTER B (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -6654,8 +6636,8 @@ TEST(grapheme, iterator_13_33_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 6, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 6, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 6);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -6689,8 +6671,8 @@ TEST(grapheme, iterator_13_33_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -6820,8 +6802,8 @@ TEST(grapheme, iterator_13_33_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 6, cps + 6);
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 6, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 6);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -6947,64 +6929,61 @@ TEST(grapheme, iterator_13_33_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x1F1E6, 0x1F1E7, 0x1F1E8, 0x1F1E9, 0x0062 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 6),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 6, cps + 6),
+            boost::text::utf8_iterator(cps, cps, cps + 6),
+            boost::text::utf8_iterator(cps, cps + 6, cps + 6),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[1]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[1]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[1]);
-        EXPECT_EQ(*it->begin(), cps[1]);
-        EXPECT_EQ(*it->end(), cps[3]);
+        EXPECT_EQ(*(*it).begin(), cps[1]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[3]);
-        EXPECT_EQ(*it->begin(), cps[3]);
-        EXPECT_EQ(*it->end(), cps[5]);
+        EXPECT_EQ(*(*it).begin(), cps[3]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[5]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[5]);
-        EXPECT_EQ(*it->begin(), cps[5]);
+        EXPECT_EQ(*(*it).begin(), cps[5]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[6]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[6]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[6]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -7013,8 +6992,8 @@ TEST(grapheme, iterator_13_34_fwd)
     // ÷ 0061 × 200D ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0x0061, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7030,8 +7009,8 @@ TEST(grapheme, iterator_13_34_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0x0061, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7047,8 +7026,8 @@ TEST(grapheme, iterator_13_34_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 2);
+        char32_t const cps[] = { 0x0061, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7070,8 +7049,8 @@ TEST(grapheme, iterator_13_34_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x200D };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 2, cps + 2);
+        char32_t const cps[] = { 0x0061, 0x200D };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 2, cps + 2);
 
         EXPECT_EQ(it.base(), cps + 2);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7092,37 +7071,37 @@ TEST(grapheme, iterator_13_34_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x200D };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x200D };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 2),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 2, cps + 2),
+            boost::text::utf8_iterator(cps, cps, cps + 2),
+            boost::text::utf8_iterator(cps, cps + 2, cps + 2),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -7131,8 +7110,8 @@ TEST(grapheme, iterator_13_35_fwd)
     // ÷ 0061 × 0308 ÷ 0062 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) × [9.0] COMBINING DIAERESIS (Extend_ExtCccZwj) ÷ [999.0] LATIN SMALL LETTER B (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7154,8 +7133,8 @@ TEST(grapheme, iterator_13_35_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7177,8 +7156,8 @@ TEST(grapheme, iterator_13_35_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7224,8 +7203,8 @@ TEST(grapheme, iterator_13_35_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7269,46 +7248,45 @@ TEST(grapheme, iterator_13_35_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x0308, 0x0062 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -7317,8 +7295,8 @@ TEST(grapheme, iterator_13_36_fwd)
     // ÷ 0061 × 0903 ÷ 0062 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) × [9.1] DEVANAGARI SIGN VISARGA (SpacingMark) ÷ [999.0] LATIN SMALL LETTER B (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7340,8 +7318,8 @@ TEST(grapheme, iterator_13_36_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7363,8 +7341,8 @@ TEST(grapheme, iterator_13_36_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7410,8 +7388,8 @@ TEST(grapheme, iterator_13_36_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7455,46 +7433,45 @@ TEST(grapheme, iterator_13_36_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x0903, 0x0062 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -7503,8 +7480,8 @@ TEST(grapheme, iterator_13_37_fwd)
     // ÷ 0061 ÷ 0600 × 0062 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) ÷ [999.0] ARABIC NUMBER SIGN (Prepend) × [9.2] LATIN SMALL LETTER B (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7526,8 +7503,8 @@ TEST(grapheme, iterator_13_37_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7549,8 +7526,8 @@ TEST(grapheme, iterator_13_37_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7596,8 +7573,8 @@ TEST(grapheme, iterator_13_37_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7641,46 +7618,45 @@ TEST(grapheme, iterator_13_37_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x0600, 0x0062 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[1]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[1]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[1]);
-        EXPECT_EQ(*it->begin(), cps[1]);
+        EXPECT_EQ(*(*it).begin(), cps[1]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[1]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[1]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -7689,8 +7665,8 @@ TEST(grapheme, iterator_13_38_fwd)
     // ÷ 1F476 × 1F3FF ÷ 1F476 ÷	
     // ÷ [0.2] BABY (ExtPict) × [9.0] EMOJI MODIFIER FITZPATRICK TYPE-6 (Extend) ÷ [999.0] BABY (ExtPict) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7712,8 +7688,8 @@ TEST(grapheme, iterator_13_38_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7735,8 +7711,8 @@ TEST(grapheme, iterator_13_38_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7782,8 +7758,8 @@ TEST(grapheme, iterator_13_38_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7827,46 +7803,45 @@ TEST(grapheme, iterator_13_38_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x1F476 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -7875,8 +7850,8 @@ TEST(grapheme, iterator_13_39_fwd)
     // ÷ 0061 × 1F3FF ÷ 1F476 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) × [9.0] EMOJI MODIFIER FITZPATRICK TYPE-6 (Extend) ÷ [999.0] BABY (ExtPict) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7898,8 +7873,8 @@ TEST(grapheme, iterator_13_39_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -7921,8 +7896,8 @@ TEST(grapheme, iterator_13_39_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -7968,8 +7943,8 @@ TEST(grapheme, iterator_13_39_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8013,46 +7988,45 @@ TEST(grapheme, iterator_13_39_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -8061,8 +8035,8 @@ TEST(grapheme, iterator_13_40_fwd)
     // ÷ 0061 × 1F3FF ÷ 1F476 × 200D × 1F6D1 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) × [9.0] EMOJI MODIFIER FITZPATRICK TYPE-6 (Extend) ÷ [999.0] BABY (ExtPict) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) × [11.0] OCTAGONAL SIGN (ExtPict) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 5);
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8084,8 +8058,8 @@ TEST(grapheme, iterator_13_40_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 5, cps + 5);
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 5, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 5);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8107,8 +8081,8 @@ TEST(grapheme, iterator_13_40_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 5);
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8154,8 +8128,8 @@ TEST(grapheme, iterator_13_40_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 5, cps + 5);
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 5, cps + 5);
 
         EXPECT_EQ(it.base(), cps + 5);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8199,46 +8173,45 @@ TEST(grapheme, iterator_13_40_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x1F3FF, 0x1F476, 0x200D, 0x1F6D1 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 5),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 5, cps + 5),
+            boost::text::utf8_iterator(cps, cps, cps + 5),
+            boost::text::utf8_iterator(cps, cps + 5, cps + 5),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[5]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[5]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[5]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -8247,8 +8220,8 @@ TEST(grapheme, iterator_13_41_fwd)
     // ÷ 1F476 × 1F3FF × 0308 × 200D × 1F476 × 1F3FF ÷	
     // ÷ [0.2] BABY (ExtPict) × [9.0] EMOJI MODIFIER FITZPATRICK TYPE-6 (Extend) × [9.0] COMBINING DIAERESIS (Extend_ExtCccZwj) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) × [11.0] BABY (ExtPict) × [9.0] EMOJI MODIFIER FITZPATRICK TYPE-6 (Extend) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 6);
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8264,8 +8237,8 @@ TEST(grapheme, iterator_13_41_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 6, cps + 6);
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 6, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 6);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8281,8 +8254,8 @@ TEST(grapheme, iterator_13_41_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 6);
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8304,8 +8277,8 @@ TEST(grapheme, iterator_13_41_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 6, cps + 6);
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 6, cps + 6);
 
         EXPECT_EQ(it.base(), cps + 6);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8326,37 +8299,37 @@ TEST(grapheme, iterator_13_41_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x1F476, 0x1F3FF, 0x0308, 0x200D, 0x1F476, 0x1F3FF };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 6),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 6, cps + 6),
+            boost::text::utf8_iterator(cps, cps, cps + 6),
+            boost::text::utf8_iterator(cps, cps + 6, cps + 6),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[6]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[6]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[6]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -8365,8 +8338,8 @@ TEST(grapheme, iterator_13_42_fwd)
     // ÷ 1F6D1 × 200D × 1F6D1 ÷	
     // ÷ [0.2] OCTAGONAL SIGN (ExtPict) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) × [11.0] OCTAGONAL SIGN (ExtPict) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8382,8 +8355,8 @@ TEST(grapheme, iterator_13_42_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8399,8 +8372,8 @@ TEST(grapheme, iterator_13_42_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8422,8 +8395,8 @@ TEST(grapheme, iterator_13_42_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8444,37 +8417,37 @@ TEST(grapheme, iterator_13_42_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x1F6D1, 0x200D, 0x1F6D1 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -8483,8 +8456,8 @@ TEST(grapheme, iterator_13_43_fwd)
     // ÷ 0061 × 200D ÷ 1F6D1 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [999.0] OCTAGONAL SIGN (ExtPict) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8506,8 +8479,8 @@ TEST(grapheme, iterator_13_43_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8529,8 +8502,8 @@ TEST(grapheme, iterator_13_43_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8576,8 +8549,8 @@ TEST(grapheme, iterator_13_43_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8621,46 +8594,45 @@ TEST(grapheme, iterator_13_43_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x200D, 0x1F6D1 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -8669,8 +8641,8 @@ TEST(grapheme, iterator_13_44_fwd)
     // ÷ 2701 × 200D × 2701 ÷	
     // ÷ [0.2] UPPER BLADE SCISSORS (Other) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) × [11.0] UPPER BLADE SCISSORS (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8686,8 +8658,8 @@ TEST(grapheme, iterator_13_44_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8703,8 +8675,8 @@ TEST(grapheme, iterator_13_44_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8726,8 +8698,8 @@ TEST(grapheme, iterator_13_44_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8748,37 +8720,37 @@ TEST(grapheme, iterator_13_44_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x2701, 0x200D, 0x2701 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
@@ -8787,8 +8759,8 @@ TEST(grapheme, iterator_13_45_fwd)
     // ÷ 0061 × 200D ÷ 2701 ÷	
     // ÷ [0.2] LATIN SMALL LETTER A (Other) × [9.0] ZERO WIDTH JOINER (ZWJ_ExtCccZwj) ÷ [999.0] UPPER BLADE SCISSORS (Other) ÷ [0.3]
     {
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8810,8 +8782,8 @@ TEST(grapheme, iterator_13_45_rev)
 {
     {
         // reverse
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8833,8 +8805,8 @@ TEST(grapheme, iterator_13_45_fab)
 {
     {
         // forth and back
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 0);
         EXPECT_EQ((*it).begin(), cps + 0);
@@ -8880,8 +8852,8 @@ TEST(grapheme, iterator_13_45_baf)
 {
     {
         // back and forth
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
-        boost::text::grapheme_iterator<uint32_t const *> it(cps, cps + 3, cps + 3);
+        char32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
+        boost::text::grapheme_iterator<char32_t const *> it(cps, cps + 3, cps + 3);
 
         EXPECT_EQ(it.base(), cps + 3);
         EXPECT_EQ((*it).begin(), (*it).end());
@@ -8925,46 +8897,45 @@ TEST(grapheme, iterator_13_45_utf8)
 {
     {
         // from UTF8
-        uint32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
-        char cus[1024] = { 0 };
+        char32_t const cps[] = { 0x0061, 0x200D, 0x2701 };
+        char8_t cus[1024] = { 0 };
         int cp_indices[1024] = { 0 };
 
         std::copy(
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps, cps + 3),
-            boost::text::utf_32_to_8_iterator<uint32_t const *>(cps, cps + 3, cps + 3),
+            boost::text::utf8_iterator(cps, cps, cps + 3),
+            boost::text::utf8_iterator(cps, cps + 3, cps + 3),
             cus);
 
         boost::text::null_sentinel_t sentinel;
         int * index_it = cp_indices;
-        for (boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t> it(cus, cus, boost::text::null_sentinel); ; ++it) {
+        for (auto it = boost::text::utf32_iterator(cus, cus, boost::text::null_sentinel); ; ++it) {
             *index_it++ = it.base() - cus;
             if (it == sentinel)
                 break;
         }
 
-        using iter_t = boost::text::utf_8_to_32_iterator<char const *, boost::text::null_sentinel_t>;
+        using iter_t = decltype(boost::text::utf32_iterator(std::declval<char8_t const *>(), std::declval<char8_t const *>(), boost::text::null_sentinel_t{}));
         boost::text::grapheme_iterator<iter_t, boost::text::null_sentinel_t> it(
             iter_t{cus, cus, boost::text::null_sentinel}, iter_t{cus, cus, boost::text::null_sentinel}, sentinel);
 
         EXPECT_EQ(*it.base(), cps[0]);
-        EXPECT_EQ(*it->begin(), cps[0]);
-        EXPECT_EQ(*it->end(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[0]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[0]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[0]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[2]);
 
         ++it;
 
         EXPECT_EQ(*it.base(), cps[2]);
-        EXPECT_EQ(*it->begin(), cps[2]);
+        EXPECT_EQ(*(*it).begin(), cps[2]);
         EXPECT_EQ(it.base().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->begin().base(), cus + cp_indices[2]);
-        EXPECT_EQ(it->end().base(), cus + cp_indices[3]);
+        EXPECT_EQ((*it).begin().base().base(), cus + cp_indices[2]);
+        EXPECT_EQ((*it).end().base().base(), cus + cp_indices[3]);
 
         ++it;
 
         EXPECT_EQ(it.base().base(), cus + cp_indices[3]);
-        EXPECT_EQ(it->begin(), (*it).end());
+        EXPECT_EQ((*it).begin(), (*it).end());
     }
 }
 
