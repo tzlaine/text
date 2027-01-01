@@ -11,7 +11,7 @@
 #include <boost/stl_interfaces/iterator_interface.hpp>
 
 
-namespace boost { namespace text { namespace detail {
+namespace boost::text::detail {
 
     template<
         typename CPIter,
@@ -176,9 +176,7 @@ namespace boost { namespace text { namespace detail {
         iterator last_;
     };
 
-}}}
-
-#if BOOST_TEXT_USE_CONCEPTS
+}
 
 namespace std::ranges {
     template<
@@ -196,7 +194,5 @@ namespace std::ranges {
             CPRange,
             IteratorTemplate>> = true;
 }
-
-#endif
 
 #endif

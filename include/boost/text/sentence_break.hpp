@@ -6,19 +6,16 @@
 #ifndef BOOST_TEXT_SENTENCE_BREAK_HPP
 #define BOOST_TEXT_SENTENCE_BREAK_HPP
 
-#include <boost/text/algorithm.hpp>
-#include <boost/text/grapheme_view.hpp>
 #include <boost/text/detail/breaks_impl.hpp>
 
 #include <boost/assert.hpp>
 
 #include <array>
-#include <unordered_map>
+#include <cstdint>
+#include <memory>
 
-#include <stdint.h>
 
-
-namespace boost { namespace text {
+namespace boost::text {
 
     /** The sentence properties defined by Unicode. */
     enum class sentence_property {
@@ -2406,7 +2403,7 @@ namespace boost { namespace text {
         {
             if (state.it != first && !detail::skippable(state.prev_prop) &&
                 detail::skippable(state.prop)) {
-                auto temp_it = boost::text::find_if_not(
+                auto temp_it = std::ranges::find_if_not(
                     std::ranges::next(state.it), last, [](uint32_t cp) {
                         return detail::skippable(
                             boost::text::sentence_prop(cp));
@@ -2483,11 +2480,11 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
             // Special case: If state.prop is skippable, we need to skip
             // backward until we find a non-skippable.
             if (detail::skippable(state.prop)) {
-                auto const prev = boost::text::find_if_not_backward(
-                    first, state.it, [](uint32_t cp) {
-                        return detail::skippable(
+                auto const prev =
+                    std::ranges::find_last_if(first, state.it, [](uint32_t cp) {
+                        return !detail::skippable(
                             boost::text::sentence_prop(cp));
-                    });
+                    }).begin();
                 if (prev != state.it) {
                     state.it = prev;
                     state.next_prop = boost::text::sentence_prop(
@@ -2553,11 +2550,14 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
             auto skip = [](detail::sentence_break_state<CPIter> state,
                            CPIter first) {
                 if (detail::skippable(state.prev_prop)) {
-                    auto temp_it = boost::text::find_if_not_backward(
-                        first, state.it, [](uint32_t cp) {
-                            return detail::skippable(
-                                boost::text::sentence_prop(cp));
-                        });
+                    auto temp_it = std::ranges::find_last_if(
+                                       first,
+                                       state.it,
+                                       [](uint32_t cp) {
+                                           return !detail::skippable(
+                                               boost::text::sentence_prop(cp));
+                                       })
+                                       .begin();
 
                     if (temp_it == state.it)
                         return state;
@@ -2631,7 +2631,7 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
                         while (
                             it != last &&
                             detail::sb8_not(boost::text::sentence_prop(*it))) {
-                            it = boost::text::find_if_not(
+                            it = std::ranges::find_if_not(
                                 std::ranges::next(it), last, [](uint32_t cp) {
                                     return detail::skippable(
                                         boost::text::sentence_prop(cp));
@@ -2796,7 +2796,7 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
                         while (
                             it != last &&
                             detail::sb8_not(boost::text::sentence_prop(*it))) {
-                            it = boost::text::find_if_not(
+                            it = std::ranges::find_if_not(
                                 std::ranges::next(it), last, [](uint32_t cp) {
                                     return detail::skippable(
                                         boost::text::sentence_prop(cp));
@@ -2900,38 +2900,12 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
                 std::ranges::begin(range), it, std::ranges::end(range));
         }
 
-        template<typename GraphemeRange, typename GraphemeIter>
-        iterator_t<GraphemeRange>
-        prev_sentence_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-        {
-            using cp_iter_t = decltype(range.begin().base());
-            return {
-                range.begin().base(),
-                detail::prev_sentence_break_impl(
-                    range.begin().base(),
-                    static_cast<cp_iter_t>(it.base()),
-                    range.end().base()),
-                range.end().base()};
-        }
-
         template<typename CPRange, typename CPIter>
         iterator_t<CPRange>
         next_sentence_break_cp_impl(CPRange && range, CPIter it)
         {
             return detail::next_sentence_break_impl(
                 it, std::ranges::end(range));
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        iterator_t<GraphemeRange>
-        next_sentence_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-        {
-            using cp_iter_t = decltype(range.begin().base());
-            return {
-                range.begin().base(),
-                detail::next_sentence_break_impl(
-                    static_cast<cp_iter_t>(it.base()), range.end().base()),
-                range.end().base()};
         }
 
         template<typename CPIter, typename Sentinel>
@@ -2951,17 +2925,6 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
                        std::ranges::begin(range),
                        it,
                        std::ranges::end(range)) == it;
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        bool at_sentence_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-        {
-            if (it == std::ranges::end(range))
-                return true;
-            using cp_iter_t = decltype(range.begin().base());
-            cp_iter_t it_ = static_cast<cp_iter_t>(it.base());
-            return detail::prev_sentence_break_impl(
-                       range.begin().base(), it_, range.end().base()) == it_;
         }
 
         template<typename CPIter, typename Sentinel>
@@ -2984,408 +2947,90 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
                 detail::next_sentence_break_impl(
                     first, std::ranges::end(range))};
         }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto sentence_gr_impl(GraphemeRange && range, GraphemeIter it)
-            -> grapheme_view<decltype(range.begin().base())>
-        {
-            using cp_iter_t = decltype(range.begin().base());
-            auto first = detail::prev_sentence_break_impl(
-                range.begin().base(),
-                static_cast<cp_iter_t>(it.base()),
-                range.end().base());
-            return {
-                range.begin().base(),
-                first,
-                detail::next_sentence_break_impl(first, range.end().base()),
-                range.end().base()};
-        }
     }
 
-}}
 
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V1
+    template<code_point_iter I, std::sentinel_for<I> S>
+    I prev_sentence_break(I first, I it, S last)
     {
+        return detail::prev_sentence_break_impl(first, it, last);
+    }
 
-#ifdef BOOST_TEXT_DOXYGEN
+    template<code_point_iter I, std::sentinel_for<I> S>
+    I next_sentence_break(I first, S last)
+    {
+        return detail::next_sentence_break_impl(first, last);
+    }
 
-        /** Finds the nearest sentence break at or before before `it`.  If `it
-           == first`, that is returned.  Otherwise, the first code point of the
-            sentence that `it` is within is returned (even if `it` is already at
-            the first code point of a sentence). */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I prev_sentence_break(I first, I it, S last);
+    template<code_point_range R>
+    std::ranges::borrowed_iterator_t<R>
+    prev_sentence_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return detail::prev_sentence_break_cp_impl(r, it);
+    }
 
-        /** Finds the next sentence break after `first`.  This will be the first
-            code point after the current sentence, or `last` if no next sentence
-            exists.
+    template<code_point_range R>
+    std::ranges::borrowed_iterator_t<R>
+    next_sentence_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return detail::next_sentence_break_cp_impl(r, it);
+    }
 
-            \pre `first` is at the beginning of a sentence. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I next_sentence_break(I first, S last);
+    template<code_point_iter I, std::sentinel_for<I> S>
+    bool at_sentence_break(I first, I it, S last)
+    {
+        return detail::at_sentence_break_impl(first, it, last);
+    }
 
-        /** Finds the nearest sentence break at or before before `it`.  If `it
-           == r.begin()`, that is returned.  Otherwise, the first code point of
-            the sentence that `it` is within is returned (even if `it` is
-           already at the first code point of a sentence). */
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> prev_sentence_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_range R>
+    bool at_sentence_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return detail::at_sentence_break_cp_impl(r, it);
+    }
 
-        /** Returns a grapheme_iterator to the nearest sentence break at or
-           before before `it`.  If `it == r.begin()`, that is returned.
-           Otherwise, the first grapheme of the sentence that `it` is within is
-           returned (even if `it` is already at the first grapheme of a
-           sentence). */
-        template<grapheme_range R>
-        std::ranges::borrowed_iterator_t<R> prev_sentence_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_iter I, std::sentinel_for<I> S>
+    utf_view<format::utf32, I> sentence(I first, I it, S last)
+    {
+        first = boost::text::prev_sentence_break(first, it, last);
+        return utf_view<format::utf32, I>{
+            first, boost::text::next_sentence_break(first, last)};
+    }
 
-        /** Finds the next sentence break after `it`.  This will be the first
-           code point after the current sentence, or `r.end()` if no next
-           sentence exists.
+    template<code_point_range R>
+    auto sentence(R && r, std::ranges::iterator_t<R> it)
+    {
+        if constexpr (std::ranges::borrowed_range<R>)
+            return detail::sentence_cr_impl(r, it);
+        else
+            return std::ranges::dangling{};
+    }
 
-            \pre `it` is at the beginning of a sentence. */
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> next_sentence_break(
-            R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns a grapheme_iterator to the next sentence break after `it`.
-            This will be the first grapheme after the current sentence, or
-            `r.end()` if no next sentence exists.
-
-            \pre `it` is at the beginning of a sentence. */
-        template<grapheme_range R>
-        std::ranges::borrowed_iterator_t<R> next_sentence_break(
-            R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns true iff `it` is at the beginning of a sentence, or `it ==
-            last`. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        bool at_sentence_break(I first, I it, S last);
-
-        /** Returns true iff `it` is at the beginning of a sentence, or `it ==
-            std::ranges::end(r)`. */
-        template<code_point_range R>
-        bool at_sentence_break(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns true iff `it` is at the beginning of a sentence, or `it ==
-            std::ranges::end(r)`. */
-        template<grapheme_range R>
-        bool at_sentence_break(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns the bounds of the sentence that `it` lies within. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        utf_view<format::utf32, I> sentence(I first, I it, S last);
-
-        /** Returns the bounds of the sentence that `it` lies within.  Returns a
-            `utf32_view`; in C++20 and later, if
-           `std::ranges::borrowed_range<R>` is `false`, this function returns a
-           `std::ranges::dangling` instead. */
-        template<code_point_range R>
-        detail::unspecified sentence(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns grapheme range delimiting the bounds of the sentence that
-           `it` lies within.  Returns a `grapheme_view`; in C++20 and later, if
-            `std::ranges::borrowed_range<R>` is `false`, this function returns a
-            `std::ranges::dangling` instead. */
-        template<grapheme_range R>
-        detail::unspecified sentence(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns a view of the code point ranges delimiting sentences in
-            `[first, last)`. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        detail::unspecified sentences(I first, S last);
-
-        /** Returns a view of the code point ranges delimiting sentences in `r`.
-            The result is returned as a `borrowed_view_t` in C++20 and later. */
-        template<code_point_range R>
-        detail::unspecified sentences(R && r);
-
-        /** Returns a view of the grapheme ranges delimiting sentences in `r`.
-            The result is returned as a `borrowed_view_t` in C++20 and later. */
-        template<grapheme_range R>
-        detail::unspecified sentences(R && r);
-
-#else
-
-        template<typename CPIter, typename Sentinel>
-        auto prev_sentence_break(CPIter first, CPIter it, Sentinel last)
-            -> detail::cp_iter_ret_t<CPIter, CPIter>
+    namespace dtl {
+        struct sentences_impl : range_adaptor_closure<sentences_impl>
         {
-            return detail::prev_sentence_break_impl(first, it, last);
-        }
-
-        template<typename CPIter, typename Sentinel>
-        auto next_sentence_break(CPIter first, Sentinel last)
-            -> detail::cp_iter_ret_t<CPIter, CPIter>
-        {
-            return detail::next_sentence_break_impl(first, last);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto prev_sentence_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<detail::iterator_t<CPRange>, CPRange>
-        {
-            return detail::prev_sentence_break_cp_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto prev_sentence_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                detail::iterator_t<GraphemeRange>,
-                GraphemeRange>
-        {
-            return detail::prev_sentence_break_gr_impl(range, it);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto next_sentence_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<detail::iterator_t<CPRange>, CPRange>
-        {
-            return detail::next_sentence_break_cp_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto next_sentence_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                detail::iterator_t<GraphemeRange>,
-                GraphemeRange>
-        {
-            return detail::next_sentence_break_gr_impl(range, it);
-        }
-
-        template<typename CPIter, typename Sentinel>
-        auto at_sentence_break(CPIter first, CPIter it, Sentinel last)
-            -> detail::cp_iter_ret_t<bool, CPIter>
-        {
-            return detail::at_sentence_break_impl(first, it, last);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto at_sentence_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<bool, CPRange>
-        {
-            return detail::at_sentence_break_cp_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto at_sentence_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<bool, GraphemeRange>
-        {
-            return detail::at_sentence_break_gr_impl(range, it);
-        }
-
-        template<typename CPIter, typename Sentinel>
-        utf_view<format::utf32, CPIter> sentence(
-            CPIter first, CPIter it, Sentinel last)
-        {
-            return detail::sentence_impl(first, it, last);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto sentence(CPRange && range, CPIter it) -> detail::cp_rng_alg_ret_t<
-            utf_view<format::utf32, detail::iterator_t<CPRange>>,
-            CPRange>
-        {
-            return detail::sentence_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto sentence(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                grapheme_view<decltype(range.begin().base())>,
-                GraphemeRange>
-        {
-            return detail::sentence_gr_impl(range, it);
-        }
-
-        namespace dtl {
-            struct sentences_impl : range_adaptor_closure<sentences_impl>
+            template<code_point_iter I, std::sentinel_for<I> S>
+            auto operator()(I first, S last) const
             {
-                template<typename CPIter, typename Sentinel>
-                auto operator()(CPIter first, Sentinel last) const
-                    -> decltype(detail::breaks_impl<
-                                detail::prev_sentence_callable,
-                                detail::next_sentence_callable>(first, last))
-                {
-                    return detail::breaks_impl<
-                        detail::prev_sentence_callable,
-                        detail::next_sentence_callable>(first, last);
-                }
+                return detail::breaks_impl<
+                    detail::prev_sentence_callable,
+                    detail::next_sentence_callable>(first, last);
+            }
 
-                template<typename CPRange>
-                auto operator()(CPRange && range) const
-                    -> detail::cp_rng_alg_ret_t<
-                        decltype(detail::breaks_cr_impl<
-                                 detail::prev_sentence_callable,
-                                 detail::next_sentence_callable>(range)),
-                        CPRange>
-                {
+            template<code_point_range R>
+            auto operator()(R && r) const
+            {
+                if constexpr (std::ranges::borrowed_range<R>) {
                     return detail::breaks_cr_impl<
                         detail::prev_sentence_callable,
-                        detail::next_sentence_callable>(range);
+                        detail::next_sentence_callable>(r);
+                } else {
+                    return std::ranges::dangling{};
                 }
-
-                template<typename GraphemeRange>
-                auto operator()(GraphemeRange && range) const
-                    -> detail::graph_rng_alg_ret_t<
-                        decltype(detail::breaks_gr_impl<
-                                 detail::prev_sentence_callable,
-                                 detail::next_sentence_callable>(range)),
-                        GraphemeRange>
-                {
-                    return detail::breaks_gr_impl<
-                        detail::prev_sentence_callable,
-                        detail::next_sentence_callable>(range);
-                }
-            };
-        }
-
-#if defined(__cpp_inline_variables)
-        inline constexpr dtl::sentences_impl sentences;
-#else
-        namespace {
-            constexpr dtl::sentences_impl sentences;
-        }
-#endif
-
-#endif
+            }
+        };
     }
-}}
 
-#if BOOST_TEXT_USE_CONCEPTS
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V2
-    {
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I prev_sentence_break(I first, I it, S last)
-        {
-            return detail::prev_sentence_break_impl(first, it, last);
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I next_sentence_break(I first, S last)
-        {
-            return detail::next_sentence_break_impl(first, last);
-        }
-
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> prev_sentence_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::prev_sentence_break_cp_impl(r, it);
-        }
-
-        template<grapheme_range R>
-        std::ranges::borrowed_iterator_t<R> prev_sentence_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::prev_sentence_break_gr_impl(r, it);
-        }
-
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> next_sentence_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::next_sentence_break_cp_impl(r, it);
-        }
-
-        template<grapheme_range R>
-        std::ranges::borrowed_iterator_t<R> next_sentence_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::next_sentence_break_gr_impl(r, it);
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        bool at_sentence_break(I first, I it, S last)
-        {
-            return detail::at_sentence_break_impl(first, it, last);
-        }
-
-        template<code_point_range R>
-        bool at_sentence_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::at_sentence_break_cp_impl(r, it);
-        }
-
-        template<grapheme_range R>
-        bool at_sentence_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::at_sentence_break_gr_impl(r, it);
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        utf_view<format::utf32, I> sentence(I first, I it, S last)
-        {
-            first = boost::text::prev_sentence_break(first, it, last);
-            return utf_view<format::utf32, I>{
-                first, boost::text::next_sentence_break(first, last)};
-        }
-
-        template<code_point_range R>
-        auto sentence(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::sentence_cr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        template<grapheme_range R>
-        auto sentence(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::sentence_gr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        namespace dtl {
-            struct sentences_impl : range_adaptor_closure<sentences_impl>
-            {
-                template<code_point_iter I, std::sentinel_for<I> S>
-                auto operator()(I first, S last) const
-                {
-                    return detail::breaks_impl<
-                        detail::prev_sentence_callable,
-                        detail::next_sentence_callable>(first, last);
-                }
-
-                template<code_point_range R>
-                auto operator()(R && r) const
-                {
-                    if constexpr (std::ranges::borrowed_range<R>) {
-                        return detail::breaks_cr_impl<
-                            detail::prev_sentence_callable,
-                            detail::next_sentence_callable>(r);
-                    } else {
-                        return std::ranges::dangling{};
-                    }
-                }
-
-                template<grapheme_range R>
-                auto operator()(R && r) const
-                {
-                    if constexpr (std::ranges::borrowed_range<R>) {
-                        return detail::breaks_gr_impl<
-                            detail::prev_sentence_callable,
-                            detail::next_sentence_callable>(r);
-                    } else {
-                        return std::ranges::dangling{};
-                    }
-                }
-            };
-        }
-
-        inline constexpr dtl::sentences_impl sentences;
-    }
-}}
-
-#endif
+    inline constexpr dtl::sentences_impl sentences;
+}
 
 #endif

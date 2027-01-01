@@ -13,25 +13,6 @@
 namespace boost { namespace text { namespace detail {
 
     template<
-        typename GraphemeRange,
-#if BOOST_TEXT_USE_CONCEPTS
-        bool UseSentinel = cp_sentinel_gr_rng<GraphemeRange>
-#else
-        bool UseSentinel = is_cp_sentinel_gr_rng_v<GraphemeRange>
-#endif
-        >
-    struct gr_rng_cp_last
-    {
-        static auto call(GraphemeRange && r) { return r.end(); }
-    };
-
-    template<typename GraphemeRange>
-    struct gr_rng_cp_last<GraphemeRange, false>
-    {
-        static auto call(GraphemeRange && r) { return r.end().base(); }
-    };
-
-    template<
         template<class>
         class PrevFunc,
         template<class, class>
@@ -58,29 +39,6 @@ namespace boost { namespace text { namespace detail {
     breaks_cr_impl(CPRange && range)
     {
         return {std::ranges::begin(range), std::ranges::end(range), {}, {}};
-    }
-
-    template<
-        template<class>
-        class PrevFunc,
-        template<class, class>
-        class NextFunc,
-        typename GraphemeRange>
-    break_view<
-        gr_rng_cp_iter_t<GraphemeRange>,
-        gr_rng_cp_sent_t<GraphemeRange>,
-        PrevFunc<gr_rng_cp_iter_t<GraphemeRange>>,
-        NextFunc<
-            gr_rng_cp_iter_t<GraphemeRange>,
-            gr_rng_cp_sent_t<GraphemeRange>>,
-        grapheme_view<gr_rng_cp_iter_t<GraphemeRange>>>
-    breaks_gr_impl(GraphemeRange && range)
-    {
-        return {
-            range.begin().base(),
-            gr_rng_cp_last<GraphemeRange>::call(range),
-            {},
-            {}};
     }
 
 }}}

@@ -6,16 +6,16 @@
 #ifndef BOOST_TEXT_CASE_MAPPING_HPP
 #define BOOST_TEXT_CASE_MAPPING_HPP
 
-#include <boost/text/in_out_result.hpp>
 #include <boost/text/word_break.hpp>
 #include <boost/text/detail/case_constants.hpp>
 #include <boost/text/detail/case_mapping_data.hpp>
 #include <boost/text/detail/lazy_segment_range.hpp>
+#include <boost/text/detail/normalization_data.hpp>
 
 #include <numeric>
 
 
-namespace boost { namespace text {
+namespace boost::text {
 
     /** The list of languages handled specially in the case mapping
         functions. */
@@ -572,7 +572,7 @@ namespace boost { namespace text {
             // found.
             auto final_sigma = [first,
                                 last](CPIter it, CPIter condition_first) {
-                auto find_it = boost::text::find_if(
+                auto find_it = std::ranges::find_if(
                     condition_first, last, [](uint32_t cp) {
                         return !detail::case_ignorable(cp);
                     });
@@ -715,7 +715,7 @@ namespace boost { namespace text {
                             detail::ccc(*condition_first) == 230) {
                             conditions |= (uint16_t)case_condition::More_Above;
                         } else {
-                            auto find_it = boost::text::find_if(
+                            auto find_it = std::ranges::find_if(
                                 condition_first, last, [](uint32_t cp) {
                                     return ccc_230_0(cp);
                                 });
@@ -731,7 +731,7 @@ namespace boost { namespace text {
                     if (all_conditions &
                         (uint16_t)case_condition::Not_Before_Dot) {
                         bool before = false;
-                        auto find_it = boost::text::find_if(
+                        auto find_it = std::ranges::find_if(
                             condition_first, last, [](uint32_t cp) {
                                 return ccc_230_0(cp);
                             });
@@ -787,467 +787,11 @@ namespace boost { namespace text {
             return {it, out};
         }
     }
-}}
-
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
-
-#if defined(BOOST_TEXT_DOXYGEN)
-
-    /** Returns true if no code point in `[first, last)` would change in a
-        call to to_lower(), and false otherwise. */
-    template<code_point_iter I, std::sentinel_for<I> S>
-    bool is_lower(I first, S last);
-
-    /** Returns true if no code point in `r` would change in a call to
-        to_lower(), and false otherwise. */
-    template<code_point_range R>
-    bool is_lower(R && r);
-
-    /** Returns true if no grapheme in `r` would change in a call to
-        to_lower(), and false otherwise. */
-    template<grapheme_range R>
-    bool is_lower(R && r);
-
-    /** Writes the code point sequence comprising the lower-case form of
-        `[first, last)` to `out`, using language-specific handling as
-        indicated by `lang`.  The normalization of the result is undefined. */
-    template<
-        code_point_iter I,
-        std::sentinel_for<I> S,
-        std::weakly_incrementable O>
-    requires std::indirectly_copyable<I, O>
-    case_mapping_result<I, O>
-    to_lower(I first, S last, O out, case_language lang = case_language::other);
-
-    /** Writes the code point sequence comprising the lower-case form of `r`
-        to `out`, using language-specific handling as indicated by `lang`.
-        The normalization of the result is undefined. */
-    template<code_point_range R, std::weakly_incrementable O>
-    requires std::indirectly_copyable<std::ranges::iterator_t<R>, O>
-    case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
-    to_lower(R && r, O out, case_language lang = case_language::other);
-
-    /** Writes the code point sequence comprising the lower-case form of `r`
-        to `out`, using language-specific handling as indicated by `lang`.
-        The normalization of the result is undefined.  Returns a
-        `case_mapping_result`.  Note that the type of the result's `.in`
-        member may not be `std::ranges::iterator_t<R>`, since the result may
-        be a new iterator that results from reconstituting unpacked iterators
-        out of the input.  The type of `.in` will model `grapheme_iter`.  The
-        `.in` member of the result is a `borrowed_iterator_t` in C++20 and
-        later. */
-    template<grapheme_range R, std::weakly_incrementable O>
-    requires std::indirectly_copyable<code_point_iterator_t<R>, O>
-    detail::unspecified
-    to_lower(R && r, O out, case_language lang = case_language::other);
-
-    /** Returns true if no code point in `[first, last)` would change in a
-        call to to_title(), and false otherwise. */
-    template<
-        code_point_iter I,
-        std::sentinel_for<I> S,
-        typename NextWordBreakFunc = next_word_break_callable>
-    bool is_title(
-        I first,
-        S last,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{});
-
-    /** Returns true if no code point in `r` would change in a call to
-        to_title(), and false otherwise. */
-    template<
-        code_point_range R,
-        typename NextWordBreakFunc = next_word_break_callable>
-    bool is_title(
-        R && r,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{});
-
-    /** Returns true if no grapheme in `r` would change in a call to
-        to_title(), and false otherwise. */
-    template<
-        grapheme_range R,
-        typename NextWordBreakFunc = next_word_break_callable>
-    bool is_title(
-        R && r,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{});
-
-    /** Writes the code point sequence comprising the title-case form of
-        `[first, last)` to `out`, using language-specific handling as
-        indicated by `lang`.  The normalization of the result is undefined. */
-    template<
-        code_point_iter I,
-        std::sentinel_for<I> S,
-        std::weakly_incrementable O,
-        typename NextWordBreakFunc = next_word_break_callable>
-    requires std::indirectly_copyable<I, O>
-    case_mapping_result<I, O>
-    to_title(
-        I first,
-        S last,
-        O out,
-        case_language lang = case_language::other,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{});
-
-    /** Writes the code point sequence comprising the title-case form of `r`
-        to `out`, using language-specific handling as indicated by `lang`.
-        The normalization of the result is undefined. */
-    template<
-        code_point_range R,
-        std::weakly_incrementable O,
-        typename NextWordBreakFunc = next_word_break_callable>
-    requires std::indirectly_copyable<std::ranges::iterator_t<R>, O>
-    case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
-    to_title(
-        R && r,
-        O out,
-        case_language lang = case_language::other,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{});
-
-    /** Writes the code point sequence comprising the title-case form of `r`
-        to `out`, using language-specific handling as indicated by `lang`.
-        The normalization of the result is undefined.  Returns a
-        `case_mapping_result`.  Note that the type of the result's `.in`
-        member may not be `std::ranges::iterator_t<R>`, since the result may
-        be a new iterator that results from reconstituting unpacked iterators
-        out of the input.  The type of `.in` will model `grapheme_iter`.  The
-        `.in` member of the result is a `borrowed_iterator_t` in C++20 and
-        later. */
-    template<
-        grapheme_range R,
-        std::weakly_incrementable O,
-        typename NextWordBreakFunc = next_word_break_callable>
-    requires std::indirectly_copyable<code_point_iterator_t<R>, O>
-    detail::unspecified to_title(
-        R && r,
-        O out,
-        case_language lang = case_language::other,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{});
-
-    /** Returns true if no code point in `[first, last)` would change in a
-        call to to_upper(), and false otherwise. */
-    template<code_point_iter I, std::sentinel_for<I> S>
-    bool is_upper(I first, S last);
-
-    /** Returns true if no code point in `r` would change in a call to
-        to_upper(), and false otherwise. */
-    template<code_point_range R>
-    bool is_upper(R && r);
-
-    /** Returns true if no grapheme in `r` would change in a call to
-        to_upper(), and false otherwise. */
-    template<grapheme_range R>
-    bool is_upper(R && r);
-
-    /** Writes code point sequence comprising the the upper-case form of
-        `[first, last)` to `out`, using language-specific handling as
-        indicated by `lang`.  The normalization of the result is undefined. */
-    template<code_point_iter I, std::sentinel_for<I> S, std::weakly_incrementable O>
-    requires std::indirectly_copyable<I, O>
-    case_mapping_result<I, O>
-    to_upper(I first, S last, O out, case_language lang = case_language::other);
-
-    /** Writes code point sequence comprising the the upper-case form of `r`
-        to `out`, using language-specific handling as indicated by `lang`.
-        The normalization of the result is undefined. */
-    template<code_point_range R, std::weakly_incrementable O>
-    requires std::indirectly_copyable<std::ranges::iterator_t<R>, O>
-    case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
-    to_upper(R && r, O out, case_language lang = case_language::other);
-
-    /** Writes the code point sequence comprising the upper-case form of `r`
-        to `out`, using language-specific handling as indicated by `lang`.
-        The normalization of the result is undefined.  Returns a
-        `case_mapping_result`.  Note that the type of the result's `.in`
-        member may not be `std::ranges::iterator_t<R>`, since the result may
-        be a new iterator that results from reconstituting unpacked iterators
-        out of the input.  The type of `.in` will model `grapheme_iter`.  The
-        `.in` member of the result is a `borrowed_iterator_t` in C++20 and
-        later. */
-    template<grapheme_range R, std::weakly_incrementable O>
-    requires std::indirectly_copyable<code_point_iterator_t<R>, O>
-    detail::unspecified
-    to_upper(R && r, O out, case_language lang = case_language::other);
-
-#else
-
-    template<typename CPIter, typename Sentinel>
-    bool is_lower(CPIter first, Sentinel last)
-    {
-        return boost::text::all_of(first, last, [](uint32_t cp) {
-            return !detail::changes_when_lowered(cp);
-        });
-    }
-
-    template<typename CPRange>
-    auto is_lower(CPRange && range)
-        -> detail::cp_rng_alg_ret_t<bool, CPRange>
-    {
-        return v1::is_lower(std::ranges::begin(range), std::ranges::end(range));
-    }
-
-    template<typename GraphemeRange>
-    auto is_lower(GraphemeRange && range)
-        -> detail::graph_rng_alg_ret_t<bool, GraphemeRange>
-    {
-        return v1::is_lower(range.begin().base(), range.end().base());
-    }
-
-    template<typename CPIter, typename Sentinel, typename OutIter>
-    constexpr auto to_lower(
-        CPIter first,
-        Sentinel last,
-        OutIter out,
-        case_language lang = case_language::other)
-    {
-        return map_case(
-            first,
-            first,
-            last,
-            out,
-            lang,
-            detail::to_lower_map,
-            detail::map_case_mode::lower);
-    }
-
-    template<typename CPRange, typename OutIter>
-    constexpr auto to_lower(
-        CPRange && range,
-        OutIter out,
-        case_language lang = case_language::other)
-        -> detail::cp_rng_alg_ret_t<
-            case_mapping_result<detail::iterator_t<CPRange>, OutIter>,
-            CPRange>
-    {
-        return v1::to_lower(
-            std::ranges::begin(range), std::ranges::end(range), out, lang);
-    }
-
-    template<
-        typename GraphemeRange,
-        typename OutIter,
-        typename Enable = detail::graph_rng_alg_ret_t<void, GraphemeRange>>
-    constexpr auto to_lower(
-        GraphemeRange && range,
-        OutIter out,
-        case_language lang = case_language::other)
-    {
-        auto result =
-            v1::to_lower(range.begin().base(), range.end().base(), out, lang);
-        grapheme_iterator<
-            decltype(range.begin().base()),
-            decltype(range.end().base())>
-            in(range.begin().base(), result.in, range.end().base());
-        return case_mapping_result<decltype(in), OutIter>{
-            in, std::move(result.out)};
-    }
-
-    template<
-        typename CPIter,
-        typename Sentinel,
-        typename NextWordBreakFunc = next_word_break_callable>
-    bool is_title(
-        CPIter first,
-        Sentinel last,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{})
-    {
-        NextWordBreakFunc next;
-        detail::lazy_segment_range<CPIter, Sentinel, NextWordBreakFunc> words{
-            std::move(next), {first, last}, {last}};
-        for (auto r : words) {
-            auto it = r.begin();
-            if (detail::changes_when_titled(*it))
-                return false;
-            if (!is_lower(++it, r.end()))
-                return false;
-        }
-        return true;
-    }
-
-    template<
-        typename CPRange,
-        typename NextWordBreakFunc = next_word_break_callable>
-    auto is_title(
-        CPRange && range,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{})
-        -> detail::cp_rng_alg_ret_t<bool, CPRange>
-    {
-        return v1::is_title(
-            std::ranges::begin(range), std::ranges::end(range), next_word_break);
-    }
-
-    template<
-        typename GraphemeRange,
-        typename NextWordBreakFunc = next_word_break_callable>
-    auto is_title(
-        GraphemeRange && range,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{})
-        -> detail::graph_rng_alg_ret_t<bool, GraphemeRange>
-    {
-        return v1::is_title(
-            range.begin().base(), range.end().base(), next_word_break);
-    }
-
-    template<
-        typename CPIter,
-        typename Sentinel,
-        typename OutIter,
-        typename NextWordBreakFunc = next_word_break_callable>
-    auto to_title(
-        CPIter first,
-        Sentinel last,
-        OutIter out,
-        case_language lang = case_language::other,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{})
-    {
-        NextWordBreakFunc next;
-        detail::lazy_segment_range<CPIter, Sentinel, NextWordBreakFunc> words{
-            std::move(next), {first, last}, {last}};
-
-        CPIter in = first;
-        for (auto r : words) {
-            in = r.end();
-            out = map_case(
-                first,
-                r.begin(),
-                r.end(),
-                out,
-                lang,
-                detail::to_title_map,
-                detail::map_case_mode::title).out;
-        }
-
-        return case_mapping_result<CPIter, OutIter>{in, std::move(out)};
-    }
-
-    template<
-        typename CPRange,
-        typename OutIter,
-        typename NextWordBreakFunc = next_word_break_callable>
-    auto to_title(
-        CPRange && range,
-        OutIter out,
-        case_language lang = case_language::other,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{})
-        ->detail::cp_rng_alg_ret_t<
-            case_mapping_result<detail::iterator_t<CPRange>, OutIter>,
-            CPRange>
-    {
-        return v1::to_title(
-            std::ranges::begin(range),
-            std::ranges::end(range),
-            out,
-            lang,
-            next_word_break);
-    }
-
-    template<
-        typename GraphemeRange,
-        typename OutIter,
-        typename NextWordBreakFunc = next_word_break_callable,
-        typename Enable = detail::graph_rng_alg_ret_t<void, GraphemeRange>>
-    auto to_title(
-        GraphemeRange && range,
-        OutIter out,
-        case_language lang = case_language::other,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{})
-    {
-        auto result = v1::to_title(
-            range.begin().base(),
-            range.end().base(),
-            out,
-            lang,
-            next_word_break);
-        grapheme_iterator<
-            decltype(range.begin().base()),
-            decltype(range.end().base())>
-            in(range.begin().base(), result.in, range.end().base());
-        return case_mapping_result<decltype(in), OutIter>{
-            in, std::move(result.out)};
-    }
-
-    template<typename CPIter, typename Sentinel>
-    bool is_upper(CPIter first, Sentinel last)
-    {
-        return boost::text::all_of(first, last, [](uint32_t cp) {
-            return !detail::changes_when_uppered(cp);
-        });
-    }
-
-    template<typename CPRange>
-    auto is_upper(CPRange && range)
-        -> detail::cp_rng_alg_ret_t<bool, CPRange>
-    {
-        return v1::is_upper(std::ranges::begin(range), std::ranges::end(range));
-    }
-
-    template<typename GraphemeRange>
-    auto is_upper(GraphemeRange && range)
-        -> detail::graph_rng_alg_ret_t<bool, GraphemeRange>
-    {
-        return v1::is_upper(range.begin().base(), range.end().base());
-    }
-
-    template<typename CPIter, typename Sentinel, typename OutIter>
-    constexpr auto to_upper(
-        CPIter first,
-        Sentinel last,
-        OutIter out,
-        case_language lang = case_language::other)
-    {
-        return detail::map_case(
-            first,
-            first,
-            last,
-            out,
-            lang,
-            detail::to_upper_map,
-            detail::map_case_mode::upper);
-    }
-
-    template<typename CPRange, typename OutIter>
-    constexpr auto to_upper(
-        CPRange && range,
-        OutIter out,
-        case_language lang = case_language::other)
-        -> detail::cp_rng_alg_ret_t<
-            case_mapping_result<detail::iterator_t<CPRange>, OutIter>,
-            CPRange>
-    {
-        return v1::to_upper(
-            std::ranges::begin(range), std::ranges::end(range), out, lang);
-    }
-
-    template<
-        typename GraphemeRange,
-        typename OutIter,
-        typename Enable = detail::graph_rng_alg_ret_t<void, GraphemeRange>>
-    constexpr auto to_upper(
-        GraphemeRange && range,
-        OutIter out,
-        case_language lang = case_language::other)
-    {
-        auto result =
-            v1::to_upper(range.begin().base(), range.end().base(), out, lang);
-        grapheme_iterator<
-            decltype(range.begin().base()),
-            decltype(range.end().base())>
-            in(range.begin().base(), result.in, range.end().base());
-        return case_mapping_result<decltype(in), OutIter>{
-            in, std::move(result.out)};
-    }
-
-#endif
-
-}}}
-
-
-#if BOOST_TEXT_USE_CONCEPTS
-
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
     template<code_point_iter I, std::sentinel_for<I> S>
     constexpr bool is_lower(I first, S last)
     {
-        return boost::text::all_of(first, last, [](uint32_t cp) {
+        return std::ranges::all_of(first, last, [](uint32_t cp) {
             return !detail::changes_when_lowered(cp);
         });
     }
@@ -1255,13 +799,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     template<code_point_range R>
     constexpr bool is_lower(R && r)
     {
-        return v2::is_lower(std::ranges::begin(r), std::ranges::end(r));
-    }
-
-    template<grapheme_range R>
-    constexpr bool is_lower(R && r)
-    {
-        return v2::is_lower(r.begin().base(), r.end().base());
+        return text::is_lower(std::ranges::begin(r), std::ranges::end(r));
     }
 
     template<
@@ -1287,24 +825,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     constexpr case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
     to_lower(R && r, O out, case_language lang = case_language::other)
     {
-        return v2::to_lower(std::ranges::begin(r), std::ranges::end(r), out, lang);
-    }
-
-    template<grapheme_range R, std::weakly_incrementable O>
-        requires indirectly_copyable<code_point_iterator_t<R>, O>
-    constexpr auto to_lower(
-        R && r, O out, case_language lang = case_language::other)
-    {
-        auto [in_, out_] =
-            v2::to_lower(r.begin().base(), r.end().base(), out, lang);
-        if constexpr (std::ranges::borrowed_range<R>) {
-            auto in = grapheme_iterator(r.begin().base(), in_, r.end().base());
-            return case_mapping_result<decltype(in), O>{
-                std::move(in), std::move(out_)};
-        } else {
-            return case_mapping_result<std::ranges::dangling, O>{
-                std::ranges::dangling{}, std::move(out_)};
-        }
+        return text::to_lower(std::ranges::begin(r), std::ranges::end(r), out, lang);
     }
 
     template<
@@ -1335,16 +856,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     constexpr bool is_title(
         R && r, NextWordBreakFunc next_word_break = NextWordBreakFunc{})
     {
-        return v2::is_title(std::ranges::begin(r), std::ranges::end(r), next_word_break);
-    }
-
-    template<
-        grapheme_range R,
-        typename NextWordBreakFunc = next_word_break_callable>
-    constexpr bool is_title(
-        R && r, NextWordBreakFunc next_word_break = NextWordBreakFunc{})
-    {
-        return v2::is_title(r.begin().base(), r.end().base(), next_word_break);
+        return text::is_title(std::ranges::begin(r), std::ranges::end(r), next_word_break);
     }
 
     template<
@@ -1392,37 +904,14 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         case_language lang = case_language::other,
         NextWordBreakFunc next_word_break = NextWordBreakFunc{})
     {
-        return v2::to_title(
+        return text::to_title(
             std::ranges::begin(r), std::ranges::end(r), out, lang, next_word_break);
-    }
-
-    template<
-        grapheme_range R,
-        std::weakly_incrementable O,
-        typename NextWordBreakFunc = next_word_break_callable>
-        requires indirectly_copyable<code_point_iterator_t<R>, O>
-    constexpr auto to_title(
-        R && r,
-        O out,
-        case_language lang = case_language::other,
-        NextWordBreakFunc next_word_break = NextWordBreakFunc{})
-    {
-        auto [in_, out_] = v2::to_title(
-            r.begin().base(), r.end().base(), out, lang, next_word_break);
-        if constexpr (std::ranges::borrowed_range<R>) {
-            auto in = grapheme_iterator(r.begin().base(), in_, r.end().base());
-            return case_mapping_result<decltype(in), O>{
-                std::move(in), std::move(out_)};
-        } else {
-            return case_mapping_result<std::ranges::dangling, O>{
-                std::ranges::dangling{}, std::move(out_)};
-        }
     }
 
     template<code_point_iter I, std::sentinel_for<I> S>
     constexpr bool is_upper(I first, S last)
     {
-        return boost::text::all_of(first, last, [](uint32_t cp) {
+        return std::ranges::all_of(first, last, [](uint32_t cp) {
             return !detail::changes_when_uppered(cp);
         });
     }
@@ -1430,13 +919,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     template<code_point_range R>
     constexpr bool is_upper(R && r)
     {
-        return v2::is_upper(std::ranges::begin(r), std::ranges::end(r));
-    }
-
-    template<grapheme_range R>
-    constexpr bool is_upper(R && r)
-    {
-        return v2::is_upper(r.begin().base(), r.end().base());
+        return text::is_upper(std::ranges::begin(r), std::ranges::end(r));
     }
 
     template<
@@ -1462,27 +945,8 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     constexpr case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
     to_upper(R && r, O out, case_language lang = case_language::other)
     {
-        return v2::to_upper(std::ranges::begin(r), std::ranges::end(r), out, lang);
+        return text::to_upper(std::ranges::begin(r), std::ranges::end(r), out, lang);
     }
-
-    template<grapheme_range R, std::weakly_incrementable O>
-        requires indirectly_copyable<code_point_iterator_t<R>, O>
-    constexpr auto to_upper(
-        R && r, O out, case_language lang = case_language::other)
-    {
-        auto [in_, out_] =
-            v2::to_upper(r.begin().base(), r.end().base(), out, lang);
-        if constexpr (std::ranges::borrowed_range<R>) {
-            auto in = grapheme_iterator(r.begin().base(), in_, r.end().base());
-            return case_mapping_result<decltype(in), O>{
-                std::move(in), std::move(out_)};
-        } else {
-            return case_mapping_result<std::ranges::dangling, O>{
-                std::ranges::dangling{}, std::move(out_)};
-        }
-    }
-}}}
-
-#endif
+}
 
 #endif

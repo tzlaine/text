@@ -6,26 +6,24 @@
 #ifndef BOOST_TEXT_BIDIRECTIONAL_HPP
 #define BOOST_TEXT_BIDIRECTIONAL_HPP
 
-#include <boost/text/algorithm.hpp>
 #include <boost/text/bidirectional_fwd.hpp>
-#include <boost/text/grapheme_break.hpp>
+#include <boost/text/grapheme_view.hpp>
 #include <boost/text/line_break.hpp>
 #include <boost/text/paragraph_break.hpp>
-#include <boost/text/subrange.hpp>
 #include <boost/text/detail/bidirectional.hpp>
-#include <boost/text/detail/iterator.hpp>
 #include <boost/text/detail/generator.hpp>
 #include <boost/text/detail/lazy_segment_range.hpp>
 
-#include <boost/optional.hpp>
 #include <boost/container/small_vector.hpp>
 #include <boost/container/static_vector.hpp>
 #include <boost/stl_interfaces/reverse_iterator.hpp>
 
+#include <optional>
 #include <stack>
+#include <vector>
 
 
-namespace boost { namespace text {
+namespace boost::text {
 
     namespace detail {
         inline constexpr std::size_t bb_page_count = 4352;
@@ -2013,19 +2011,6 @@ namespace boost { namespace text {
             unsigned int prop_ : 6;
             bool unmatched_pdi_ : 1;
             bool originally_nsm_ : 1;
-
-#ifdef BOOST_TEXT_TESTING
-            friend std::ostream &
-            operator<<(std::ostream & os, prop_and_embedding_t pae)
-            {
-                os << '{' << std::hex << "0x" << pae.cp() << std::dec << " ";
-                if (pae.cp() < 0x80)
-                    os << "'" << (char)pae.cp() << "' ";
-                os << pae.embedding_ << " " << pae.prop() << " "
-                   << pae.unmatched_pdi_ << " " << pae.originally_nsm_ << '}';
-                return os;
-            }
-#endif
         };
 
         template<typename CPIter>
@@ -2677,14 +2662,13 @@ namespace boost { namespace text {
                 if (bracket && bracket.type_ == bidi_bracket_type::open) {
                     if (stack.size() == stack.capacity())
                         break;
-                    stack.push_back(
-                        bracket_stack_element_t<CPIter>{
-                            it, bracket.paired_bracket_});
+                    stack.push_back(bracket_stack_element_t<CPIter>{
+                        it, bracket.paired_bracket_});
                 } else if (
                     bracket && bracket.type_ == bidi_bracket_type::close) {
                     if (stack.empty())
                         continue;
-                    optional<cp_range_> canonical_equivalents;
+                    std::optional<cp_range_> canonical_equivalents;
                     auto match_rit = std::find_if(
                         stack.rbegin(),
                         stack.rend(),
@@ -2947,7 +2931,7 @@ namespace boost { namespace text {
         inline void
         l1(utf_view<
                format::utf32,
-               BOOST_TEXT_SUBRANGE<props_and_embeddings_cp_iterator<CPIter>>>
+               std::ranges::subrange<props_and_embeddings_cp_iterator<CPIter>>>
                line,
            int paragraph_embedding_level)
         {
@@ -3082,9 +3066,6 @@ namespace boost { namespace text {
         enum fwd_rev_cp_iter_kind { user_it, rev_user_it, mirror_array_it };
 
         template<typename CPIter>
-        struct fwd_rev_grapheme_iter;
-
-        template<typename CPIter>
         struct fwd_rev_cp_iter : stl_interfaces::iterator_interface<
                                      std::bidirectional_iterator_tag,
                                      char32_t,
@@ -3157,135 +3138,6 @@ namespace boost { namespace text {
             CPIter it_;
             mirrors_array_t::const_iterator ait_;
             fwd_rev_cp_iter_kind kind_;
-
-            template<typename CPIter2>
-            friend struct fwd_rev_grapheme_iter;
-        };
-
-        template<typename CPIter>
-        struct fwd_rev_grapheme_iter
-            : stl_interfaces::iterator_interface<
-                  std::bidirectional_iterator_tag,
-                  grapheme_ref<fwd_rev_cp_iter<CPIter>>,
-                  grapheme_ref<fwd_rev_cp_iter<CPIter>>>
-        {
-            using value_t = grapheme_ref<fwd_rev_cp_iter<CPIter>>;
-            using mirrors_array_t = remove_cv_ref_t<decltype(bidi_mirroreds)>;
-            using kind_t = fwd_rev_cp_iter_kind;
-
-            fwd_rev_grapheme_iter() :
-                grapheme_(), first_(), last_(), ait_(), kind_(kind_t::user_it)
-            {}
-            fwd_rev_grapheme_iter(
-                fwd_rev_cp_iter<CPIter> first,
-                fwd_rev_cp_iter<CPIter> it,
-                fwd_rev_cp_iter<CPIter> last) :
-                grapheme_(), first_(), last_(), ait_(), kind_(first.kind_)
-            {
-                BOOST_ASSERT(first.kind_ == it.kind_);
-                BOOST_ASSERT(first.kind_ == last.kind_);
-
-                if (kind_ == fwd_rev_cp_iter_kind::user_it) {
-                    first_ = first.it_;
-                    last_ = last.it_;
-                    grapheme_ = value_t(
-                        it.it_,
-                        boost::text::next_grapheme_break(it.it_, last_));
-                } else if (kind_ == fwd_rev_cp_iter_kind::rev_user_it) {
-                    if (it == last) { // end iterator case
-                        last_ = first.it_;
-                        first_ = last.it_;
-                        grapheme_ = value_t(first_, first_);
-                    } else { // begin iterator case
-                        last_ = first.it_;
-                        first_ = last.it_;
-                        grapheme_ = value_t(
-                            boost::text::prev_grapheme_break(
-                                first_, std::ranges::prev(it.it_), last_),
-                            it.it_);
-                    }
-                } else {
-                    ait_ = first.ait_;
-                    grapheme_ = value_t(
-                        fwd_rev_cp_iter<CPIter>(ait_, kind_),
-                        fwd_rev_cp_iter<CPIter>(ait_ + 1, kind_));
-                }
-            }
-
-            fwd_rev_grapheme_iter & operator++()
-            {
-                if (kind_ == kind_t::user_it) {
-                    auto const first = grapheme_.end().it_;
-                    grapheme_ = value_t(
-                        first, boost::text::next_grapheme_break(first, last_));
-                } else if (kind_ == kind_t::rev_user_it) {
-                    auto const last = grapheme_.begin().it_;
-                    if (last == first_) {
-                        grapheme_ = value_t(first_, first_);
-                    } else {
-                        grapheme_ = value_t(
-                            boost::text::prev_grapheme_break(
-                                first_, std::ranges::prev(last), last_),
-                            last);
-                    }
-                } else {
-                    ++ait_;
-                    grapheme_ = value_t(
-                        fwd_rev_cp_iter<CPIter>(ait_, kind_),
-                        fwd_rev_cp_iter<CPIter>(ait_ + 1, kind_));
-                }
-                return *this;
-            }
-            fwd_rev_grapheme_iter & operator--()
-            {
-                if (kind_ == kind_t::user_it) {
-                    auto const last = grapheme_.begin().it_;
-                    if (last == first_) {
-                        grapheme_ = value_t(first_, first_);
-                    } else {
-                        grapheme_ = value_t(
-                            boost::text::prev_grapheme_break(
-                                first_, std::ranges::prev(last), last_),
-                            last);
-                    }
-                } else if (kind_ == kind_t::rev_user_it) {
-                    auto const first = grapheme_.end().it_;
-                    grapheme_ = value_t(
-                        first, boost::text::next_grapheme_break(first, last_));
-                } else {
-                    --ait_;
-                    grapheme_ = value_t(
-                        fwd_rev_cp_iter<CPIter>(ait_, kind_),
-                        fwd_rev_cp_iter<CPIter>(ait_ + 1, kind_));
-                }
-                return *this;
-            }
-
-            value_t operator*() const { return grapheme_; }
-
-            friend bool operator==(
-                fwd_rev_grapheme_iter const & lhs,
-                fwd_rev_grapheme_iter const & rhs)
-            {
-                BOOST_ASSERT(lhs.kind_ == rhs.kind_);
-                return lhs.kind_ == kind_t::rev_user_it
-                           ? lhs.grapheme_.end() == rhs.grapheme_.begin()
-                           : lhs.grapheme_.begin() == rhs.grapheme_.begin();
-            }
-
-            using base_type = stl_interfaces::iterator_interface<
-                std::bidirectional_iterator_tag,
-                grapheme_ref<fwd_rev_cp_iter<CPIter>>,
-                grapheme_ref<fwd_rev_cp_iter<CPIter>>>;
-            using base_type::operator++;
-            using base_type::operator--;
-
-        private:
-            value_t grapheme_;
-            CPIter first_;
-            CPIter last_;
-            mirrors_array_t::const_iterator ait_;
-            fwd_rev_cp_iter_kind kind_;
         };
 
         enum class bidi_line_break_kind { none, hard, allowed };
@@ -3345,61 +3197,6 @@ namespace boost { namespace text {
         detail::bidi_line_break_kind break_;
     };
 
-    /** Represents a subrange of graphemes ordered by the Unicode
-        bidirectional algorithm, with or without a line break at the end; the
-        line break may be a hard line break, or an allowed line break,
-        according to the Unicode line break algorithm.  This is the output
-        type for the grapheme overloads of bidirectional_subranges(). */
-    template<typename CPIter>
-    struct bidirectional_grapheme_subrange
-        : subrange<detail::fwd_rev_grapheme_iter<CPIter>>
-    {
-        using iterator = detail::fwd_rev_grapheme_iter<CPIter>;
-
-        static_assert(
-            detail::is_cp_iter_v<CPIter>,
-            "CPIter must be a code point iterator");
-
-        bidirectional_grapheme_subrange() :
-            break_(detail::bidi_line_break_kind::none)
-        {}
-        bidirectional_grapheme_subrange(
-            iterator first,
-            iterator last,
-            detail::bidi_line_break_kind b =
-                detail::bidi_line_break_kind::none) :
-            subrange<iterator>(first, last), break_(b)
-        {}
-        bidirectional_grapheme_subrange(
-            detail::fwd_rev_cp_iter<CPIter> first,
-            detail::fwd_rev_cp_iter<CPIter> last,
-            detail::bidi_line_break_kind b =
-                detail::bidi_line_break_kind::none) :
-            subrange<iterator>(
-                iterator(first, first, last), iterator(first, last, last)),
-            break_(b)
-        {}
-
-        /** Returns true if this subrange ends with some kind of line
-            break. */
-        bool line_break() const { return hard_break() || allowed_break(); }
-
-        /** Returns true if this subrange ends with a hard line break. */
-        bool hard_break() const
-        {
-            return break_ == detail::bidi_line_break_kind::hard;
-        }
-
-        /** Returns true if this subrange ends with an allowed line break. */
-        bool allowed_break() const
-        {
-            return break_ == detail::bidi_line_break_kind::allowed;
-        }
-
-    private:
-        detail::bidi_line_break_kind break_;
-    };
-
     namespace detail {
         template<typename Impl, typename BreakResult, typename Sentinel>
         struct next_line_break_t
@@ -3429,7 +3226,7 @@ namespace boost { namespace text {
                     auto pae_it = reorderd_runs_it->begin();
 
                     for (auto grapheme :
-                         BOOST_TEXT_SUBRANGE(
+                         std::ranges::subrange(
                              pae_cp_iterator{reorderd_runs_it->begin()},
                              pae_cp_iterator{reorderd_runs_it->end()}) |
                              boost::text::as_graphemes) {
@@ -3452,9 +3249,8 @@ namespace boost { namespace text {
                     }
 
                     if (pae_it != reorderd_runs_it->end()) {
-                        local_reordered_runs.push_back(
-                            reordered_run<CPIter>{
-                                pae_it, reorderd_runs_it->end(), true});
+                        local_reordered_runs.push_back(reordered_run<CPIter>{
+                            pae_it, reorderd_runs_it->end(), true});
                     }
 
                     if (1u < local_reordered_runs.size()) {
@@ -3528,11 +3324,10 @@ namespace boost { namespace text {
                 if (next_odd_embedding_level <= bidi_max_depth &&
                     !overflow_isolates && !overflow_embedding) {
                     ++valid_isolates;
-                    stack.push(
-                        bidi_state_t{
-                            next_odd_embedding_level,
-                            directional_override_t::neutral,
-                            true});
+                    stack.push(bidi_state_t{
+                        next_odd_embedding_level,
+                        directional_override_t::neutral,
+                        true});
                 } else {
                     ++overflow_isolates;
                 }
@@ -3549,11 +3344,10 @@ namespace boost { namespace text {
                 if (next_even_embedding_level <= bidi_max_depth &&
                     !overflow_isolates && !overflow_embedding) {
                     ++valid_isolates;
-                    stack.push(
-                        bidi_state_t{
-                            next_even_embedding_level,
-                            directional_override_t::neutral,
-                            true});
+                    stack.push(bidi_state_t{
+                        next_even_embedding_level,
+                        directional_override_t::neutral,
+                        true});
                 } else {
                     ++overflow_isolates;
                 }
@@ -3569,11 +3363,10 @@ namespace boost { namespace text {
 
             // https://unicode.org/reports/tr9/#X1
             stack_t stack;
-            stack.push(
-                bidi_state_t{
-                    paragraph_embedding_level,
-                    directional_override_t::neutral,
-                    false});
+            stack.push(bidi_state_t{
+                paragraph_embedding_level,
+                directional_override_t::neutral,
+                false});
             int overflow_isolates = 0;
             int overflow_embedding = 0;
             int valid_isolates = 0;
@@ -3583,9 +3376,8 @@ namespace boost { namespace text {
                                  directional_override_t directional_override) {
                 if (next_embedding_level <= bidi_max_depth &&
                     !overflow_isolates && !overflow_embedding) {
-                    stack.push(
-                        bidi_state_t{
-                            next_embedding_level, directional_override, false});
+                    stack.push(bidi_state_t{
+                        next_embedding_level, directional_override, false});
                 } else if (!overflow_isolates) {
                     ++overflow_embedding;
                 }
@@ -3593,13 +3385,12 @@ namespace boost { namespace text {
 
             for (auto it = para_first; it != para_last; ++it) {
                 auto const prop = boost::text::bidi_prop(*it);
-                props_and_embeddings.push_back(
-                    prop_and_embedding_t<CPIter>{
-                        it.base(),
-                        stack.top().embedding_,
-                        (char8_type)prop,
-                        false,
-                        false});
+                props_and_embeddings.push_back(prop_and_embedding_t<CPIter>{
+                    it.base(),
+                    stack.top().embedding_,
+                    (char8_type)prop,
+                    false,
+                    false});
 
                 switch (prop) {
                 case bidi_property::RLE:
@@ -3776,471 +3567,6 @@ namespace boost { namespace text {
             int & mirror_index_;
         };
 
-#if !BOOST_TEXT_USE_COROUTINES
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType,
-            bidi_mode Mode>
-        struct next_line_impl;
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType,
-            bidi_mode Mode>
-        struct next_reordered_run_impl;
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType,
-            bidi_mode Mode = bidi_mode::general>
-        struct bidi_subrange_state
-        {
-            bidi_subrange_state(
-                CPIter first,
-                Sentinel last,
-                int paragraph_embedding_level,
-                NextLineBreakFunc next) :
-                paragraph_embedding_level_(paragraph_embedding_level),
-                paragraphs_(paragraphs(first, last)),
-                paragraphs_it_(paragraphs_.begin()),
-                paragraphs_last_(paragraphs_.end()),
-                next_line_(std::move(next))
-            {
-                if (first == last)
-                    return;
-                next_paragraph(true);
-                next_line();
-                next_reordered_run();
-            }
-
-            using paragraphs_t = break_view<
-                CPIter,
-                Sentinel,
-                prev_paragraph_callable<CPIter>,
-                next_paragraph_callable<CPIter, Sentinel>>;
-
-            using pae_cp_iterator = props_and_embeddings_cp_iterator<CPIter>;
-            using next_t = next_line_break_t<
-                NextLineBreakFunc,
-                line_break_result<pae_cp_iterator>,
-                pae_cp_iterator>;
-
-            using lines_t = lazy_segment_range<
-                line_break_result<pae_cp_iterator>,
-                pae_cp_iterator,
-                next_t,
-                line_break_cp_view<pae_cp_iterator>>;
-
-            using out_values_t = container::small_vector<OutValueType, 16>;
-
-            bool at_end() const
-            {
-                return paragraphs_it_ == paragraphs_last_ &&
-                       lines_it_ == lines_last_ &&
-                       reordered_runs_it_ == reordered_runs_last_ &&
-                       out_values_it_ == out_values_last_;
-            }
-
-            void next_paragraph(bool initial_call = false)
-            {
-                if (!initial_call)
-                    next_line_ = std::move(lines_).next_func();
-
-                props_and_embeddings_.clear();
-
-                auto paragraph = *paragraphs_it_;
-                ++paragraphs_it_;
-
-                detail::get_props_and_embeddings(
-                    paragraph,
-                    props_and_embeddings_,
-                    paragraph_embedding_level_);
-
-                lines_ = lines_t{
-                    std::move(next_line_),
-                    {line_break_result<pae_cp_iterator>{
-                         pae_cp_iterator{props_and_embeddings_.begin()}, false},
-                     pae_cp_iterator{props_and_embeddings_.end()}},
-                    {pae_cp_iterator{props_and_embeddings_.end()}}};
-                lines_it_ = lines_.begin();
-                lines_last_ = lines_.end();
-            }
-
-            void next_line()
-            {
-                if (lines_it_ == lines_last_)
-                    next_paragraph();
-
-                next_line_impl<
-                    CPIter,
-                    Sentinel,
-                    NextLineBreakFunc,
-                    OutValueType,
-                    Mode>::run(*this);
-            }
-
-            void next_reordered_run()
-            {
-                next_reordered_run_impl<
-                    CPIter,
-                    Sentinel,
-                    NextLineBreakFunc,
-                    OutValueType,
-                    Mode>::run(*this);
-            }
-
-            OutValueType get_value()
-            {
-                if (out_values_it_ == out_values_last_) {
-                    if (Mode == bidi_mode::level_test)
-                        next_line();
-                    else
-                        next_reordered_run();
-                }
-                return *out_values_it_++;
-            }
-
-            int paragraph_embedding_level_;
-
-            paragraphs_t paragraphs_;
-            typename paragraphs_t::iterator paragraphs_it_;
-            typename paragraphs_t::sentinel paragraphs_last_;
-
-            next_t next_line_;
-            lines_t lines_;
-            bidi_line_break_kind line_break_;
-            typename lines_t::iterator lines_it_;
-            typename lines_t::iterator lines_last_;
-
-            reordered_runs_t<CPIter> reordered_runs_;
-            typename reordered_runs_t<CPIter>::iterator reordered_runs_it_;
-            typename reordered_runs_t<CPIter>::iterator reordered_runs_last_;
-
-            out_values_t out_values_;
-            typename out_values_t::iterator out_values_it_;
-            typename out_values_t::iterator out_values_last_;
-
-            // Reused to prevent reallocations.
-            props_and_embeddings_t<CPIter> props_and_embeddings_;
-            all_runs_t<CPIter> line_all_runs_;
-        };
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType>
-        struct next_line_impl<
-            CPIter,
-            Sentinel,
-            NextLineBreakFunc,
-            OutValueType,
-            bidi_mode::general>
-        {
-            using state_t = bidi_subrange_state<
-                CPIter,
-                Sentinel,
-                NextLineBreakFunc,
-                OutValueType,
-                bidi_mode::general>;
-
-            static void run(state_t & state)
-            {
-                auto line = *state.lines_it_;
-                ++state.lines_it_;
-
-                detail::l1(line, state.paragraph_embedding_level_);
-
-                // https://unicode.org/reports/tr9/#L2
-                state.line_all_runs_ = detail::find_all_runs<CPIter>(
-                    line.begin().base(), line.end().base(), true);
-                state.reordered_runs_ = detail::l2(state.line_all_runs_);
-
-                detail::l3(state.reordered_runs_);
-
-                state.line_break_ = line.hard_break()
-                                        ? bidi_line_break_kind::hard
-                                        : bidi_line_break_kind::allowed;
-
-                state.reordered_runs_it_ = state.reordered_runs_.begin();
-                state.reordered_runs_last_ = state.reordered_runs_.end();
-            }
-        };
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType>
-        struct next_line_impl<
-            CPIter,
-            Sentinel,
-            NextLineBreakFunc,
-            OutValueType,
-            bidi_mode::level_test>
-        {
-            using state_t = bidi_subrange_state<
-                CPIter,
-                Sentinel,
-                NextLineBreakFunc,
-                OutValueType,
-                bidi_mode::level_test>;
-
-            static void run(state_t & state)
-            {
-                auto line = *state.lines_it_;
-                ++state.lines_it_;
-
-                // The level test requires L1 only, and produces int embedding
-                // values instead of reordered_runs, so just produce output
-                // values here directly.
-                detail::l1(line, state.paragraph_embedding_level_);
-
-                state.out_values_.clear();
-
-                for (auto it = line.begin(), end = line.end(); it != end;
-                     ++it) {
-                    state.out_values_.push_back(it.base()->embedding_);
-                }
-
-                state.out_values_it_ = state.out_values_.begin();
-                state.out_values_last_ = state.out_values_.end();
-            }
-        };
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType>
-        struct next_line_impl<
-            CPIter,
-            Sentinel,
-            NextLineBreakFunc,
-            OutValueType,
-            bidi_mode::reorder_test>
-        {
-            using state_t = bidi_subrange_state<
-                CPIter,
-                Sentinel,
-                NextLineBreakFunc,
-                OutValueType,
-                bidi_mode::reorder_test>;
-
-            static void run(state_t & state)
-            {
-                auto line = *state.lines_it_;
-                ++state.lines_it_;
-
-                detail::l1(line, state.paragraph_embedding_level_);
-
-                // https://unicode.org/reports/tr9/#L2
-                state.line_all_runs_ = detail::find_all_runs<CPIter>(
-                    line.begin().base(), line.end().base(), true);
-                state.reordered_runs_ = detail::l2(state.line_all_runs_);
-
-                state.line_break_ = line.hard_break()
-                                        ? bidi_line_break_kind::hard
-                                        : bidi_line_break_kind::allowed;
-
-                state.reordered_runs_it_ = state.reordered_runs_.begin();
-                state.reordered_runs_last_ = state.reordered_runs_.end();
-            }
-        };
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType>
-        struct next_reordered_run_impl<
-            CPIter,
-            Sentinel,
-            NextLineBreakFunc,
-            OutValueType,
-            bidi_mode::general>
-        {
-            using state_t = bidi_subrange_state<
-                CPIter,
-                Sentinel,
-                NextLineBreakFunc,
-                OutValueType,
-                bidi_mode::general>;
-
-            static void run(state_t & state)
-            {
-                if (state.reordered_runs_it_ == state.reordered_runs_last_)
-                    state.next_line();
-                auto run = *state.reordered_runs_it_;
-                ++state.reordered_runs_it_;
-
-                auto const line_break =
-                    state.reordered_runs_it_ == state.reordered_runs_last_
-                        ? state.line_break_
-                        : bidi_line_break_kind::none;
-
-                auto const cp_first = run.begin()->it_;
-                auto const cp_last =
-                    run.begin() == run.end()
-                        ? cp_first
-                        : std::ranges::next(std::ranges::prev(run.end())->it_);
-
-                state.out_values_.clear();
-
-                if (run.reversed()) {
-                    // https://unicode.org/reports/tr9/#L4
-
-                    auto out_value = OutValueType{
-                        stl_interfaces::make_reverse_iterator(cp_last),
-                        stl_interfaces::make_reverse_iterator(cp_first)};
-
-                    auto out_first = out_value.begin();
-                    auto out_last = out_value.end();
-
-                    // If this run's directionality is R (aka odd, aka
-                    // reversed), produce 1-code-point ranges for the mirrored
-                    // code points in the run, if any.
-                    while (out_first != out_last) {
-                        int mirror_index = -1;
-                        auto it = std::find_if(
-                            out_first, out_last, mirrored(mirror_index));
-                        if (it == out_last)
-                            break;
-
-                        // If we found a reversible CP, emit any
-                        // preceding CPs first.
-                        if (it != out_first) {
-                            auto prev_subrange = OutValueType{out_first, it};
-                            state.out_values_.push_back(prev_subrange);
-                        }
-
-                        auto const break_ = std::ranges::next(it) == out_last
-                                                ? line_break
-                                                : bidi_line_break_kind::none;
-
-                        // Emit the reversed CP.
-                        state.out_values_.push_back(
-                            OutValueType{
-                                fwd_rev_cp_iter<CPIter>{
-                                    bidi_mirroreds().begin() + mirror_index,
-                                    fwd_rev_cp_iter_kind::mirror_array_it},
-                                fwd_rev_cp_iter<CPIter>{
-                                    bidi_mirroreds().begin() + mirror_index + 1,
-                                    fwd_rev_cp_iter_kind::mirror_array_it},
-                                break_});
-
-                        // Increment for the next iteration.
-                        out_value = OutValueType{++it, out_last};
-                        out_first = out_value.begin();
-                    }
-
-                    if (!out_value.empty()) {
-                        out_value = OutValueType{
-                            out_value.begin(), out_value.end(), line_break};
-                        state.out_values_.push_back(out_value);
-                    }
-                } else {
-                    auto const out_value =
-                        OutValueType{cp_first, cp_last, line_break};
-                    state.out_values_.push_back(out_value);
-                }
-
-                state.out_values_it_ = state.out_values_.begin();
-                state.out_values_last_ = state.out_values_.end();
-            }
-        };
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType>
-        struct next_reordered_run_impl<
-            CPIter,
-            Sentinel,
-            NextLineBreakFunc,
-            OutValueType,
-            bidi_mode::level_test>
-        {
-            using state_t = bidi_subrange_state<
-                CPIter,
-                Sentinel,
-                NextLineBreakFunc,
-                OutValueType,
-                bidi_mode::level_test>;
-
-            static void run(state_t & state)
-            {
-                // The level test just outputs a level value for each CP left
-                // at the end of L1, so it produces values in next_line().
-                // Nothing to do here.
-            }
-        };
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename NextLineBreakFunc,
-            typename OutValueType>
-        struct next_reordered_run_impl<
-            CPIter,
-            Sentinel,
-            NextLineBreakFunc,
-            OutValueType,
-            bidi_mode::reorder_test>
-        {
-            using state_t = bidi_subrange_state<
-                CPIter,
-                Sentinel,
-                NextLineBreakFunc,
-                OutValueType,
-                bidi_mode::reorder_test>;
-
-            static void run(state_t & state)
-            {
-                if (state.reordered_runs_it_ == state.reordered_runs_last_)
-                    state.next_line();
-                auto run = *state.reordered_runs_it_;
-                ++state.reordered_runs_it_;
-
-                // The reorder test does not use L3 or L4.
-
-                auto const cp_first = run.begin()->it_;
-                auto const cp_last =
-                    run.begin() == run.end()
-                        ? cp_first
-                        : std::ranges::next(std::ranges::prev(run.end())->it_);
-
-                state.out_values_.clear();
-
-                if (run.reversed()) {
-                    auto const out_value = OutValueType{
-                        stl_interfaces::make_reverse_iterator(cp_last),
-                        stl_interfaces::make_reverse_iterator(cp_first),
-                        state.line_break_};
-                    state.out_values_.push_back(out_value);
-                } else {
-                    auto const out_value =
-                        OutValueType{cp_first, cp_last, state.line_break_};
-                    state.out_values_.push_back(out_value);
-                }
-
-                state.out_values_it_ = state.out_values_.begin();
-                state.out_values_last_ = state.out_values_.end();
-            }
-        };
-
-#endif
-
-#if BOOST_TEXT_USE_COROUTINES
-
         template<
             typename OutValueType,
             bidi_mode Mode = bidi_mode::general,
@@ -4267,7 +3593,7 @@ namespace boost { namespace text {
             next_t next_line(std::move(next));
             props_and_embeddings_t<CPIter> props_and_embeddings;
 
-            auto const paragraphs = boost::text::paragraphs(first, last);
+            auto const paragraphs = detail::paragraphs(first, last);
             for (auto paragraph : paragraphs) {
                 props_and_embeddings.clear();
                 detail::get_props_and_embeddings(
@@ -4424,62 +3750,8 @@ namespace boost { namespace text {
             }
         }
 
-#else
-
-        template<
-            typename CPIter,
-            typename Sentinel,
-            typename ResultType,
-            typename NextLineBreakFunc>
-        struct const_lazy_bidi_segment_iterator
-            : stl_interfaces::proxy_iterator_interface<
-                  std::bidirectional_iterator_tag,
-                  ResultType>
-        {
-            const_lazy_bidi_segment_iterator() : state_(nullptr) {}
-            const_lazy_bidi_segment_iterator(
-                bidi_subrange_state<
-                    CPIter,
-                    Sentinel,
-                    NextLineBreakFunc,
-                    ResultType> & state) :
-                state_(&state)
-            {}
-
-            ResultType operator*() const { return state_->get_value(); }
-
-            stl_interfaces::proxy_arrow_result<ResultType> operator->() const
-            {
-                return {operator*()};
-            }
-
-            const_lazy_bidi_segment_iterator & operator++() { return *this; }
-
-            friend bool operator==(
-                const_lazy_bidi_segment_iterator lhs,
-                const_lazy_bidi_segment_iterator rhs)
-            {
-                return lhs.state_->at_end();
-            }
-
-            using base_type = stl_interfaces::proxy_iterator_interface<
-                std::bidirectional_iterator_tag,
-                ResultType>;
-            using base_type::operator++;
-
-        private:
-            bidi_subrange_state<
-                CPIter,
-                Sentinel,
-                NextLineBreakFunc,
-                ResultType> * state_;
-        };
-
-#endif
     }
 
-
-#if !defined(BOOST_TEXT_DOXYGEN) && BOOST_TEXT_USE_COROUTINES
 
     template<
         typename CPIter,
@@ -4488,741 +3760,104 @@ namespace boost { namespace text {
         typename NextLineBreakFunc = detail::bidi_next_hard_line_break_callable>
     using lazy_bidi_segment_range = detail::generator<ResultType>;
 
-#else
-
-    /** Represents a range of non-overlapping subranges.  Each subrange is a
-        sequence of code points that are all in a consistent direction
-        (left-to-right or right-to-left).  Each subrange is lazily produced;
-        an output subrange is not produced until an iterator is dereferenced.
-        If C++20 coroutines are available (determined by whether
-        `__cpp_impl_coroutine` and `__cpp_lib_coroutine` are defined, and the
-        value of `BOOST_TEXT_USE_COROUTINES`), `lazy_bidi_segment_range` will
-        be an alias for a generator of `ResultType` elements. */
-    template<
-        typename CPIter,
-        typename Sentinel,
-        typename ResultType,
-        typename NextLineBreakFunc = detail::bidi_next_hard_line_break_callable>
-    struct lazy_bidi_segment_range
-    {
-        using iterator = detail::const_lazy_bidi_segment_iterator<
-            CPIter,
-            Sentinel,
-            ResultType,
-            NextLineBreakFunc>;
-
-        lazy_bidi_segment_range() : state_() {}
-        lazy_bidi_segment_range(
-            CPIter first,
-            Sentinel last,
-            int paragraph_embedding_level,
-            NextLineBreakFunc next = NextLineBreakFunc{}) :
-            state_(first, last, paragraph_embedding_level, std::move(next))
-        {}
-
-        iterator begin() { return iterator(state_); }
-        iterator end() { return iterator(); }
-
-    private:
-        detail::
-            bidi_subrange_state<CPIter, Sentinel, NextLineBreakFunc, ResultType>
-                state_;
-    };
-
-#endif
-
-}}
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V1
-    {
-
-#ifdef BOOST_TEXT_DOXYGEN
-
-        /** Returns a view of code point subranges in `[first, last)`; each
-            subrange is one of three kinds: a forward-subrange; a
-            reverse-subrange; or a one-code-point subrange used to subtitute a
-            reversed bracketing code point (e.g. `'['`) for its couterpart
-            (e.g. `']'`).  There is a single iterator type used in the resulting
-            subranges, so this distinction is not exposed in the subrange API.
-
-            Line breaks are determined within the algorithm by calling
-            `lines(first, last)`; only hard line breaks are considered.
-
-            If a non-negative `paragraph_embedding_level` is provided, it will
-           be used instead of the initial paragraph embedding level computed by
-           the bidirectional algorithm.  This applies to all paragraphs found in
-            `[first, last)`.
-
-            Code points that are used to control the left-to-right or
-            right-to-left direction of code points within the text will not
-           appear in the output.  The Unicode bidirectional algorithm specifies
-           that code points with classes RLE, LRE, RLO, LRO, PDF, and BN not
-           appear in the output; this implementation additionally removes code
-           points with classes FSI, LRI, RLI, and PDI. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        detail::unspecified bidirectional_subranges(
-            I first, S last, int paragraph_embedding_level = -1);
-
-        /** Returns a view of code point subranges in `range`; each subrange is
-            one of three kinds: a forward-subrange; a reverse-subrange; or a
-            one-code-point subrange used to subtitute a reversed bracketing code
-            point (e.g. `'['`) for its couterpart (e.g. `']'`).  There is a
-           single iterator type used in the resulting subranges, so this
-           distinction is not exposed in the subrange API.
-
-            Line breaks are determined within the algorithm by calling
-            `lines(first, last)`; only hard line breaks are considered.
-
-            If a non-negative `paragraph_embedding_level` is provided, it will
-           be used instead of the initial paragraph embedding level computed by
-           the bidirectional algorithm.  This applies to all paragraphs found in
-            `range`.
-
-            Code points that are used to control the left-to-right or
-            right-to-left direction of code points within the text will not
-           appear in the output.  The Unicode bidirectional algorithm specifies
-           that code points with classes RLE, LRE, RLO, LRO, PDF, and BN not
-           appear in the output; this implementation additionally removes code
-           points with classes FSI, LRI, RLI, and PDI. */
-        template<code_point_range R>
-        detail::unspecified bidirectional_subranges(
-            R && r, int paragraph_embedding_level = -1);
-
-        /** Returns a view of grapheme subranges in `range`; each subrange is
-           one of three kinds: a forward-subrange; a reverse-subrange; or a
-            one-grapheme subrange used to subtitute a reversed bracketing
-           grapheme (e.g. `'['`) for its couterpart (e.g. `']'`).  There is a
-           single iterator type used in the resulting subranges, so this
-           distinction is not exposed in the subrange API.
-
-            Line breaks are determined within the algorithm by calling
-            `lines(first, last)`; only hard line breaks are considered.
-
-            If a non-negative `paragraph_embedding_level` is provided, it will
-           be used instead of the initial paragraph embedding level computed by
-           the bidirectional algorithm.  This applies to all paragraphs found in
-            `range`.
-
-            Graphemes that are used to control the left-to-right or
-           right-to-left direction of graphemes within the text will not appear
-           in the output. The Unicode bidirectional algorithm specifies that
-           graphemes with classes RLE, LRE, RLO, LRO, PDF, and BN not appear in
-           the output; this implementation additionally removes graphemes with
-           classes FSI, LRI, RLI, and PDI. */
-        template<grapheme_range R>
-        detail::unspecified bidirectional_subranges(
-            R && r, int paragraph_embedding_level = -1);
-
-        /** Returns a view adaptor that can combined with a `code_point_range`
-           or `grapheme_range` `r`, as in `r | bidirectional_subranges(7)`. */
-        template<grapheme_range R>
-        detail::unspecified bidirectional_subranges(
-            int paragraph_embedding_level);
-
-        /** Returns a view of code point subranges in `[first, last)`; each
-            subrange is one of three kinds: a forward-subrange; a
-            reverse-subrange; or a one-code-point subrange used to subtitute a
-            reversed bracketing code point (e.g. `'['`) for its couterpart
-            (e.g. `']'`).  There is a single iterator type used in the resulting
-            subranges, so this distinction is not exposed in the subrange API.
-
-            Line breaks are determined within the algorithm by calling
-            `lines(first, last, max_extent, cp_extent, break_overlong_lines)`.
-            Note that Func must have a polymorphic call operator.  That is, it
-            must be a template or generic lambda that accepts two parameters
-           whose type model `code_point_iter`.
-
-            If a non-negative `paragraph_embedding_level` is provided, it will
-           be used instead of the initial paragraph embedding level computed by
-           the bidirectional algorithm.  This applies to all paragraphs found in
-            `[first, last)`.
-
-            Code points that are used to control the left-to-right or
-            right-to-left direction of code points within the text will not
-           appear in the output.  The Unicode bidirectional algorithm specifies
-           that code points with classes RLE, LRE, RLO, LRO, PDF, and BN not
-           appear in the output; this implementation additionally removes code
-           points with classes FSI, LRI, RLI, and PDI.
-
-            `Extent` must model `std::integral` or `std::floating_point`. */
-        template<
-            code_point_iter I,
-            std::sentinel_for<I> S,
-            typename Extent,
-            line_break_cp_extent_func<I, Extent> Func>
-        detail::unspecified bidirectional_subranges(
-            I first,
-            S last,
-            Extent max_extent,
-            Func cp_extent,
-            int paragraph_embedding_level = -1,
-            bool break_overlong_lines = true);
-
-        /** Returns a view of code point subranges in `range`; each subrange is
-            one of three kinds: a forward-subrange; a reverse-subrange; or a
-            one-code-point subrange used to subtitute a reversed bracketing code
-            point (e.g. `'['`) for its couterpart (e.g. `']'`).  There is a
-           single iterator type used in the resulting subranges, so this
-           distinction is not exposed in the subrange API.
-
-            Line breaks are determined within the algorithm by calling
-            `lines(first, last, max_extent, cp_extent, break_overlong_lines)`.
-            Note that Func must have a polymorphic call operator.  That is, it
-            must be a template or generic lambda that accepts two parameters
-           whose type models `code_point_iter`.
-
-            If a non-negative `paragraph_embedding_level` is provided, it will
-           be used instead of the initial paragraph embedding level computed by
-           the bidirectional algorithm.  This applies to all paragraphs found in
-            `range`.
-
-            Code points that are used to control the left-to-right or
-            right-to-left direction of code points within the text will not
-           appear in the output.  The Unicode bidirectional algorithm specifies
-           that code points with classes RLE, LRE, RLO, LRO, PDF, and BN not
-           appear in the output; this implementation additionally removes code
-           points with classes FSI, LRI, RLI, and PDI.
-
-            `Extent` must model `std::integral` or `std::floating_point`. */
-        template<
-            code_point_range R,
-            typename Extent,
-            line_break_cp_extent_func<std::ranges::iterator_t<R>, Extent> Func>
-        detail::unspecified bidirectional_subranges(
-            R && r,
-            Extent max_extent,
-            Func cp_extent,
-            int paragraph_embedding_level = -1,
-            bool break_overlong_lines = true);
-
-        /** Returns a view of grapheme subranges in `range`; each subrange is
-           one of three kinds: a forward-subrange; a reverse-subrange; or a
-            one-grapheme subrange used to subtitute a reversed bracketing
-           grapheme (e.g. `'['`) for its couterpart (e.g. `']'`).  There is a
-           single iterator type used in the resulting subranges, so this
-           distinction is not exposed in the subrange API.
-
-            Line breaks are determined within the algorithm by calling
-            `lines(first, last, max_extent, cp_extent, break_overlong_lines)`.
-            Note that Func must have a polymorphic call operator.  That is, it
-            must be a template or generic lambda that accepts two parameters
-           whose type models `code_point_iter`.
-
-            If a non-negative `paragraph_embedding_level` is provided, it will
-           be used instead of the initial paragraph embedding level computed by
-           the bidirectional algorithm.  This applies to all paragraphs found in
-            `range`.
-
-            Graphemes that are used to control the left-to-right or
-           right-to-left direction of graphemes within the text will not appear
-           in the output. The Unicode bidirectional algorithm specifies that
-           graphemes with classes RLE, LRE, RLO, LRO, PDF, and BN not appear in
-           the output; this implementation additionally removes graphemes with
-           classes FSI, LRI, RLI, and PDI. */
-        template<
-            grapheme_range R,
-            typename Extent,
-            line_break_cp_extent_func<scode_point_iterator_t<R>, Extent> Func>
-        detail::unspecified bidirectional_subranges(
-            R && r,
-            Extent max_extent,
-            Func cp_extent,
-            int paragraph_embedding_level = -1,
-            bool break_overlong_lines = true);
-
-        /** Returns a view adaptor that can combined with a `code_point_range`
-           or `grapheme_range` `r`, as in `r | bidirectional_subranges(80,
-            func)`. */
-        template<typename Extent, typename Func>
-            requires std::integral<Extent> || std::floating_point<Extent>
-        detail::unspecified bidirectional_subranges(
-            Extent max_extent,
-            Func cp_extent,
-            int paragraph_embedding_level = -1,
-            bool break_overlong_lines = true);
-
-#endif
-
-        namespace dtl {
-            template<typename T>
-            using multiply_expr =
-                decltype(std::declval<T>() * std::declval<T>());
-
-            struct bidirectional_subranges_impl
-                : range_adaptor_closure<bidirectional_subranges_impl>
+    namespace dtl {
+        struct bidirectional_subranges_impl
+            : range_adaptor_closure<bidirectional_subranges_impl>
+        {
+            template<code_point_iter I, std::sentinel_for<I> S>
+            auto operator()(
+                I first, S last, int paragraph_embedding_level = -1) const
             {
-                template<
-                    typename I,
-                    typename S,
-                    typename Enable =
-                        std::enable_if_t<!is_detected_v<multiply_expr, I>>>
-                auto operator()(
-                    I first, S last, int paragraph_embedding_level = -1) const
-                    -> lazy_bidi_segment_range<
-                        I,
-                        S,
-                        bidirectional_cp_subrange<I>>
-                {
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<bidirectional_cp_subrange<I>>(
-                        first, last, paragraph_embedding_level);
-#else
-                    return {first, last, paragraph_embedding_level};
-#endif
-                }
+                return detail::bidi_subranges<bidirectional_cp_subrange<I>>(
+                    first, last, paragraph_embedding_level);
+            }
 
-                template<typename R>
-                auto
-                operator()(R && r, int paragraph_embedding_level = -1) const
-                    -> detail::cp_rng_alg_ret_t<
-                        lazy_bidi_segment_range<
-                            detail::iterator_t<R>,
-                            detail::sentinel_t<R>,
-                            bidirectional_cp_subrange<detail::iterator_t<R>>>,
-                        R>
-                {
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<
-                        bidirectional_cp_subrange<detail::iterator_t<R>>>(
-                        std::ranges::begin(r),
-                        std::ranges::end(r),
-                        paragraph_embedding_level);
-#else
-                    return {
-                        std::ranges::begin(r),
-                        std::ranges::end(r),
-                        paragraph_embedding_level};
-#endif
-                }
-
-                template<typename R>
-                auto
-                operator()(R && r, int paragraph_embedding_level = -1) const
-                    -> detail::graph_rng_alg_ret_t<
-                        lazy_bidi_segment_range<
-                            typename detail::iterator_t<R const>::iterator,
-                            typename detail::iterator_t<R const>::iterator,
-                            bidirectional_grapheme_subrange<
-                                typename detail::iterator_t<
-                                    R const>::iterator>>,
-                        R>
-                {
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<
-                        bidirectional_grapheme_subrange<
-                            typename detail::iterator_t<R const>::iterator>>(
-                        r.begin().base(),
-                        r.end().base(),
-                        paragraph_embedding_level);
-#else
-                    return {
-                        r.begin().base(),
-                        r.end().base(),
-                        paragraph_embedding_level};
-#endif
-                }
-
-                auto operator()(int paragraph_embedding_level) const
-                {
-                    using closure_func_type = decltype(std::bind_back(
-                        *this, paragraph_embedding_level));
-                    return closure<closure_func_type>(std::bind_back(
-                        *this, paragraph_embedding_level));
-                }
-
-                template<typename I, typename S, typename Extent, typename Func>
-                auto operator()(
-                    I first,
-                    S last,
-                    Extent max_extent,
-                    Func cp_extent,
-                    int paragraph_embedding_level = -1,
-                    bool break_overlong_lines = true) const
-                    -> lazy_bidi_segment_range<
-                        I,
-                        S,
-                        bidirectional_cp_subrange<I>,
-                        detail::next_allowed_line_break_within_extent_callable<
-                            Extent,
-                            Func>>
-                {
-                    detail::next_allowed_line_break_within_extent_callable<
-                        Extent,
-                        Func>
-                        next{
-                            max_extent,
-                            std::move(cp_extent),
-                            break_overlong_lines};
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<bidirectional_cp_subrange<I>>(
-                        first,
-                        last,
-                        paragraph_embedding_level,
-                        std::move(next));
-#else
-                    return {
-                        first,
-                        last,
-                        paragraph_embedding_level,
-                        std::move(next)};
-#endif
-                }
-
-                template<typename R, typename Extent, typename Func>
-                auto operator()(
-                    R && r,
-                    Extent max_extent,
-                    Func cp_extent,
-                    int paragraph_embedding_level = -1,
-                    bool break_overlong_lines = true) const
-                    -> detail::cp_rng_alg_ret_t<
-                        lazy_bidi_segment_range<
-                            detail::iterator_t<R>,
-                            detail::sentinel_t<R>,
-                            bidirectional_cp_subrange<detail::iterator_t<R>>,
-                            detail::
-                                next_allowed_line_break_within_extent_callable<
-                                    Extent,
-                                    Func>>,
-                        R>
-                {
-                    detail::next_allowed_line_break_within_extent_callable<
-                        Extent,
-                        Func>
-                        next{
-                            max_extent,
-                            std::move(cp_extent),
-                            break_overlong_lines};
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<
-                        bidirectional_cp_subrange<detail::iterator_t<R>>>(
-                        std::ranges::begin(r),
-                        std::ranges::end(r),
-                        paragraph_embedding_level,
-                        std::move(next));
-#else
-                    return {
-                        std::ranges::begin(r),
-                        std::ranges::end(r),
-                        paragraph_embedding_level,
-                        std::move(next)};
-#endif
-                }
-
-                template<typename R, typename Extent, typename Func>
-                auto operator()(
-                    R && r,
-                    Extent max_extent,
-                    Func cp_extent,
-                    int paragraph_embedding_level = -1,
-                    bool break_overlong_lines = true) const
-                    -> detail::graph_rng_alg_ret_t<
-                        lazy_bidi_segment_range<
-                            typename detail::iterator_t<R const>::iterator,
-                            typename detail::iterator_t<R const>::iterator,
-                            bidirectional_grapheme_subrange<
-                                typename detail::iterator_t<R const>::iterator>,
-                            detail::
-                                next_allowed_line_break_within_extent_callable<
-                                    Extent,
-                                    Func>>,
-                        R>
-                {
-                    detail::next_allowed_line_break_within_extent_callable<
-                        Extent,
-                        Func>
-                        next{
-                            max_extent,
-                            std::move(cp_extent),
-                            break_overlong_lines};
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<
-                        bidirectional_grapheme_subrange<
-                            typename detail::iterator_t<R const>::iterator>>(
-                        r.begin().base(),
-                        r.end().base(),
-                        paragraph_embedding_level,
-                        std::move(next));
-#else
-                    return {
-                        r.begin().base(),
-                        r.end().base(),
-                        paragraph_embedding_level,
-                        std::move(next)};
-#endif
-                }
-
-                template<
-                    typename Extent,
-                    typename Func,
-                    typename Enable =
-                        std::enable_if_t<is_detected_v<multiply_expr, Extent>>>
-                auto operator()(
-                    Extent max_extent,
-                    Func cp_extent,
-                    int paragraph_embedding_level = -1,
-                    bool break_overlong_lines = true) const
-                {
-                    using closure_func_type = decltype(std::bind_back(
-                        *this,
-                        std::move(max_extent),
-                        std::move(cp_extent),
-                        paragraph_embedding_level,
-                        break_overlong_lines));
-                    return closure<closure_func_type>(std::bind_back(
-                        *this,
-                        std::move(max_extent),
-                        std::move(cp_extent),
-                        paragraph_embedding_level,
-                        break_overlong_lines));
-                }
-            };
-        }
-
-#if defined(__cpp_inline_variables)
-        inline constexpr dtl::bidirectional_subranges_impl
-            bidirectional_subranges;
-#else
-        namespace {
-            constexpr dtl::bidirectional_subranges_impl bidirectional_subranges;
-        }
-#endif
-    }
-}}
-
-#if BOOST_TEXT_USE_CONCEPTS
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V2
-    {
-
-        namespace dtl {
-            struct bidirectional_subranges_impl
-                : range_adaptor_closure<bidirectional_subranges_impl>
+            template<code_point_range R>
+            auto operator()(R && r, int paragraph_embedding_level = -1) const
             {
-                template<code_point_iter I, std::sentinel_for<I> S>
-                auto operator()(
-                    I first, S last, int paragraph_embedding_level = -1) const
-                {
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<bidirectional_cp_subrange<I>>(
-                        first, last, paragraph_embedding_level);
-#else
-                    return lazy_bidi_segment_range<
-                        I,
-                        S,
-                        bidirectional_cp_subrange<I>>{
-                        first, last, paragraph_embedding_level};
-#endif
-                }
+                return detail::bidi_subranges<
+                    bidirectional_cp_subrange<detail::iterator_t<R>>>(
+                    std::ranges::begin(r),
+                    std::ranges::end(r),
+                    paragraph_embedding_level);
+            }
 
-                template<code_point_range R>
-                auto
-                operator()(R && r, int paragraph_embedding_level = -1) const
-                {
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<
-                        bidirectional_cp_subrange<detail::iterator_t<R>>>(
-                        std::ranges::begin(r),
-                        std::ranges::end(r),
-                        paragraph_embedding_level);
-#else
-                    return lazy_bidi_segment_range<
-                        detail::iterator_t<R>,
-                        detail::sentinel_t<R>,
-                        bidirectional_cp_subrange<detail::iterator_t<R>>>{
-                        std::ranges::begin(r),
-                        std::ranges::end(r),
-                        paragraph_embedding_level};
-#endif
-                }
+            auto operator()(int paragraph_embedding_level) const
+            {
+                return closure(
+                    std::bind_back(*this, paragraph_embedding_level));
+            }
 
-                template<grapheme_range R>
-                auto
-                operator()(R && r, int paragraph_embedding_level = -1) const
-                {
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<
-                        bidirectional_grapheme_subrange<
-                            typename detail::iterator_t<R const>::iterator>>(
-                        r.begin().base(),
-                        r.end().base(),
-                        paragraph_embedding_level);
-#else
-                    return lazy_bidi_segment_range<
-                        typename detail::iterator_t<R const>::iterator,
-                        typename detail::iterator_t<R const>::iterator,
-                        bidirectional_grapheme_subrange<
-                            typename detail::iterator_t<R const>::iterator>>{
-                        r.begin().base(),
-                        r.end().base(),
-                        paragraph_embedding_level};
-#endif
-                }
-
-                auto operator()(int paragraph_embedding_level) const
-                {
-                    return closure(
-                        std::bind_back(
-                            *this, paragraph_embedding_level));
-                }
-
-                template<
-                    code_point_iter I,
-                    std::sentinel_for<I> S,
-                    typename Extent,
-                    line_break_cp_extent_func<I, Extent> Func>
-                    requires std::integral<Extent> ||
-                             std::floating_point<Extent>
-                auto operator()(
-                    I first,
-                    S last,
-                    Extent max_extent,
-                    Func cp_extent,
-                    int paragraph_embedding_level = -1,
-                    bool break_overlong_lines = true) const
-                {
-                    detail::next_allowed_line_break_within_extent_callable<
-                        Extent,
-                        Func>
+            template<
+                code_point_iter I,
+                std::sentinel_for<I> S,
+                typename Extent,
+                line_break_cp_extent_func<I, Extent> Func>
+                requires std::integral<Extent> || std::floating_point<Extent>
+            auto operator()(
+                I first,
+                S last,
+                Extent max_extent,
+                Func cp_extent,
+                int paragraph_embedding_level = -1,
+                bool break_overlong_lines = true) const
+            {
+                detail::
+                    next_allowed_line_break_within_extent_callable<Extent, Func>
                         next{
                             max_extent,
                             std::move(cp_extent),
                             break_overlong_lines};
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<bidirectional_cp_subrange<I>>(
-                        first,
-                        last,
-                        paragraph_embedding_level,
-                        std::move(next));
-#else
-                    return lazy_bidi_segment_range<
-                        I,
-                        S,
-                        bidirectional_cp_subrange<I>,
-                        detail::next_allowed_line_break_within_extent_callable<
-                            Extent,
-                            Func>>{
-                        first,
-                        last,
-                        paragraph_embedding_level,
-                        std::move(next)};
-#endif
-                }
+                return detail::bidi_subranges<bidirectional_cp_subrange<I>>(
+                    first, last, paragraph_embedding_level, std::move(next));
+            }
 
-                template<
-                    code_point_range R,
-                    typename Extent,
-                    line_break_cp_extent_func<detail::iterator_t<R>, Extent>
-                        Func>
-                    requires std::integral<Extent> ||
-                             std::floating_point<Extent>
-                auto operator()(
-                    R && r,
-                    Extent max_extent,
-                    Func cp_extent,
-                    int paragraph_embedding_level = -1,
-                    bool break_overlong_lines = true) const
-                {
-                    detail::next_allowed_line_break_within_extent_callable<
-                        Extent,
-                        Func>
+            template<
+                code_point_range R,
+                typename Extent,
+                line_break_cp_extent_func<detail::iterator_t<R>, Extent> Func>
+                requires std::integral<Extent> || std::floating_point<Extent>
+            auto operator()(
+                R && r,
+                Extent max_extent,
+                Func cp_extent,
+                int paragraph_embedding_level = -1,
+                bool break_overlong_lines = true) const
+            {
+                detail::
+                    next_allowed_line_break_within_extent_callable<Extent, Func>
                         next{
                             max_extent,
                             std::move(cp_extent),
                             break_overlong_lines};
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<
-                        bidirectional_cp_subrange<detail::iterator_t<R>>>(
-                        std::ranges::begin(r),
-                        std::ranges::end(r),
-                        paragraph_embedding_level,
-                        std::move(next));
-#else
-                    return lazy_bidi_segment_range<
-                        detail::iterator_t<R>,
-                        detail::sentinel_t<R>,
-                        bidirectional_cp_subrange<detail::iterator_t<R>>,
-                        detail::next_allowed_line_break_within_extent_callable<
-                            Extent,
-                            Func>>{
-                        std::ranges::begin(r),
-                        std::ranges::end(r),
-                        paragraph_embedding_level,
-                        std::move(next)};
-#endif
-                }
+                return detail::bidi_subranges<
+                    bidirectional_cp_subrange<detail::iterator_t<R>>>(
+                    std::ranges::begin(r),
+                    std::ranges::end(r),
+                    paragraph_embedding_level,
+                    std::move(next));
+            }
 
-                template<
-                    grapheme_range R,
-                    typename Extent,
-                    line_break_cp_extent_func<code_point_iterator_t<R>, Extent>
-                        Func>
-                    requires std::integral<Extent> ||
-                             std::floating_point<Extent>
-                auto operator()(
-                    R && r,
-                    Extent max_extent,
-                    Func cp_extent,
-                    int paragraph_embedding_level = -1,
-                    bool break_overlong_lines = true) const
-                {
-                    detail::next_allowed_line_break_within_extent_callable<
-                        Extent,
-                        Func>
-                        next{
-                            max_extent,
-                            std::move(cp_extent),
-                            break_overlong_lines};
-#if BOOST_TEXT_USE_COROUTINES
-                    return detail::bidi_subranges<
-                        bidirectional_grapheme_subrange<
-                            typename detail::iterator_t<R const>::iterator>>(
-                        r.begin().base(),
-                        r.end().base(),
-                        paragraph_embedding_level,
-                        std::move(next));
-#else
-                    return lazy_bidi_segment_range<
-                        typename detail::iterator_t<R const>::iterator,
-                        typename detail::iterator_t<R const>::iterator,
-                        bidirectional_grapheme_subrange<
-                            typename detail::iterator_t<R const>::iterator>,
-                        detail::next_allowed_line_break_within_extent_callable<
-                            Extent,
-                            Func>>{
-                        r.begin().base(),
-                        r.end().base(),
-                        paragraph_embedding_level,
-                        std::move(next)};
-#endif
-                }
-
-                template<typename Extent, typename Func>
-                    requires std::integral<Extent> ||
-                             std::floating_point<Extent>
-                auto operator()(
-                    Extent max_extent,
-                    Func cp_extent,
-                    int paragraph_embedding_level = -1,
-                    bool break_overlong_lines = true) const
-                {
-                    return closure(
-                        std::bind_back(
-                            *this,
-                            std::move(max_extent),
-                            std::move(cp_extent),
-                            paragraph_embedding_level,
-                            break_overlong_lines));
-                }
-            };
-        }
-
-        inline constexpr dtl::bidirectional_subranges_impl
-            bidirectional_subranges;
+            template<typename Extent, typename Func>
+                requires std::integral<Extent> || std::floating_point<Extent>
+            auto operator()(
+                Extent max_extent,
+                Func cp_extent,
+                int paragraph_embedding_level = -1,
+                bool break_overlong_lines = true) const
+            {
+                return closure(std::bind_back(
+                    *this,
+                    std::move(max_extent),
+                    std::move(cp_extent),
+                    paragraph_embedding_level,
+                    break_overlong_lines));
+            }
+        };
     }
-}}
+
+    inline constexpr dtl::bidirectional_subranges_impl bidirectional_subranges;
+}
 
 namespace std::ranges {
     template<typename CPIter>
@@ -5247,26 +3882,6 @@ namespace std::ranges {
     inline constexpr bool
         enable_borrowed_range<boost::text::bidirectional_cp_subrange<CPIter>> =
             true;
-
-    template<typename CPIter>
-    inline constexpr bool enable_borrowed_range<
-        boost::text::bidirectional_grapheme_subrange<CPIter>> = true;
-
-#if !BOOST_TEXT_USE_COROUTINES
-    template<
-        typename CPIter,
-        typename Sentinel,
-        typename ResultType,
-        typename NextLineBreakFunc>
-    inline constexpr bool
-        enable_borrowed_range<boost::text::lazy_bidi_segment_range<
-            CPIter,
-            Sentinel,
-            ResultType,
-            NextLineBreakFunc>> = true;
-#endif
 }
-
-#endif
 
 #endif

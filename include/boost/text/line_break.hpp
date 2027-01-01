@@ -6,31 +6,20 @@
 #ifndef BOOST_TEXT_LINE_BREAK_HPP
 #define BOOST_TEXT_LINE_BREAK_HPP
 
-#include <boost/text/algorithm.hpp>
-#include <boost/text/grapheme_view.hpp>
-#include <boost/text/view_adaptor.hpp>
 #include <boost/text/detail/breaks_impl.hpp>
 
 #include <boost/assert.hpp>
 #include <boost/optional.hpp>
 
-#if defined(__GNUC__) && __GNUC__ < 5
-#include <boost/type_traits/has_trivial_copy.hpp>
-#endif
-
 #include <algorithm>
 #include <array>
-#if !defined(__GNUC__) || 5 <= __GNUC__
+#include <cstdint>
 #include <memory>
-#endif
 #include <numeric>
 #include <type_traits>
-#include <unordered_map>
-
-#include <stdint.h>
 
 
-namespace boost { namespace text {
+namespace boost::text {
 
     /** The line properties defined by Unicode. */
     enum class line_property {
@@ -2258,11 +2247,7 @@ namespace boost { namespace text {
 
     /** A range of code points that delimit a pair of line break
         boundaries. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<code_point_iter I>
-#else
-    template<typename I>
-#endif
     struct line_break_cp_view : utf_view<format::utf32, BOOST_TEXT_SUBRANGE<I>>
     {
         line_break_cp_view() :
@@ -2282,52 +2267,13 @@ namespace boost { namespace text {
         bool hard_break_;
     };
 
-    /** A range of graphemes that delimit a pair of line break boundaries. */
-#if BOOST_TEXT_USE_CONCEPTS
-    template<code_point_iter I>
-#else
-    template<typename I>
-#endif
-    struct line_break_grapheme_view : grapheme_view<BOOST_TEXT_SUBRANGE<I>>
-    {
-        line_break_grapheme_view() :
-            grapheme_view<BOOST_TEXT_SUBRANGE<I>>(), hard_break_()
-        {}
-        line_break_grapheme_view(
-            line_break_result<I> first, line_break_result<I> last) :
-            grapheme_view<BOOST_TEXT_SUBRANGE<I>>(
-                BOOST_TEXT_SUBRANGE(first.iter, last.iter)),
-            hard_break_(last.hard_break)
-        {}
-        template<typename GraphemeIter>
-        line_break_grapheme_view(
-            line_break_result<GraphemeIter> first,
-            line_break_result<GraphemeIter> last) :
-            grapheme_view<BOOST_TEXT_SUBRANGE<I>>(
-                BOOST_TEXT_SUBRANGE(first.iter.base(), last.iter.base())),
-            hard_break_(last.hard_break)
-        {}
-
-        /** Returns true if the end of *this is a hard line break boundary. */
-        bool hard_break() const { return hard_break_; }
-
-    private:
-        bool hard_break_;
-    };
-
     /** A tag type that can be passed to the `lines` view adaptor.  Pass the
         constant `boost::text::allowed_breaks` to get lines divided by allowed
         and hard line breaks, instead of only by hard line breaks. */
     struct allowed_breaks_t
     {};
 
-#if defined(__cpp_inline_variables)
     inline constexpr allowed_breaks_t allowed_breaks;
-#else
-    namespace {
-        constexpr allowed_breaks_t allowed_breaks;
-    }
-#endif
 
     namespace detail {
         // Note that whereas the other kinds of breaks have an 'Other', line
@@ -3119,20 +3065,6 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                                 return last_extent = cp_extent(f, l);
                             });
 
-#if 0 // TODO: Necessary?
-      // If it is in the middle of a grapheme, include
-      // all same-extent CPs up to the end of the
-      // current grapheme.
-                            auto const range =
-                                boost::text::grapheme(first, it, last);
-                            if (range.begin() != it && range.end() != it) {
-                                auto const grapheme_extent =
-                                    cp_extent(first, range.end());
-                                if (grapheme_extent == extent)
-                                    it = range.end();
-                            }
-#endif
-
                         result = {it, false};
                     }
                 }
@@ -3221,9 +3153,11 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 }
                 if (state.prev_prop == line_property::ZW &&
                     state.prop == line_property::SP) {
-                    auto it = find_if_not(state.it, last, [](uint32_t cp) {
-                        return boost::text::line_prop(cp) == line_property::SP;
-                    });
+                    auto it =
+                        std::ranges::find_if(state.it, last, [](uint32_t cp) {
+                            return boost::text::line_prop(cp) !=
+                                   line_property::SP;
+                        });
                     if (it == last)
                         return break_overlong(result_t{it, false});
                     auto const prop = boost::text::line_prop(*it);
@@ -3520,35 +3454,13 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
             void *& ptr,
             std::size_t & space)
         {
-#if defined(__GNUC__) && __GNUC__ < 5
-            void * retval = nullptr;
-            if (size <= space) {
-                char * p1 = static_cast<char *>(ptr);
-                char * p2 = reinterpret_cast<char *>(
-                    reinterpret_cast<size_t>(p1 + (alignment - 1)) &
-                    -alignment);
-                size_t d = static_cast<size_t>(p2 - p1);
-                if (d <= space - size) {
-                    retval = p2;
-                    ptr = retval;
-                    space -= d;
-                }
-            }
-            return retval;
-#else
             return std::align(alignment, size, ptr, space);
-#endif
         }
 
         template<
             typename CPExtentFunc,
             bool trivial =
-#if defined(__GNUC__) && __GNUC__ < 5
-                has_trivial_copy<CPExtentFunc>::value
-#else
-                std::is_trivially_copy_constructible<CPExtentFunc>::value
-#endif
-            >
+                std::is_trivially_copy_constructible<CPExtentFunc>::value>
         struct optional_extent_func
         {
             optional_extent_func() : ptr_(nullptr) {}
@@ -3735,40 +3647,12 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 std::ranges::begin(range), it, std::ranges::end(range));
         }
 
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto
-        prev_hard_line_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-            -> iterator_t<GraphemeRange>
-        {
-            using cp_iter_t = decltype(range.begin().base());
-            return {
-                range.begin().base(),
-                detail::prev_hard_line_break_impl(
-                    range.begin().base(),
-                    static_cast<cp_iter_t>(it.base()),
-                    range.end().base()),
-                range.end().base()};
-        }
-
         template<typename CPRange, typename CPIter>
         auto next_hard_line_break_cr_impl(CPRange && range, CPIter it)
             -> iterator_t<CPRange>
         {
             return detail::next_hard_line_break_impl(
                 it, std::ranges::end(range));
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto
-        next_hard_line_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-            -> iterator_t<GraphemeRange>
-        {
-            using cp_iter_t = decltype(range.begin().base());
-            return {
-                range.begin().base(),
-                detail::next_hard_line_break_impl(
-                    static_cast<cp_iter_t>(it.base()), range.end().base()),
-                range.end().base()};
         }
 
         template<typename CPRange, typename CPIter>
@@ -3779,40 +3663,12 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 std::ranges::begin(range), it, std::ranges::end(range));
         }
 
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto
-        prev_allowed_line_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-            -> line_break_result<iterator_t<GraphemeRange>>
-        {
-            using cp_iter_t = decltype(range.begin().base());
-            auto const prev = detail::prev_allowed_line_break_impl(
-                range.begin().base(),
-                static_cast<cp_iter_t>(it.base()),
-                range.end().base());
-            return {
-                {range.begin().base(), prev.iter, range.end().base()},
-                prev.hard_break};
-        }
-
         template<typename CPRange, typename CPIter>
         auto next_allowed_line_break_cr_impl(CPRange && range, CPIter it)
             -> line_break_result<iterator_t<CPRange>>
         {
             return detail::next_allowed_line_break_impl<iterator_t<CPRange>>(
                 it, std::ranges::end(range));
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto
-        next_allowed_line_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-            -> line_break_result<iterator_t<GraphemeRange>>
-        {
-            using cp_iter_t = decltype(range.begin().base());
-            auto const next = detail::next_allowed_line_break_impl(
-                static_cast<cp_iter_t>(it.base()), range.end().base());
-            return {
-                {range.begin().base(), next.iter, range.end().base()},
-                next.hard_break};
         }
 
         template<typename CPRange, typename CPIter>
@@ -3826,17 +3682,6 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                        std::ranges::end(range)) == it;
         }
 
-        template<typename GraphemeRange, typename GraphemeIter>
-        bool at_hard_line_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-        {
-            if (it == std::ranges::end(range))
-                return true;
-            using cp_iter_t = decltype(range.begin().base());
-            cp_iter_t it_ = static_cast<cp_iter_t>(it.base());
-            return detail::prev_hard_line_break_impl(
-                       range.begin().base(), it_, range.end().base()) == it_;
-        }
-
         template<typename CPRange, typename CPIter>
         bool at_allowed_line_break_cr_impl(CPRange && range, CPIter it)
         {
@@ -3844,18 +3689,6 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 return true;
             return detail::prev_allowed_line_break_impl<iterator_t<CPRange>>(
                 std::ranges::begin(range), it, std::ranges::end(range));
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        bool
-        at_allowed_line_break_gr_impl(GraphemeRange && range, GraphemeIter it)
-        {
-            if (it == std::ranges::end(range))
-                return true;
-            using cp_iter_t = decltype(range.begin().base());
-            cp_iter_t it_ = static_cast<cp_iter_t>(it.base());
-            return detail::prev_allowed_line_break_impl(
-                       range.begin().base(), it_, range.end().base()) == it_;
         }
 
         template<typename CPIter, typename Sentinel>
@@ -3877,22 +3710,6 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 first,
                 detail::next_hard_line_break_impl(
                     first, std::ranges::end(range))};
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto line_gr_impl(GraphemeRange && range, GraphemeIter it)
-            -> grapheme_view<decltype(range.begin().base())>
-        {
-            using cp_iter_t = decltype(range.begin().base());
-            auto first = detail::prev_hard_line_break_impl(
-                range.begin().base(),
-                static_cast<cp_iter_t>(it.base()),
-                range.end().base());
-            return {
-                range.begin().base(),
-                first,
-                detail::next_hard_line_break_impl(first, range.end().base()),
-                range.end().base()};
         }
 
         template<
@@ -4099,27 +3916,6 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 break_overlong_lines};
         }
 
-        template<typename GraphemeRange, typename Extent, typename CPExtentFunc>
-        auto lines_gr_impl(
-            GraphemeRange && range,
-            Extent max_extent,
-            CPExtentFunc cp_extent,
-            bool break_overlong_lines = true)
-            -> forward_line_break_view<
-                gr_rng_cp_iter_t<GraphemeRange>,
-                gr_rng_cp_sent_t<GraphemeRange>,
-                Extent,
-                CPExtentFunc,
-                line_break_grapheme_view<gr_rng_cp_iter_t<GraphemeRange>>>
-        {
-            return {
-                range.begin().base(),
-                gr_rng_cp_last<GraphemeRange>::call(range),
-                max_extent,
-                std::move(cp_extent),
-                break_overlong_lines};
-        }
-
         template<typename CPIter, typename Sentinel>
         line_break_cp_view<CPIter>
         allowed_line_impl(CPIter first, CPIter it, Sentinel last)
@@ -4142,17 +3938,6 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
                 first,
                 detail::next_allowed_line_break_impl<iterator_t<CPRange>>(
                     first.iter, std::ranges::end(range))};
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto allowed_line_gr_impl(GraphemeRange && range, GraphemeIter it)
-            -> line_break_grapheme_view<decltype(range.begin().base())>
-        {
-            auto const first =
-                detail::prev_allowed_line_break_gr_impl(range, it);
-            return {
-                first,
-                detail::next_allowed_line_break_gr_impl(range, first.iter)};
         }
 
         template<typename CPIter, typename CPSentinel, typename Subrange>
@@ -4314,1137 +4099,292 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
         {
             return {std::ranges::begin(range), std::ranges::end(range)};
         }
-
-        template<typename GraphemeRange>
-        auto allowed_lines_gr_impl(GraphemeRange && range) -> line_break_view<
-            gr_rng_cp_iter_t<GraphemeRange>,
-            gr_rng_cp_sent_t<GraphemeRange>,
-            line_break_grapheme_view<gr_rng_cp_iter_t<GraphemeRange>>>
-        {
-            return {
-                range.begin().base(),
-                gr_rng_cp_last<GraphemeRange>::call(range)};
-        }
     }
-}}
 
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V1
+    template<code_point_iter I, std::sentinel_for<I> S>
+    I prev_hard_line_break(I first, I it, S last)
     {
-
-#ifdef BOOST_TEXT_DOXYGEN
-
-        /** Finds the nearest hard line break at or before before `it`. If `it
-           == first`, that is returned.  Otherwise, the first code point of the
-           line that `it` is within is returned (even if `it` is already at the
-           first code point of a line).  A hard line break follows any code
-           points with the property BK, CR (not followed by LF), LF, or NL. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I prev_hard_line_break(I first, I it, S last);
-
-        /** Returns true iff `it` is at the beginning of a line (considering
-           only hard line breaks), or `it == last`.  A hard line break follows
-           any code points with the property BK, CR (not followed by LF), LF, or
-            NL. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        bool at_hard_line_break(I first, I it, S last);
-
-        /** Finds the nearest line break opportunity at or before before `it`.
-           If `it == first`, that is returned.  Otherwise, the first code point
-           of the line that `it` is within is returned (even if `it` is already
-           at the first code point of a line). */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        line_break_result<I> prev_allowed_line_break(I first, I it, S last);
-
-        /** Returns true iff `it` is at the beginning of a line, or `it ==
-            last`. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        bool at_allowed_line_break(I first, I it, S last);
-
-#else
-
-        template<typename CPIter, typename Sentinel>
-        auto prev_hard_line_break(CPIter first, CPIter it, Sentinel last)
-            -> detail::cp_iter_ret_t<CPIter, CPIter>
-        {
-            return detail::prev_line_break_impl(first, it, last, true).iter;
-        }
-
-        template<typename CPIter, typename Sentinel>
-        auto at_hard_line_break(CPIter first, CPIter it, Sentinel last)
-            -> detail::cp_iter_ret_t<bool, CPIter>
-        {
-            if (it == last)
-                return true;
-            return detail::prev_line_break_impl(first, it, last, true).iter ==
-                   it;
-        }
-
-        template<typename CPIter, typename Sentinel>
-        auto prev_allowed_line_break(CPIter first, CPIter it, Sentinel last)
-            -> detail::cp_iter_ret_t<line_break_result<CPIter>, CPIter>
-        {
-            return detail::prev_line_break_impl(first, it, last, false);
-        }
-
-        template<typename CPIter, typename Sentinel>
-        auto at_allowed_line_break(CPIter first, CPIter it, Sentinel last)
-            -> detail::cp_iter_ret_t<bool, CPIter>
-        {
-            if (it == last)
-                return true;
-            return detail::prev_line_break_impl(first, it, last, false).iter ==
-                   it;
-        }
-
-#endif
+        return detail::prev_line_break_impl(first, it, last, true).iter;
     }
-}}
 
-
-#if BOOST_TEXT_USE_CONCEPTS
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V2
+    template<code_point_iter I, std::sentinel_for<I> S>
+    bool at_hard_line_break(I first, I it, S last)
     {
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I prev_hard_line_break(I first, I it, S last)
-        {
-            return detail::prev_line_break_impl(first, it, last, true).iter;
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        bool at_hard_line_break(I first, I it, S last)
-        {
-            if (it == last)
-                return true;
-            return detail::prev_line_break_impl(first, it, last, true).iter ==
-                   it;
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        line_break_result<I> prev_allowed_line_break(I first, I it, S last)
-        {
-            return detail::prev_line_break_impl(first, it, last, false);
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        bool at_allowed_line_break(I first, I it, S last)
-        {
-            if (it == last)
-                return true;
-            return detail::prev_line_break_impl(first, it, last, false).iter ==
-                   it;
-        }
+        if (it == last)
+            return true;
+        return detail::prev_line_break_impl(first, it, last, true).iter == it;
     }
-}}
 
-#endif
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V1
+    template<code_point_iter I, std::sentinel_for<I> S>
+    line_break_result<I> prev_allowed_line_break(I first, I it, S last)
     {
+        return detail::prev_line_break_impl(first, it, last, false);
+    }
 
-#ifdef BOOST_TEXT_DOXYGEN
+    template<code_point_iter I, std::sentinel_for<I> S>
+    bool at_allowed_line_break(I first, I it, S last)
+    {
+        if (it == last)
+            return true;
+        return detail::prev_line_break_impl(first, it, last, false).iter == it;
+    }
 
-        /** Finds the next hard line break after `first`.  This will be the
-           first code point after the current line, or `last` if no next line
-           exists. A hard line break follows any code points with the property
-           BK, CR (not followed by LF), LF, or NL.
+    //[ line_break_concepts
+    template<typename T, typename I, typename Extent>
+    concept line_break_cp_extent_func =
+        std::invocable<T, I, I> &&
+        std::convertible_to<std::invoke_result_t<T, I, I>, Extent>;
 
-            \pre `first` is at the beginning of a line. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I next_hard_line_break(I first, S last);
+    template<typename T>
+    concept text_extent = std::same_as<std::remove_cvref_t<T>, T> &&
+                          std::regular<T> && requires(T t) {
+                              { t += t } -> std::same_as<T &>;
+                              { t + t } -> std::convertible_to<T>;
+                              { t < t } -> std::convertible_to<bool>;
+                          };
+    //]
 
-        /** Finds the next line break opportunity after `first`. This will be
-           the first code point after the current line, or `last` if no next
-           line exists.
+    template<code_point_iter I, std::sentinel_for<I> S>
+    I next_hard_line_break(I first, S last)
+    {
+        return detail::next_hard_line_break_impl(first, last);
+    }
 
-            \pre `first` is at the beginning of a line. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        line_break_result<I> next_allowed_line_break(I first, S last);
+    template<code_point_iter I, std::sentinel_for<I> S>
+    line_break_result<I> next_allowed_line_break(I first, S last)
+    {
+        return detail::next_allowed_line_break_impl(first, last);
+    }
 
-        /** Finds the nearest hard line break at or before before `it`. If `it
-           == r.begin()`, that is returned.  Otherwise, the first code point of
-            the line that `it` is within is returned (even if `it` is already at
-            the first code point of a line).  A hard line break follows any code
-            points with the property BK, CR (not followed by LF), LF, or NL. */
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> prev_hard_line_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_range R>
+    std::ranges::borrowed_iterator_t<R>
+    prev_hard_line_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return detail::prev_hard_line_break_cr_impl(r, it);
+    }
 
-        /** Returns a grapheme_iterator to the nearest hard line break at or
-            before before `it`.  If `it == r.begin()`, that is returned.
-            Otherwise, the first grapheme of the line that `it` is within is
-            returned (even if `it` is already at the first grapheme of a line).
-           A hard line break follows any code points with the property BK, CR
-           (not followed by LF), LF, or NL. */
-        template<grapheme_range R>
-        std::ranges::borrowed_iterator_t<R> prev_hard_line_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_range R>
+    std::ranges::borrowed_iterator_t<R>
+    next_hard_line_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return detail::next_hard_line_break_cr_impl(r, it);
+    }
 
-        /** Finds the next hard line break after `it`.  This will be the first
-            code point after the current line, or `r.end()` if no next line
-            exists.  A hard line break follows any code points with the property
-            BK, CR (not followed by LF), LF, or NL.
+    template<code_point_range R>
+    line_break_result<std::ranges::iterator_t<R>>
+    prev_allowed_line_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        if constexpr (std::ranges::borrowed_range<R>)
+            return detail::prev_allowed_line_break_cr_impl(r, it);
+        else
+            return std::ranges::dangling{};
+    }
 
-            \pre `it` is at the beginning of a line. */
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> next_hard_line_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_range R>
+    auto next_allowed_line_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        if constexpr (std::ranges::borrowed_range<R>)
+            return detail::next_allowed_line_break_cr_impl(r, it);
+        else
+            return std::ranges::dangling{};
+    }
 
-        /** Returns a grapheme_iterator to the next hard line break after `it`.
-            This will be the first grapheme after the current line, or
-            `r.end()` if no next line exists.  A hard line break follows any
-            code points with the property BK, CR (not followed by LF), LF, or
-           NL.
+    template<code_point_range R>
+    bool at_hard_line_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return detail::at_hard_line_break_cr_impl(r, it);
+    }
 
-            \pre `it` is at the beginning of a line. */
-        template<grapheme_range R>
-        std::ranges::borrowed_iterator_t<R> next_hard_line_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_range R>
+    bool at_allowed_line_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return detail::at_allowed_line_break_cr_impl(r, it);
+    }
 
-        /** Finds the nearest line break opportunity at or before before `it`.
-           If `it == r.begin()`, that is returned.  Otherwise, the first code
-           point of the line that `it` is within is returned (even if `it` is
-           already at the first code point of a line.  Returns a
-           `line_break_result`; in C++20 and later, if
-           `std::ranges::borrowed_range<R>` is `false`, this function returns a
-           `std::ranges::dangling` instead. */
-        template<code_point_range R>
-        detail::unspecified prev_allowed_line_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_iter I, std::sentinel_for<I> S>
+    utf_view<format::utf32, I> line(I first, I it, S last)
+    {
+        return detail::line_impl(first, it, last);
+    }
 
-        /** Returns a grapheme_iterator to the nearest line break opportunity at
-            or before before `it`.  If `it == r.begin()`, that is returned.
-            Otherwise, the first grapheme of the line that `it` is within is
-            returned (even if `it` is already at the first grapheme of a line).
-            Returns a `line_break_result`; in C++20 and later, if
-            `std::ranges::borrowed_range<R>` is `false`, this function returns a
-            `std::ranges::dangling` instead. */
-        template<grapheme_range R>
-        detail::unspecified prev_allowed_line_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_range R>
+    auto line(R && r, std::ranges::iterator_t<R> it)
+    {
+        if constexpr (std::ranges::borrowed_range<R>)
+            return detail::line_cr_impl(r, it);
+        else
+            return std::ranges::dangling{};
+    }
 
-        /** Finds the next line break opportunity after `it`.  This will be the
-            first code point after the current line, or `r.end()` if no next
-           line exists.  Returns a `line_break_result`; in C++20 and later, if
-            `std::ranges::borrowed_range<R>` is `false`, this function returns a
-            `std::ranges::dangling` instead.
+    template<code_point_iter I, std::sentinel_for<I> S>
+    line_break_cp_view<I> allowed_line(I first, I it, S last)
+    {
+        return detail::allowed_line_impl(first, it, last);
+    }
 
-            \pre `it` is at the beginning of a line. */
-        template<code_point_range R>
-        detail::unspecified next_allowed_line_break(
-            R && r, std::ranges::iterator_t<R> it);
+    template<code_point_range R>
+    auto allowed_line(R && r, std::ranges::iterator_t<R> it)
+    {
+        if constexpr (std::ranges::borrowed_range<R>)
+            return detail::allowed_line_cr_impl(r, it);
+        else
+            return std::ranges::dangling{};
+    }
 
-        /** Returns a grapheme_iterator to the next line break opportunity after
-            `it`.  This will be the first grapheme after the current line, or
-            `r.end()` if no next line exists.  Returns a `line_break_result`; in
-            C++20 and later, if `std::ranges::borrowed_range<R>` is `false`,
-           this function returns a `std::ranges::dangling` instead.
-
-            \pre `it` is at the beginning of a line. */
-        template<grapheme_range R>
-        detail::unspecified next_allowed_line_break(
-            R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns true iff `it` is at the beginning of a line (considering
-           only hard line breaks), or `it == std::ranges::end(range)`.  A hard
-           line break follows any code points with the property BK, CR (not
-           followed by LF), LF, or NL. */
-        template<code_point_range R>
-        bool at_hard_line_break(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns true iff `it` is at the beginning of a line (considering
-           only hard line breaks), or `it == std::ranges::end(range)`.  A hard
-           line break follows any code points with the property BK, CR (not
-           followed by LF), LF, or NL. */
-        template<grapheme_range R>
-        bool at_hard_line_break(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns true iff `it` is at the beginning of a line, or `it ==
-            std::ranges::end(range)`. */
-        template<code_point_range R>
-        bool at_allowed_line_break(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns true iff `it` is at the beginning of a line, or `it ==
-            std::ranges::end(range)`. */
-        template<grapheme_range R>
-        bool at_allowed_line_break(R && r, std::ranges::iterator_t<R> it);
-
-#else
-
-        template<typename CPIter, typename Sentinel>
-        auto next_hard_line_break(CPIter first, Sentinel last)
-            -> detail::cp_iter_ret_t<CPIter, CPIter>
+    namespace dtl {
+        template<typename I, typename S>
+        auto make_utf32_iter_for(I i, S s)
         {
-            return detail::next_hard_line_break_impl(first, last);
+            if constexpr (utf32_iter<I>) {
+                return i;
+            } else if constexpr (std::is_pointer_v<
+                                     std::remove_reference_t<I>>) {
+                return boost::text::as_utf32(i, null_sentinel).begin();
+            } else if constexpr (std::ranges::range<I>) {
+                return std::ranges::begin(i);
+            } else {
+                return std::ranges::begin(boost::text::as_utf32(i, s));
+            }
         }
 
-        template<typename CPIter, typename Sentinel>
-        auto next_allowed_line_break(CPIter first, Sentinel last)
-            -> detail::cp_iter_ret_t<line_break_result<CPIter>, CPIter>
+        template<typename I, typename S = I>
+        using utf32_iter_for =
+            decltype(make_utf32_iter_for(declval<I>(), declval<S>()));
+
+        struct lines_impl : range_adaptor_closure<lines_impl>
         {
-            return detail::next_allowed_line_break_impl(first, last);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto prev_hard_line_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<detail::iterator_t<CPRange>, CPRange>
-        {
-            return detail::prev_hard_line_break_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto prev_hard_line_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                detail::iterator_t<GraphemeRange>,
-                GraphemeRange>
-        {
-            return detail::prev_hard_line_break_gr_impl(range, it);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto next_hard_line_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<detail::iterator_t<CPRange>, CPRange>
-        {
-            return detail::next_hard_line_break_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto next_hard_line_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                detail::iterator_t<GraphemeRange>,
-                GraphemeRange>
-        {
-            return detail::next_hard_line_break_gr_impl(range, it);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto prev_allowed_line_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<
-                line_break_result<detail::iterator_t<CPRange>>,
-                CPRange>
-        {
-            return detail::prev_allowed_line_break_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto prev_allowed_line_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                line_break_result<detail::iterator_t<GraphemeRange>>,
-                GraphemeRange>
-        {
-            return detail::prev_allowed_line_break_gr_impl(range, it);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto next_allowed_line_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<
-                line_break_result<detail::iterator_t<CPRange>>,
-                CPRange>
-        {
-            return detail::next_allowed_line_break_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto next_allowed_line_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                line_break_result<detail::iterator_t<GraphemeRange>>,
-                GraphemeRange>
-        {
-            return detail::next_allowed_line_break_gr_impl(range, it);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto at_hard_line_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<bool, CPRange>
-        {
-            return detail::at_hard_line_break_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto at_hard_line_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<bool, GraphemeRange>
-        {
-            return detail::at_hard_line_break_gr_impl(range, it);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto at_allowed_line_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<bool, CPRange>
-        {
-            return detail::at_allowed_line_break_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto at_allowed_line_break(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<bool, GraphemeRange>
-        {
-            return detail::at_allowed_line_break_gr_impl(range, it);
-        }
-
-#endif
-
-#ifdef BOOST_TEXT_DOXYGEN
-
-        /** Returns the bounds of the line (using hard line breaks) that
-            `it` lies within. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        utf_view<format::utf32, I> line(I first, I it, S last);
-
-        /** Returns the bounds of the line (using hard line breaks) that `it`
-           lies within.  Returns a `utf32_view`; in C++20 and later, if
-            `std::ranges::borrowed_range<R>` is `false`, this function returns a
-            `std::ranges::dangling` instead. */
-        template<code_point_range R>
-        detail::unspecified line(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns grapheme range delimiting the bounds of the line (using hard
-            line breaks) that `it` lies within.  Returns a `grapheme_view`; in
-            C++20 and later, if `std::ranges::borrowed_range<R>` is `false`,
-           this function returns a `std::ranges::dangling` instead. */
-        template<grapheme_range R>
-        detail::unspecified line(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns the bounds of the smallest chunk of text that could be
-           broken off into a line, searching from `it` in either direction. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        line_break_cp_view<I> allowed_line(I first, I it, S last);
-
-        /** Returns the bounds of the smallest chunk of text that could be
-           broken off into a line, searching from `it` in either direction.
-           Returns a `line_break_cp_view`; in C++20 and later, if
-            `std::ranges::borrowed_range<R>` is `false`, this function returns a
-            `std::ranges::dangling` instead. */
-        template<code_point_range R>
-        detail::unspecified allowed_line(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns a grapheme range delimiting the bounds of the line (using
-           hard line breaks) that `it` lies within.  Returns a
-            `line_break_grapheme_view`; in C++20 and later, if
-            `std::ranges::borrowed_range<R>` is `false`, this function returns a
-            `std::ranges::dangling` instead. */
-        template<grapheme_range R>
-        detail::unspecified allowed_line(R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns a view of the code point ranges delimiting lines (using hard
-            line breaks) in `[first, last)`. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        detail::unspecified lines(I first, S last);
-
-        /** Returns a view of the code point ranges delimiting lines (using hard
-            line breaks) in `r`.  The result is returned as a `borrowed_view_t`
-           in C++20 and later. */
-        template<code_point_range R>
-        detail::unspecified lines(R && r);
-
-        /** Returns a view of the grapheme ranges delimiting lines (using hard
-            line breaks) in `r`.  The result is returned as a `borrowed_view_t`
-           in C++20 and later. */
-        template<grapheme_range R>
-        detail::unspecified lines(R && r);
-
-#else
-
-        template<typename CPIter, typename Sentinel>
-        utf_view<format::utf32, CPIter> line(
-            CPIter first, CPIter it, Sentinel last)
-        {
-            return detail::line_impl(first, it, last);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto line(CPRange && range, CPIter it) -> detail::cp_rng_alg_ret_t<
-            utf_view<format::utf32, detail::iterator_t<CPRange>>,
-            CPRange>
-        {
-            return detail::line_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto line(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                grapheme_view<decltype(range.begin().base())>,
-                GraphemeRange>
-        {
-            return detail::line_gr_impl(range, it);
-        }
-
-#endif
-
-#ifdef BOOST_TEXT_DOXYGEN
-
-        /** Returns a view of the code point ranges in `[first, last)`
-           delimiting lines.  A line that does not end in a hard break will end
-           in a allowed break that does not exceed `max_extent`, using the code
-           point extents derived from `ExtentFunc`.  When a line has no allowed
-           breaks before it would exceed `max_extent`, it will be broken only if
-            `break_overlong_lines` is true.  If `break_overlong_lines` is false,
-            such an unbreakable line will exceed `max_extent`. */
-        template<
-            code_point_iter I,
-            std::sentinel_for<I> S,
-            typename Extent,
-            line_break_cp_extent_func<I, Extent> ExtentFunc>
-        detail::unspecified lines(
-            I first,
-            S last,
-            Extent max_extent,
-            ExtentFunc && cp_extent,
-            bool break_overlong_lines = true);
-
-        /** Returns a view of the code point ranges in `r` delimiting lines.
-            A line that does not end in a hard break will end in a allowed break
-            that does not exceed `max_extent`, using the code point extents
-            derived from `ExtentFunc`.  When a line has no allowed breaks before
-            it would exceed `max_extent`, it will be broken only if
-            `break_overlong_lines` is true.  If `break_overlong_lines` is false,
-            such an unbreakable line will exceed `max_extent`.  The result is
-            returned as a `borrowed_view_t` in C++20 and later. */
-        template<
-            code_point_range R,
-            typename Extent,
-            line_break_cp_extent_func<std::ranges::iterator_t<R>, Extent>
-                ExtentFunc>
-        detail::unspecified lines(
-            R && r,
-            Extent max_extent,
-            ExtentFunc cp_extent,
-            bool break_overlong_lines = true);
-
-        /** Returns a view of the grapheme ranges in `r` delimiting lines.  A
-            line that does not end in a hard break will end in a allowed break
-            that does not exceed `max_extent`, using the code point extents
-            derived from `ExtentFunc`.  When a line has no allowed breaks before
-            it would exceed `max_extent`, it will be broken only if
-            `break_overlong_lines` is true.  If `break_overlong_lines` is false,
-            such an unbreakable line will exceed `max_extent`.  The result is
-            returned as a `borrowed_view_t` in C++20 and later. */
-        template<
-            grapheme_range R,
-            typename Extent,
-            line_break_cp_extent_func<code_point_iterator_t<R>, Extent>
-                ExtentFunc>
-        detail::unspecified lines(
-            R && r,
-            Extent max_extent,
-            ExtentFunc cp_extent,
-            bool break_overlong_lines = true);
-
-        /** Returns a view of the code point ranges delimiting allowed lines in
-            `[first, last)`. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        detail::unspecified lines(I first, S last, allowed_breaks_t);
-
-        /** Returns a view of the code point ranges delimiting allowed lines in
-            `r`.  The result is returned as a `borrowed_view_t` in C++20 and
-            later. */
-        template<code_point_range R>
-        detail::unspecified lines(R && r, allowed_breaks_t);
-
-        /** Returns a view of the grapheme ranges delimiting allowed lines in
-           `r`. The result is returned as a `borrowed_view_t` in C++20 and
-           later. */
-        template<grapheme_range R>
-        detail::unspecified lines(R && r, allowed_breaks_t);
-
-        /** Returns a view adaptor that can combined with a `code_point_range`
-           or `grapheme_range` `r`, as in `r | lines(allowed_breaks)`. */
-        detail::unspecified lines(allowed_breaks_t);
-
-#else
-
-        template<typename CPIter, typename Sentinel>
-        line_break_cp_view<CPIter> allowed_line(
-            CPIter first, CPIter it, Sentinel last)
-        {
-            return detail::allowed_line_impl(first, it, last);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto allowed_line(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<
-                line_break_cp_view<detail::iterator_t<CPRange>>,
-                CPRange>
-        {
-            return detail::allowed_line_cr_impl(range, it);
-        }
-
-        template<typename GraphemeRange, typename GraphemeIter>
-        auto allowed_line(GraphemeRange && range, GraphemeIter it)
-            -> detail::graph_rng_alg_ret_t<
-                line_break_grapheme_view<decltype(range.begin().base())>,
-                GraphemeRange>
-        {
-            return detail::allowed_line_gr_impl(range, it);
-        }
-
-        namespace dtl {
-            struct lines_impl : range_adaptor_closure<lines_impl>
+            template<utf_iter I, std::sentinel_for<I> S>
+            auto operator()(I first, S last) const
             {
-                template<typename T>
-                using does_arithmetic =
-                    decltype(-declval<T>() + declval<T>() / declval<T>() * declval<T>());
-
-                template<
-                    typename CPIter,
-                    typename Sentinel,
-                    typename Enable = std::enable_if_t<
-                        !is_detected<does_arithmetic, CPIter>::value>>
-                auto operator()(CPIter first, Sentinel last) const
-                {
+                if constexpr (utf32_iter<I>) {
                     return detail::breaks_impl<
                         detail::prev_hard_line_break_callable,
                         detail::next_hard_line_break_callable>(first, last);
-                }
-
-                template<typename CPRange>
-                auto operator()(CPRange && r) const -> detail::cp_rng_alg_ret_t<
-                    decltype(detail::breaks_cr_impl<
-                             detail::prev_hard_line_break_callable,
-                             detail::next_hard_line_break_callable>(r)),
-                    CPRange>
-                {
-                    return detail::breaks_cr_impl<
+                } else {
+                    auto r = boost::text::as_utf32(first, last);
+                    return detail::breaks_impl<
                         detail::prev_hard_line_break_callable,
-                        detail::next_hard_line_break_callable>(r);
+                        detail::next_hard_line_break_callable>(
+                        r.begin(), r.end());
                 }
+            }
 
-                template<typename GraphemeRange>
-                auto operator()(GraphemeRange && r) const
-                    -> detail::graph_rng_alg_ret_t<
-                        decltype(detail::breaks_gr_impl<
-                                 detail::prev_hard_line_break_callable,
-                                 detail::next_hard_line_break_callable>(r)),
-                        GraphemeRange>
-                {
-                    return detail::breaks_gr_impl<
-                        detail::prev_hard_line_break_callable,
-                        detail::next_hard_line_break_callable>(r);
+            template<utf_range_like R>
+            auto operator()(R && r) const
+            {
+                if constexpr (
+                    !std::is_pointer_v<remove_reference_t<R>> &&
+                    !std::ranges::borrowed_range<R>) {
+                    return std::ranges::dangling{};
+                } else if constexpr (std::is_pointer_v<remove_reference_t<R>>) {
+                    return (*this)(r, null_sentinel);
+                } else {
+                    return (*this)(std::ranges::begin(r), std::ranges::end(r));
                 }
+            }
 
-                template<
-                    typename CPIter,
-                    typename Sentinel,
-                    typename Extent,
-                    typename ExtentFunc>
-                auto operator()(
-                    CPIter first,
-                    Sentinel last,
-                    Extent max_extent,
-                    ExtentFunc && cp_extent,
-                    bool break_overlong_lines = true) const
-                {
+            template<
+                utf_iter I,
+                std::sentinel_for<I> S,
+                text_extent Extent,
+                line_break_cp_extent_func<utf32_iter_for<I, S>, Extent>
+                    ExtentFunc>
+            auto operator()(
+                I first,
+                S last,
+                Extent max_extent,
+                ExtentFunc cp_extent,
+                bool break_overlong_lines = true) const
+            {
+                if constexpr (utf32_iter<I>) {
                     return detail::lines_impl(
                         first,
                         last,
                         max_extent,
                         std::move(cp_extent),
                         break_overlong_lines);
+                } else {
+                    auto r = boost::text::as_utf32(first, last);
+                    return detail::lines_impl(
+                        r.begin(),
+                        r.end(),
+                        max_extent,
+                        std::move(cp_extent),
+                        break_overlong_lines);
                 }
+            }
 
-                template<typename CPRange, typename Extent, typename ExtentFunc>
-                auto operator()(
-                    CPRange && r,
-                    Extent max_extent,
-                    ExtentFunc cp_extent,
-                    bool break_overlong_lines = true) const
-                    -> detail::cp_rng_alg_ret_t<
-                        forward_line_break_view<
-                            detail::iterator_t<CPRange>,
-                            detail::sentinel_t<CPRange>,
-                            Extent,
-                            ExtentFunc>,
-                        CPRange>
-
-                {
+            template<
+                utf_range_like R,
+                text_extent Extent,
+                line_break_cp_extent_func<utf32_iter_for<R>, Extent> ExtentFunc>
+            auto operator()(
+                R && r,
+                Extent max_extent,
+                ExtentFunc cp_extent,
+                bool break_overlong_lines = true) const
+            {
+                if constexpr (std::ranges::borrowed_range<R>) {
                     return detail::lines_cr_impl(
                         r,
                         max_extent,
                         std::move(cp_extent),
                         break_overlong_lines);
-                }
-
-                template<
-                    typename GraphemeRange,
-                    typename Extent,
-                    typename ExtentFunc>
-                auto operator()(
-                    GraphemeRange && r,
-                    Extent max_extent,
-                    ExtentFunc cp_extent,
-                    bool break_overlong_lines = true) const
-                    -> detail::graph_rng_alg_ret_t<
-                        forward_line_break_view<
-                            detail::gr_rng_cp_iter_t<GraphemeRange>,
-                            detail::gr_rng_cp_sent_t<GraphemeRange>,
-                            Extent,
-                            ExtentFunc,
-                            line_break_grapheme_view<
-                                detail::gr_rng_cp_iter_t<GraphemeRange>>>,
-                        GraphemeRange>
-                {
-                    return detail::lines_gr_impl(
-                        r,
-                        max_extent,
-                        std::move(cp_extent),
-                        break_overlong_lines);
-                }
-
-                template<
-                    typename Extent,
-                    typename ExtentFunc,
-                    typename Enable = std::enable_if_t<
-                        is_detected<does_arithmetic, Extent>::value>>
-                auto operator()(
-                    Extent max_extent,
-                    ExtentFunc cp_extent,
-                    bool break_overlong_lines = true) const
-                {
-                    using closure_func_type = decltype(boost::text::bind_back(
-                        *this,
-                        std::move(max_extent),
-                        std::move(cp_extent),
-                        std::move(break_overlong_lines)));
-                    return closure<closure_func_type>(boost::text::bind_back(
-                        *this,
-                        std::move(max_extent),
-                        std::move(cp_extent),
-                        std::move(break_overlong_lines)));
-                }
-
-                template<typename CPIter, typename Sentinel>
-                auto
-                operator()(CPIter first, Sentinel last, allowed_breaks_t) const
-                {
-                    return detail::allowed_lines_impl(first, last);
-                }
-
-                template<typename CPRange>
-                auto operator()(CPRange && r, allowed_breaks_t) const
-                    -> detail::cp_rng_alg_ret_t<
-                        line_break_view<
-                            detail::iterator_t<CPRange>,
-                            detail::sentinel_t<CPRange>>,
-                        CPRange>
-                {
-                    return detail::allowed_lines_cr_impl(r);
-                }
-
-                template<typename GraphemeRange>
-                auto operator()(GraphemeRange && r, allowed_breaks_t) const
-                    -> detail::graph_rng_alg_ret_t<
-                        line_break_view<
-                            detail::gr_rng_cp_iter_t<GraphemeRange>,
-                            detail::gr_rng_cp_sent_t<GraphemeRange>,
-                            line_break_grapheme_view<
-                                detail::gr_rng_cp_iter_t<GraphemeRange>>>,
-                        GraphemeRange>
-                {
-                    return detail::allowed_lines_gr_impl(r);
-                }
-
-                auto operator()(allowed_breaks_t ab) const
-                {
-                    using closure_func_type =
-                        decltype(boost::text::bind_back(*this, std::move(ab)));
-                    return closure<closure_func_type>(
-                        boost::text::bind_back(*this, std::move(ab)));
-                }
-            };
-        }
-
-#if defined(__cpp_inline_variables)
-        inline constexpr dtl::lines_impl lines;
-#else
-        namespace {
-            constexpr dtl::lines_impl lines;
-        }
-#endif
-
-#endif
-    }
-}}
-
-#if BOOST_TEXT_USE_CONCEPTS
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V2
-    {
-
-        //[ line_break_concepts
-        template<typename T, typename I, typename Extent>
-        concept line_break_cp_extent_func =
-            std::invocable<T, I, I> &&
-            std::convertible_to<std::invoke_result_t<T, I, I>, Extent>;
-
-        template<typename T>
-        concept text_extent = std::same_as<std::remove_cvref_t<T>, T> &&
-                              std::regular<T> && requires(T t) {
-                                  { t += t } -> std::same_as<T &>;
-                                  { t + t } -> std::convertible_to<T>;
-                                  { t < t } -> std::convertible_to<bool>;
-                              };
-        //]
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I next_hard_line_break(I first, S last)
-        {
-            return detail::next_hard_line_break_impl(first, last);
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        line_break_result<I> next_allowed_line_break(I first, S last)
-        {
-            return detail::next_allowed_line_break_impl(first, last);
-        }
-
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> prev_hard_line_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::prev_hard_line_break_cr_impl(r, it);
-        }
-
-        template<grapheme_range R>
-        std::ranges::borrowed_iterator_t<R> prev_hard_line_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::prev_hard_line_break_gr_impl(r, it);
-        }
-
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> next_hard_line_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::next_hard_line_break_cr_impl(r, it);
-        }
-
-        template<grapheme_range R>
-        std::ranges::borrowed_iterator_t<R> next_hard_line_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::next_hard_line_break_gr_impl(r, it);
-        }
-
-        template<code_point_range R>
-        line_break_result<std::ranges::iterator_t<R>> prev_allowed_line_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::prev_allowed_line_break_cr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        template<grapheme_range R>
-        auto prev_allowed_line_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::prev_allowed_line_break_gr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        template<code_point_range R>
-        auto next_allowed_line_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::next_allowed_line_break_cr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        template<grapheme_range R>
-        auto next_allowed_line_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::next_allowed_line_break_gr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        template<code_point_range R>
-        bool at_hard_line_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::at_hard_line_break_cr_impl(r, it);
-        }
-
-        template<grapheme_range R>
-        bool at_hard_line_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::at_hard_line_break_gr_impl(r, it);
-        }
-
-        template<code_point_range R>
-        bool at_allowed_line_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::at_allowed_line_break_cr_impl(r, it);
-        }
-
-        template<grapheme_range R>
-        bool at_allowed_line_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            return detail::at_allowed_line_break_gr_impl(r, it);
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        utf_view<format::utf32, I> line(I first, I it, S last)
-        {
-            return detail::line_impl(first, it, last);
-        }
-
-        template<code_point_range R>
-        auto line(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::line_cr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        template<grapheme_range R>
-        auto line(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::line_gr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        line_break_cp_view<I> allowed_line(I first, I it, S last)
-        {
-            return detail::allowed_line_impl(first, it, last);
-        }
-
-        template<code_point_range R>
-        auto allowed_line(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::allowed_line_cr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        template<grapheme_range R>
-        auto allowed_line(R && r, std::ranges::iterator_t<R> it)
-        {
-            if constexpr (std::ranges::borrowed_range<R>)
-                return detail::allowed_line_gr_impl(r, it);
-            else
-                return std::ranges::dangling{};
-        }
-
-        namespace dtl {
-            template<typename I, typename S>
-            auto make_utf32_iter_for(I i, S s)
-            {
-                if constexpr (utf32_iter<I>) {
-                    return i;
-                } else if constexpr (std::is_pointer_v<
-                                         std::remove_reference_t<I>>) {
-                    return boost::text::as_utf32(i, null_sentinel).begin();
-                } else if constexpr (std::ranges::range<I>) {
-                    return std::ranges::begin(i);
                 } else {
-                    return std::ranges::begin(boost::text::as_utf32(i, s));
+                    return std::ranges::dangling{};
                 }
             }
 
-            template<typename I, typename S = I>
-            using utf32_iter_for =
-                decltype(make_utf32_iter_for(declval<I>(), declval<S>()));
-
-            struct lines_impl : range_adaptor_closure<lines_impl>
+            template<text_extent Extent, typename ExtentFunc>
+            auto operator()(
+                Extent max_extent,
+                ExtentFunc cp_extent,
+                bool break_overlong_lines = true) const
             {
-                template<utf_iter I, std::sentinel_for<I> S>
-                auto operator()(I first, S last) const
-                {
-                    if constexpr (utf32_iter<I>) {
-                        return detail::breaks_impl<
-                            detail::prev_hard_line_break_callable,
-                            detail::next_hard_line_break_callable>(first, last);
-                    } else {
-                        auto r = boost::text::as_utf32(first, last);
-                        return detail::breaks_impl<
-                            detail::prev_hard_line_break_callable,
-                            detail::next_hard_line_break_callable>(
-                            r.begin(), r.end());
-                    }
-                }
+                return closure(
+                    boost::text::bind_back(
+                        *this,
+                        std::move(max_extent),
+                        std::move(cp_extent),
+                        std::move(break_overlong_lines)));
+            }
 
-                template<utf_range_like R>
-                auto operator()(R && r) const
-                {
-                    if constexpr (
-                        !std::is_pointer_v<remove_reference_t<R>> &&
-                        !std::ranges::borrowed_range<R>) {
-                        return std::ranges::dangling{};
-                    } else if constexpr (std::is_pointer_v<
-                                             remove_reference_t<R>>) {
-                        return (*this)(r, null_sentinel);
-                    } else {
-                        return (*this)(
-                            std::ranges::begin(r), std::ranges::end(r));
-                    }
-                }
+            template<utf_iter I, std::sentinel_for<I> S>
+            auto operator()(I first, S last, allowed_breaks_t) const
+            {
+                auto r = boost::text::as_utf32(first, last);
+                return detail::allowed_lines_impl(r.begin(), r.end());
+            }
 
-                template<grapheme_range R>
-                auto operator()(R && r) const
-                {
-                    if constexpr (std::ranges::borrowed_range<R>) {
-                        return detail::breaks_gr_impl<
-                            detail::prev_hard_line_break_callable,
-                            detail::next_hard_line_break_callable>(r);
-                    } else {
-                        return std::ranges::dangling{};
-                    }
+            template<utf_range_like R>
+            auto operator()(R && r, allowed_breaks_t ab) const
+            {
+                if constexpr (
+                    !std::is_pointer_v<remove_reference_t<R>> &&
+                    !std::ranges::borrowed_range<R>) {
+                    return std::ranges::dangling{};
+                } else if constexpr (std::is_pointer_v<remove_reference_t<R>>) {
+                    return (*this)(r, null_sentinel);
+                } else {
+                    return (*this)(
+                        std::ranges::begin(r), std::ranges::end(r), ab);
                 }
+            }
 
-                template<
-                    utf_iter I,
-                    std::sentinel_for<I> S,
-                    text_extent Extent,
-                    line_break_cp_extent_func<utf32_iter_for<I, S>, Extent>
-                        ExtentFunc>
-                auto operator()(
-                    I first,
-                    S last,
-                    Extent max_extent,
-                    ExtentFunc cp_extent,
-                    bool break_overlong_lines = true) const
-                {
-                    if constexpr (utf32_iter<I>) {
-                        return detail::lines_impl(
-                            first,
-                            last,
-                            max_extent,
-                            std::move(cp_extent),
-                            break_overlong_lines);
-                    } else {
-                        auto r = boost::text::as_utf32(first, last);
-                        return detail::lines_impl(
-                            r.begin(),
-                            r.end(),
-                            max_extent,
-                            std::move(cp_extent),
-                            break_overlong_lines);
-                    }
-                }
-
-                template<
-                    utf_range_like R,
-                    text_extent Extent,
-                    line_break_cp_extent_func<utf32_iter_for<R>, Extent>
-                        ExtentFunc>
-                auto operator()(
-                    R && r,
-                    Extent max_extent,
-                    ExtentFunc cp_extent,
-                    bool break_overlong_lines = true) const
-                {
-                    if constexpr (std::ranges::borrowed_range<R>) {
-                        return detail::lines_cr_impl(
-                            r,
-                            max_extent,
-                            std::move(cp_extent),
-                            break_overlong_lines);
-                    } else {
-                        return std::ranges::dangling{};
-                    }
-                }
-
-                template<
-                    grapheme_range R,
-                    text_extent Extent,
-                    line_break_cp_extent_func<code_point_iterator_t<R>, Extent>
-                        ExtentFunc>
-                auto operator()(
-                    R && r,
-                    Extent max_extent,
-                    ExtentFunc cp_extent,
-                    bool break_overlong_lines = true) const
-                {
-                    if constexpr (std::ranges::borrowed_range<R>) {
-                        return detail::lines_gr_impl(
-                            r,
-                            max_extent,
-                            std::move(cp_extent),
-                            break_overlong_lines);
-                    } else {
-                        return std::ranges::dangling{};
-                    }
-                }
-
-                template<text_extent Extent, typename ExtentFunc>
-                auto operator()(
-                    Extent max_extent,
-                    ExtentFunc cp_extent,
-                    bool break_overlong_lines = true) const
-                {
-                    return closure(
-                        boost::text::bind_back(
-                            *this,
-                            std::move(max_extent),
-                            std::move(cp_extent),
-                            std::move(break_overlong_lines)));
-                }
-
-                template<utf_iter I, std::sentinel_for<I> S>
-                auto operator()(I first, S last, allowed_breaks_t) const
-                {
-                    auto r = boost::text::as_utf32(first, last);
-                    return detail::allowed_lines_impl(r.begin(), r.end());
-                }
-
-                template<utf_range_like R>
-                auto operator()(R && r, allowed_breaks_t ab) const
-                {
-                    if constexpr (
-                        !std::is_pointer_v<remove_reference_t<R>> &&
-                        !std::ranges::borrowed_range<R>) {
-                        return std::ranges::dangling{};
-                    } else if constexpr (std::is_pointer_v<
-                                             remove_reference_t<R>>) {
-                        return (*this)(r, null_sentinel);
-                    } else {
-                        return (*this)(
-                            std::ranges::begin(r), std::ranges::end(r), ab);
-                    }
-                }
-
-                template<grapheme_range R>
-                auto operator()(R && r, allowed_breaks_t) const
-                {
-                    if constexpr (std::ranges::borrowed_range<R>)
-                        return detail::allowed_lines_gr_impl(r);
-                    else
-                        return std::ranges::dangling{};
-                }
-
-                auto operator()(allowed_breaks_t ab) const
-                {
-                    return closure(
-                        boost::text::bind_back(*this, std::move(ab)));
-                }
-            };
-        }
-
-        inline constexpr dtl::lines_impl lines;
+            auto operator()(allowed_breaks_t ab) const
+            {
+                return closure(boost::text::bind_back(*this, std::move(ab)));
+            }
+        };
     }
-}}
+
+    inline constexpr dtl::lines_impl lines;
+}
 
 namespace std::ranges {
     template<boost::text::code_point_iter I>
     inline constexpr bool
         enable_borrowed_range<boost::text::line_break_cp_view<I>> = true;
-
-    template<boost::text::code_point_iter I>
-    inline constexpr bool
-        enable_borrowed_range<boost::text::line_break_grapheme_view<I>> = true;
 
     template<
         typename CPIter,
@@ -5464,7 +4404,5 @@ namespace std::ranges {
     inline constexpr bool enable_borrowed_range<
         boost::text::line_break_view<CPIter, CPSentinel, Subrange>> = true;
 }
-
-#endif
 
 #endif

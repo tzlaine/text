@@ -6,19 +6,16 @@
 #ifndef BOOST_TEXT_GRAPHEME_BREAK_HPP
 #define BOOST_TEXT_GRAPHEME_BREAK_HPP
 
-#include <boost/text/algorithm.hpp>
-#include <boost/text/detail/pipeable_view.hpp>
+#include <boost/text/concepts.hpp>
 
 #include <boost/assert.hpp>
 
 #include <algorithm>
 #include <array>
-#include <unordered_map>
-
-#include <stdint.h>
+#include <cstdint>
 
 
-namespace boost { namespace text {
+namespace boost::text {
 
     /** The grapheme properties defined by Unicode. */
     enum class grapheme_property {
@@ -2050,7 +2047,7 @@ namespace boost { namespace text {
         bool gb11_prefix(CPIter first, CPIter prev_it)
         {
             auto final_prop = grapheme_property::Other;
-            boost::text::find_if_backward(
+            [[maybe_unused]] auto _ = std::ranges::find_last_if(
                 first, prev_it, [&final_prop](uint32_t cp) {
                     final_prop = grapheme_prop(cp);
                     return final_prop != grapheme_property::Extend;
@@ -2116,14 +2113,14 @@ constexpr std::array<std::array<bool, 15>, 15> grapheme_breaks = {{
                 if (state.emoji_state == grapheme_break_emoji_state_t::none &&
                     state.prop == grapheme_property::Regional_Indicator) {
                     int ris_before = 0;
-                    boost::text::find_if_not_backward(
+                    [[maybe_unused]] auto _ = std::ranges::find_last_if(
                         first, state.it, [&ris_before](uint32_t cp) {
                             bool const ri =
                                 grapheme_prop(cp) ==
                                 grapheme_property::Regional_Indicator;
                             if (ri)
                                 ++ris_before;
-                            return ri;
+                            return !ri;
                         });
                     state.emoji_state =
                         (ris_before % 2 == 0)
@@ -2235,166 +2232,49 @@ constexpr std::array<std::array<bool, 15>, 15> grapheme_breaks = {{
         };
     }
 
-}}
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V1
+    template<code_point_iter I, std::sentinel_for<I> S>
+    I prev_grapheme_break(I first, I it, S last)
     {
-
-#ifdef BOOST_TEXT_DOXYGEN
-
-        /** Finds the nearest grapheme break at or before before `it`.  If `it
-           == first`, that is returned.  Otherwise, the first code point of the
-            grapheme that `it` is within is returned (even if `it` is already at
-            the first code point of a grapheme). */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I prev_grapheme_break(I first, I it, S last);
-
-        /** Finds the next word break after `first`.  This will be the first
-           code point after the current word, or `last` if no next word exists.
-
-            \pre `first` is at the beginning of a word. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I next_grapheme_break(I first, S last);
-
-        /** Finds the nearest grapheme break at or before before `it`.  If `it
-           == range.begin()`, that is returned.  Otherwise, the first code point
-           of the grapheme that `it` is within is returned (even if `it` is
-           already at the first code point of a grapheme). */
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> prev_grapheme_break(
-            R && r, std::ranges::iterator_t<R> it);
-
-        /** Finds the next grapheme break after `it`.  This will be the first
-           code point after the current grapheme, or `range.end()` if no next
-           grapheme exists.
-
-            \pre `it` is at the beginning of a grapheme. */
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> next_grapheme_break(
-            R && r, std::ranges::iterator_t<R> it);
-
-        /** Returns true iff `it` is at the beginning of a grapheme, or `it ==
-            last`. */
-        template<code_point_iter I, std::sentinel_for<I> S>
-        bool at_grapheme_break(I first, I it, S last);
-
-        /** Returns true iff `it` is at the beginning of a grapheme, or `it ==
-            std::ranges::end(range)`. */
-        template<code_point_range R>
-        bool at_grapheme_break(R && r, std::ranges::iterator_t<R> it);
-
-#else
-
-        template<typename CPIter, typename Sentinel>
-        auto prev_grapheme_break(CPIter first, CPIter it, Sentinel last)
-            -> detail::cp_iter_ret_t<CPIter, CPIter>
-        {
-            return detail::prev_grapheme_break_impl(first, it, last);
-        }
-
-        template<typename CPIter, typename Sentinel>
-        auto next_grapheme_break(CPIter first, Sentinel last)
-            -> detail::cp_iter_ret_t<CPIter, CPIter>
-        {
-            return detail::next_grapheme_break_impl(first, last);
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto prev_grapheme_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<detail::iterator_t<CPRange>, CPRange>
-        {
-            return v1::prev_grapheme_break(
-                std::ranges::begin(range), it, std::ranges::end(range));
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto next_grapheme_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<detail::iterator_t<CPRange>, CPRange>
-        {
-            return v1::next_grapheme_break(it, std::ranges::end(range));
-        }
-
-        template<typename CPIter, typename Sentinel>
-        auto at_grapheme_break(CPIter first, CPIter it, Sentinel last)
-            -> detail::cp_iter_ret_t<bool, CPIter>
-        {
-            if (it == last)
-                return true;
-            return v1::prev_grapheme_break(first, it, last) == it;
-        }
-
-        template<typename CPRange, typename CPIter>
-        auto at_grapheme_break(CPRange && range, CPIter it)
-            -> detail::cp_rng_alg_ret_t<bool, CPRange>
-        {
-            if (it == std::ranges::end(range))
-                return true;
-            return v1::prev_grapheme_break(
-                       std::ranges::begin(range),
-                       it,
-                       std::ranges::end(range)) == it;
-        }
-
-#endif
+        return detail::prev_grapheme_break_impl(first, it, last);
     }
-}}
 
-#if BOOST_TEXT_USE_CONCEPTS
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V2
+    template<code_point_iter I, std::sentinel_for<I> S>
+    I next_grapheme_break(I first, S last)
     {
-
-        // TODO: These need to be converted from code point inputs to UTF-N
-        // inputs, following P2745.
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I prev_grapheme_break(I first, I it, S last)
-        {
-            return detail::prev_grapheme_break_impl(first, it, last);
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        I next_grapheme_break(I first, S last)
-        {
-            return detail::next_grapheme_break_impl(first, last);
-        }
-
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> prev_grapheme_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return boost::text::prev_grapheme_break(
-                std::ranges::begin(r), it, std::ranges::end(r));
-        }
-
-        template<code_point_range R>
-        std::ranges::borrowed_iterator_t<R> next_grapheme_break(
-            R && r, std::ranges::iterator_t<R> it)
-        {
-            return boost::text::next_grapheme_break(it, std::ranges::end(r));
-        }
-
-        template<code_point_iter I, std::sentinel_for<I> S>
-        bool at_grapheme_break(I first, I it, S last)
-        {
-            if (it == last)
-                return true;
-            return boost::text::prev_grapheme_break(first, it, last) == it;
-        }
-
-        template<code_point_range R>
-        bool at_grapheme_break(R && r, std::ranges::iterator_t<R> it)
-        {
-            if (it == std::ranges::end(r))
-                return true;
-            return boost::text::prev_grapheme_break(
-                       std::ranges::begin(r), it, std::ranges::end(r)) == it;
-        }
+        return detail::next_grapheme_break_impl(first, last);
     }
-}}
 
-#endif
+    template<code_point_range R>
+    std::ranges::borrowed_iterator_t<R>
+    prev_grapheme_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return boost::text::prev_grapheme_break(
+            std::ranges::begin(r), it, std::ranges::end(r));
+    }
+
+    template<code_point_range R>
+    std::ranges::borrowed_iterator_t<R>
+    next_grapheme_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        return boost::text::next_grapheme_break(it, std::ranges::end(r));
+    }
+
+    template<code_point_iter I, std::sentinel_for<I> S>
+    bool at_grapheme_break(I first, I it, S last)
+    {
+        if (it == last)
+            return true;
+        return boost::text::prev_grapheme_break(first, it, last) == it;
+    }
+
+    template<code_point_range R>
+    bool at_grapheme_break(R && r, std::ranges::iterator_t<R> it)
+    {
+        if (it == std::ranges::end(r))
+            return true;
+        return boost::text::prev_grapheme_break(
+                   std::ranges::begin(r), it, std::ranges::end(r)) == it;
+    }
+}
 
 #endif
