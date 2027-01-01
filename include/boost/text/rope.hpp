@@ -38,11 +38,9 @@
 namespace boost { namespace text {
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
         // clang-format off
         requires (utf8_code_unit<Char> || utf16_code_unit<Char>) &&
             std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     struct basic_rope
     // clang-format on
     {
@@ -107,15 +105,8 @@ namespace boost { namespace text {
         explicit basic_rope(text t);
 
         /** Constructs a `basic_rope` from a range of `char_type`. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_unit_range<utf_format> R>
         explicit basic_rope(R const & r) :
-#else
-        template<typename CURange>
-        explicit basic_rope(
-            CURange const & r,
-            detail::cu_rng_alg_ret_t<(int)utf_format, int *, CURange> = 0) :
-#endif
             rope_(std::ranges::begin(r), std::ranges::end(r))
         {}
 
@@ -127,14 +118,8 @@ namespace boost { namespace text {
             detail::cu_iter_ret_t<(int)utf_format, void *, CUIter> = 0);
 
         /** Constructs a `basic_rope` from a range of graphemes. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<grapheme_range_code_unit<utf_format> R>
         explicit basic_rope(R const & r)
-#else
-        template<typename R>
-        explicit basic_rope(
-            R const & r, detail::graph_rng_alg_ret_t<int *, R> = 0)
-#endif
         {
             auto str = detail::make_string<string>(
                 r.begin().base().base(), r.end().base().base());
@@ -143,16 +128,8 @@ namespace boost { namespace text {
         }
 
         /** Constructs a `basic_rope` from a sequence of graphemes. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<grapheme_iter_code_unit<utf_format> I>
         explicit basic_rope(I first, I last)
-#else
-        template<typename I>
-        explicit basic_rope(
-            I first,
-            I last,
-            detail::graph_iter_alg_cu_ret_t<(int)utf_format, int *, I> = 0)
-#endif
         {
             auto str = detail::make_string<string>(
                 first.base().base(), last.base().base());
@@ -340,19 +317,9 @@ namespace boost { namespace text {
 
             \pre !std::less(first.base().base(), begin().base().base()) &&
             !std::less(end().base().base(), last.base().base()) */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_unit_range<utf_format> R>
         replace_result<const_iterator>
         replace(const_iterator first, const_iterator last, R const & r)
-#else
-        template<typename CURange>
-        auto
-        replace(const_iterator first, const_iterator last, CURange const & r)
-            -> detail::cu_rng_alg_ret_t<
-                (int)utf_format,
-                replace_result<const_iterator>,
-                CURange>
-#endif
         {
             return replace(first, last, std::ranges::begin(r), std::ranges::end(r));
         }
@@ -362,22 +329,9 @@ namespace boost { namespace text {
 
             \pre !std::less(first1.base().base(), begin().base().base()) &&
             !std::less(end().base().base(), last1.base().base()) */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_unit_iter<utf_format> I>
         replace_result<const_iterator>
         replace(const_iterator first1, const_iterator last1, I first2, I last2)
-#else
-        template<typename CUIter>
-        auto replace(
-            const_iterator first1,
-            const_iterator last1,
-            CUIter first2,
-            CUIter last2)
-            -> detail::cu_iter_ret_t<
-                (int)utf_format,
-                replace_result<const_iterator>,
-                CUIter>
-#endif
         {
             return replace_impl(
                 first1, last1, first2, last2, insertion_not_normalized);
@@ -617,14 +571,9 @@ namespace boost { namespace text {
 
         // Comparisons with text_view.
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename Char2>
         requires std::is_same_v<Char2, char_type>
         friend bool
-#else
-        template<typename Char2>
-        friend std::enable_if_t<std::is_same<Char2, char_type>::value, bool>
-#endif
         operator==(
             basic_text_view<Normalization, Char2> const & lhs,
             basic_rope rhs)
@@ -635,14 +584,9 @@ namespace boost { namespace text {
                 rhs.begin().base().base(),
                 rhs.end().base().base());
         }
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename Char2>
         requires std::is_same_v<Char2, char_type>
         friend bool
-#else
-        template<typename Char2>
-        friend std::enable_if_t<std::is_same<Char2, char_type>::value, bool>
-#endif
         operator==(
             basic_rope lhs,
             basic_text_view<Normalization, Char2> const & rhs)
@@ -650,28 +594,18 @@ namespace boost { namespace text {
             return rhs == lhs;
         }
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename Char2>
         requires std::is_same_v<Char2, char_type>
         friend bool
-#else
-        template<typename Char2>
-        friend std::enable_if_t<std::is_same<Char2, char_type>::value, bool>
-#endif
         operator!=(
             basic_text_view<Normalization, Char2> const & lhs,
             basic_rope rhs)
         {
             return !(lhs == rhs);
         }
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename Char2>
         requires std::is_same_v<Char2, char_type>
         friend bool
-#else
-        template<typename Char2>
-        friend std::enable_if_t<std::is_same<Char2, char_type>::value, bool>
-#endif
         operator!=(
             basic_rope lhs,
             basic_text_view<Normalization, Char2> const & rhs)
@@ -682,7 +616,6 @@ namespace boost { namespace text {
 
         // Generic comparisons.
 
-#if BOOST_TEXT_USE_CONCEPTS
 
         /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
             `lhs = rhs` is well-formed. */
@@ -740,61 +673,6 @@ namespace boost { namespace text {
             return !(lhs == rhs);
         }
 
-#else
-
-        /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
-            `lhs = rhs` is well-formed. */
-        template<typename T>
-        friend auto operator==(basic_rope const & lhs, T const & rhs)
-            -> std::enable_if_t<
-                !std::is_same<T, basic_rope>::value &&
-                    !std::is_same<T, text>::value,
-                decltype(lhs = rhs, true)>
-        {
-            return algorithm::equal(
-                std::ranges::begin(lhs),
-                std::ranges::end(lhs),
-                std::ranges::begin(rhs),
-                std::ranges::end(rhs));
-        }
-
-        /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
-            `rhs = lhs` is well-formed. */
-        template<typename T>
-        friend auto operator==(T const & lhs, basic_rope const & rhs)
-            -> std::enable_if_t<
-                !std::is_same<T, basic_rope>::value &&
-                    !std::is_same<T, text>::value,
-                decltype(rhs = lhs, true)>
-        {
-            return rhs == lhs;
-        }
-
-        /** Returns true iff `lhs` != `rhs`, where `rhs` is an object for which
-            `lhs = rhs` is well-formed. */
-        template<typename T>
-        friend auto operator!=(basic_rope const & lhs, T const & rhs)
-            -> std::enable_if_t<
-                !std::is_same<T, basic_rope>::value &&
-                    !std::is_same<T, text>::value,
-                decltype(lhs = rhs, true)>
-        {
-            return !(lhs == rhs);
-        }
-
-        /** Returns true iff `lhs` != `rhs`, where `rhs` is an object for which
-            `rhs = lhs` is well-formed. */
-        template<typename T>
-        friend auto operator!=(T const & lhs, basic_rope const & rhs)
-            -> std::enable_if_t<
-                !std::is_same<T, basic_rope>::value &&
-                    !std::is_same<T, text>::value,
-                decltype(rhs = lhs, true)>
-        {
-            return !(lhs == rhs);
-        }
-
-#endif
 
         friend void swap(basic_rope & lhs, basic_rope & rhs) { lhs.swap(rhs); }
 
@@ -962,38 +840,30 @@ namespace boost { namespace text {
 namespace boost { namespace text {
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_rope<Normalization, Char, String>::basic_rope(
         char_type const * c_str) :
         rope_(text(c_str).extract())
     {}
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_rope<Normalization, Char, String>::basic_rope(rope_view rv) :
         rope_(rv.begin().base().base(), rv.end().base().base())
     {}
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_rope<Normalization, Char, String>::basic_rope(text t) :
         rope_(std::move(t).extract())
     {}
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     template<typename CUIter, typename Sentinel>
     basic_rope<Normalization, Char, String>::basic_rope(
         CUIter first,
@@ -1003,10 +873,8 @@ namespace boost { namespace text {
     {}
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_rope<Normalization, Char, String> &
     basic_rope<Normalization, Char, String>::operator=(rope_view rv)
     {
@@ -1016,10 +884,8 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_rope<Normalization, Char, String> &
     basic_rope<Normalization, Char, String>::operator=(text t)
     {
@@ -1029,20 +895,16 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     void basic_rope<Normalization, Char, String>::push_back(grapheme const & g)
     {
         replace(end(), end(), g);
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     template<typename CPIter>
     void
     basic_rope<Normalization, Char, String>::push_back(grapheme_ref<CPIter> g)
@@ -1051,10 +913,8 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     replace_result<
         typename basic_rope<Normalization, Char, String>::const_iterator>
     basic_rope<Normalization, Char, String>::replace(
@@ -1069,10 +929,8 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     replace_result<
         typename basic_rope<Normalization, Char, String>::const_iterator>
     basic_rope<Normalization, Char, String>::replace(
@@ -1082,10 +940,8 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     template<typename CPIter>
     replace_result<
         typename basic_rope<Normalization, Char, String>::const_iterator>
@@ -1107,7 +963,6 @@ namespace boost { namespace text {
 
 namespace boost { namespace text {
 
-#if BOOST_TEXT_USE_CONCEPTS
 
     /** Creates a new `basic_rope` object that is the concatenation of `t` and
        some object `x` for which `r = x` is well-formed. */
@@ -1137,34 +992,11 @@ namespace boost { namespace text {
         return r;
     }
 
-#else
-
-    template<nf Normalization, typename Char, typename String, typename T>
-    auto operator+(basic_rope<Normalization, Char, String> r, T const & x)
-        -> decltype(r = x, basic_rope<Normalization, Char, String>{})
-    {
-        r.insert(r.end(), x);
-        return r;
-    }
-
-    template<nf Normalization, typename Char, typename String, typename T>
-    auto operator+(T const & x, basic_rope<Normalization, Char, String> r)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_rope<Normalization, Char, String>>::value,
-            decltype(r = x, basic_rope<Normalization, Char, String>{})>
-    {
-        r.insert(r.begin(), x);
-        return r;
-    }
-
-#endif
 
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires (utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     replace_result<typename basic_text<Normalization, Char, String>::iterator>
     basic_text<Normalization, Char, String>::replace(
         const_iterator first, const_iterator last, rope_view new_substr)

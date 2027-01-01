@@ -8,19 +8,15 @@
 
 #include <boost/text/config.hpp>
 
-#if BOOST_TEXT_USE_CONCEPTS
 #include <ranges>
-#endif
 #include <vector>
 
 
 namespace boost { namespace text {
 
     template<typename T, typename Segment = std::vector<T>>
-#if BOOST_TEXT_USE_CONCEPTS
     // clang-format off
         requires std::is_same_v<T, std::ranges::range_value_t<Segment>>
-#endif
     struct segmented_vector;
     // clang-format on
 

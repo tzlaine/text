@@ -41,11 +41,9 @@
 namespace boost { namespace text {
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
         // clang-format off
         requires (utf8_code_unit<Char> || utf16_code_unit<Char>) &&
             std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     struct basic_text
     // clang-format on
     {
@@ -112,46 +110,24 @@ namespace boost { namespace text {
         explicit basic_text(rope_view rv);
 
         /** Constructs a `basic_text` from a range of `char_type`. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_unit_range<utf_format> R>
         explicit basic_text(R const & r) :
-#else
-        template<typename CURange>
-        explicit basic_text(
-            CURange const & r,
-            detail::cu_rng_alg_ret_t<(int)utf_format, int *, CURange> = 0) :
-#endif
             str_(detail::make_string<string>(r.begin(), r.end()))
         {
             boost::text::normalize<normalization>(str_);
         }
 
         /** Constructs a `basic_text` from a sequence of `char_type`. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_unit_iter<utf_format> I, std::sentinel_for<I> S>
         basic_text(I first, S last) :
-#else
-        template<typename CPIter, typename Sentinel>
-        basic_text(
-            CPIter first,
-            Sentinel last,
-            detail::cu_iter_ret_t<(int)utf_format, void *, CPIter> = 0) :
-#endif
             str_(detail::make_string<string>(first, last))
         {
             boost::text::normalize<normalization>(str_);
         }
 
         /** Constructs a `basic_text` from a range of graphemes. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<grapheme_range_code_unit<utf_format> R>
         explicit basic_text(R const & r) :
-#else
-        template<typename GraphemeRangeCU>
-        explicit basic_text(
-            GraphemeRangeCU const & r,
-            detail::graph_rng_alg_ret_t<int *, GraphemeRangeCU> = 0) :
-#endif
             str_(detail::make_string<string>(
                 r.begin().base().base(), r.end().base().base()))
         {
@@ -159,19 +135,8 @@ namespace boost { namespace text {
         }
 
         /** Constructs a `basic_text` from a sequence of graphemes. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<grapheme_iter_code_unit<utf_format> I>
         explicit basic_text(I first, I last) :
-#else
-        template<typename GraphemeIterCU>
-        explicit basic_text(
-            GraphemeIterCU first,
-            GraphemeIterCU last,
-            detail::graph_iter_alg_cu_ret_t<
-                (int)utf_format,
-                int *,
-                GraphemeIterCU> = 0) :
-#endif
             str_(detail::make_string<string>(
                 first.base().base(), last.base().base()))
         {
@@ -387,16 +352,9 @@ namespace boost { namespace text {
 
             \pre !std::less(first.base().base(), begin().base().base()) &&
             !std::less(end().base().base(), last.base().base()) */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_unit_range<utf_format> R>
         replace_result<iterator>
         replace(const_iterator first, const_iterator last, R const & r)
-#else
-        template<typename R>
-        auto replace(const_iterator first, const_iterator last, R const & r)
-            -> detail::
-                cu_rng_alg_ret_t<(int)utf_format, replace_result<iterator>, R>
-#endif
         {
             return replace(first, last, std::ranges::begin(r), std::ranges::end(r));
         }
@@ -406,17 +364,9 @@ namespace boost { namespace text {
 
             \pre !std::less(first.base().base(), begin().base().base()) &&
             !std::less(end().base().base(), last.base().base()) */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_unit_iter<utf_format> I>
         replace_result<iterator>
         replace(const_iterator first1, const_iterator last1, I first2, I last2)
-#else
-        template<typename I>
-        auto
-        replace(const_iterator first1, const_iterator last1, I first2, I last2)
-            -> detail::
-                cu_iter_ret_t<(int)utf_format, replace_result<iterator>, I>
-#endif
         {
             return replace_impl(
                 first1, last1, first2, last2, insertion_not_normalized);
@@ -427,15 +377,9 @@ namespace boost { namespace text {
 
             \pre !std::less(first.base().base(), begin().base().base()) &&
             !std::less(end().base().base(), last.base().base()) */
-#if BOOST_TEXT_USE_CONCEPTS
         template<grapheme_range_code_unit<utf_format> R>
         replace_result<iterator>
         replace(const_iterator first, const_iterator last, R const & r)
-#else
-        template<typename R>
-        auto replace(const_iterator first, const_iterator last, R const & r)
-            -> detail::graph_rng_alg_ret_t<replace_result<iterator>, R>
-#endif
         {
             return replace(first, last, std::ranges::begin(r), std::ranges::end(r));
         }
@@ -445,19 +389,9 @@ namespace boost { namespace text {
 
             \pre !std::less(first.base().base(), begin().base().base()) &&
             !std::less(end().base().base(), last.base().base()) */
-#if BOOST_TEXT_USE_CONCEPTS
         template<grapheme_iter_code_unit<utf_format> I>
         replace_result<iterator>
         replace(const_iterator first1, const_iterator last1, I first2, I last2)
-#else
-        template<typename I>
-        auto
-        replace(const_iterator first1, const_iterator last1, I first2, I last2)
-            -> detail::graph_iter_alg_cu_ret_t<
-                (int)utf_format,
-                replace_result<iterator>,
-                I>
-#endif
         {
             return replace_impl(
                 first1,
@@ -674,7 +608,6 @@ namespace boost { namespace text {
             return !(rhs == lhs);
         }
 
-#if BOOST_TEXT_USE_CONCEPTS
 
         /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
             `lhs = rhs` is well-formed. */
@@ -724,57 +657,6 @@ namespace boost { namespace text {
             return !(lhs == rhs);
         }
 
-#else
-
-        /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
-            `lhs = rhs` is well-formed. */
-        template<typename T>
-        friend auto operator==(basic_text const & lhs, T const & rhs)
-            -> std::enable_if_t<
-                !std::is_same<T, basic_text>::value,
-                decltype(lhs = rhs, true)>
-        {
-            return algorithm::equal(
-                std::ranges::begin(lhs),
-                std::ranges::end(lhs),
-                std::ranges::begin(rhs),
-                std::ranges::end(rhs));
-        }
-
-        /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
-            `rhs = lhs` is well-formed. */
-        template<typename T>
-        friend auto operator==(T const & lhs, basic_text const & rhs)
-            -> std::enable_if_t<
-                !std::is_same<T, basic_text>::value,
-                decltype(rhs = lhs, true)>
-        {
-            return rhs == lhs;
-        }
-
-        /** Returns true iff `lhs` != `rhs`, where `rhs` is an object for which
-            `lhs = rhs` is well-formed. */
-        template<typename T>
-        friend auto operator!=(basic_text const & lhs, T const & rhs)
-            -> std::enable_if_t<
-                !std::is_same<T, basic_text>::value,
-                decltype(lhs = rhs, true)>
-        {
-            return !(lhs == rhs);
-        }
-
-        /** Returns true iff `lhs` != `rhs`, where `rhs` is an object for which
-            `rhs = lhs` is well-formed. */
-        template<typename T>
-        friend auto operator!=(T const & lhs, basic_text const & rhs)
-            -> std::enable_if_t<
-                !std::is_same<T, basic_text>::value,
-                decltype(rhs = lhs, true)>
-        {
-            return !(lhs == rhs);
-        }
-
-#endif
 
         friend void swap(basic_text & lhs, basic_text & rhs) { lhs.swap(rhs); }
 
@@ -945,28 +827,22 @@ namespace boost { namespace text {
 #ifndef BOOST_TEXT_DOXYGEN
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_text<Normalization, Char, String>::basic_text(text_view tv) :
         str_(tv.begin().base().base(), tv.end().base().base())
     {}
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_text<Normalization, Char, String>::basic_text(rope_view rv) :
         str_(rv.begin().base().base(), rv.end().base().base())
     {}
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_text<Normalization, Char, String> &
     basic_text<Normalization, Char, String>::operator=(text_view tv)
     {
@@ -975,10 +851,8 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_text<Normalization, Char, String> &
     basic_text<Normalization, Char, String>::operator=(rope_view rv)
     {
@@ -987,20 +861,16 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     void basic_text<Normalization, Char, String>::push_back(grapheme const & g)
     {
         replace(end(), end(), g);
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     template<typename CPIter>
     void
     basic_text<Normalization, Char, String>::push_back(grapheme_ref<CPIter> g)
@@ -1009,10 +879,8 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     replace_result<typename basic_text<Normalization, Char, String>::iterator>
     basic_text<Normalization, Char, String>::replace(
         const_iterator first, const_iterator last, grapheme const & g)
@@ -1021,10 +889,8 @@ namespace boost { namespace text {
     }
 
     template<nf Normalization, typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
         std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     template<typename CPIter>
     replace_result<typename basic_text<Normalization, Char, String>::iterator>
     basic_text<Normalization, Char, String>::replace(
@@ -1047,7 +913,6 @@ namespace boost { namespace text {
 
 #endif // Doxygen
 
-#if BOOST_TEXT_USE_CONCEPTS
 
     /** Creates a new `basic_text` object that is the concatenation of `t` and
         some object `x` for which `t = x` is well-formed. */
@@ -1076,31 +941,6 @@ namespace boost { namespace text {
         return t;
     }
 
-#else
-
-    /** Creates a new `basic_text` object that is the concatenation of `t` and
-        some object `x` for which `t = x` is well-formed. */
-    template<nf Normalization, typename Char, typename String, typename T>
-    auto operator+(basic_text<Normalization, Char, String> t, T const & x)
-        -> decltype(t = x, basic_text<Normalization, Char, String>{})
-    {
-        t.insert(t.end(), x);
-        return t;
-    }
-
-    /** Creates a new `basic_text` object that is the concatenation of `x` and
-        `t`, where `x` is an object for which `t = x` is well-formed. */
-    template<nf Normalization, typename Char, typename String, typename T>
-    auto operator+(T const & x, basic_text<Normalization, Char, String> t)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_text<Normalization, Char, String>>::value,
-            decltype(t = x, basic_text<Normalization, Char, String>{})>
-    {
-        t.insert(t.begin(), x);
-        return t;
-    }
-
-#endif
 
 }}
 

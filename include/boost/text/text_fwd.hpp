@@ -19,10 +19,8 @@ namespace boost { namespace text {
         `Normalization`.  The `String` is responsible for maintaining
         null-termination. */
     template<nf Normalization, typename Char = char>
-#if BOOST_TEXT_USE_CONCEPTS
         // clang-format off
         requires utf8_code_unit<Char> || utf16_code_unit<Char>
-#endif
     struct basic_text_view;
     // clang-format on
 
@@ -34,11 +32,9 @@ namespace boost { namespace text {
         nf Normalization,
         typename Char = char,
         typename String = std::basic_string<Char>>
-#if BOOST_TEXT_USE_CONCEPTS
         // clang-format off
         requires (utf8_code_unit<Char> || utf16_code_unit<Char>) &&
             std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     struct basic_text;
     // clang-format on
 

@@ -35,10 +35,8 @@ namespace boost { namespace text {
     }
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     // clang-format off
         requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     struct basic_unencoded_rope
         // clang-format on
         : boost::stl_interfaces::sequence_container_interface<
@@ -92,14 +90,10 @@ namespace boost { namespace text {
 
         /** Constructs a `basic_unencoded_rope` from a range of
             `value_type` elements. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::range R>
         // clang-format off
             requires
             std::convertible_to<std::ranges::range_reference_t<R>, value_type>
-#else
-        template<typename R>
-#endif
         explicit basic_unencoded_rope(R const & r)
         // clang-format on
         {
@@ -108,12 +102,8 @@ namespace boost { namespace text {
 
         /** Constructs a `basic_unencoded_rope` from a sequence of
             `value_type`. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::input_iterator I, std::sentinel_for<I> S>
         requires std::convertible_to<std::iter_reference_t<I>, value_type>
-#else
-        template<typename I, typename S>
-#endif
         basic_unencoded_rope(I first, S last)
         // clang-format on
         {
@@ -243,14 +233,10 @@ namespace boost { namespace text {
             `r`.
 
             \pre begin() <= old_substr.begin() && old_substr.end() <= end() */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::range R>
         // clang-format off
             requires
             std::convertible_to<std::ranges::range_reference_t<R>, value_type>
-#else
-        template<typename R>
-#endif
         basic_unencoded_rope &
         replace(const_iterator first, const_iterator last, R const & r)
         // clang-format on
@@ -263,13 +249,9 @@ namespace boost { namespace text {
             with `[first2, last2)`.
 
             \pre begin() <= old_substr.begin() && old_substr.end() <= end() */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::input_iterator I, std::sentinel_for<I> S>
         // clang-format off
             requires std::convertible_to<std::iter_reference_t<I>, value_type>
-#else
-        template<typename I, typename S>
-#endif
         basic_unencoded_rope & replace(
             const_iterator first1,
             const_iterator last1,
@@ -286,13 +268,11 @@ namespace boost { namespace text {
 
             \pre begin() <= old_substr.begin() && old_substr.end() <= end() */
         template<typename R>
-#if BOOST_TEXT_USE_CONCEPTS
             // clang-format off
         requires (std::ranges::range<R> &&
                   std::convertible_to<
                       std::ranges::range_reference_t<R>, value_type>) ||
             std::convertible_to<R, value_type const *>
-#endif
         auto replace(unencoded_rope_view const & old_substr, R && r)
             // clang-format on
             -> decltype(replace(const_iterator{}, const_iterator{}, r))
@@ -304,13 +284,9 @@ namespace boost { namespace text {
             `[first, last)`.
 
             \pre begin() <= old_substr.begin() && old_substr.end() <= end() */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::input_iterator I, std::sentinel_for<I> S>
         // clang-format off
             requires std::convertible_to<std::iter_reference_t<I>, value_type>
-#else
-        template<typename I, typename S>
-#endif
         auto replace(unencoded_rope_view const & old_substr, I first, S last)
             // clang-format on
             -> decltype(
@@ -323,13 +299,11 @@ namespace boost { namespace text {
 
             \pre begin() <= old_substr.begin() && old_substr.end() <= end() */
         template<typename R>
-#if BOOST_TEXT_USE_CONCEPTS
             // clang-format off
         requires (std::ranges::range<R> &&
                   std::convertible_to<
                       std::ranges::range_reference_t<R>, value_type>) ||
             std::convertible_to<R, value_type const *>
-#endif
         auto insert(const_iterator at, R && r)
             // clang-format on
             -> decltype(replace(at, at, std::forward<R>(r)), const_iterator{})
@@ -342,13 +316,9 @@ namespace boost { namespace text {
         /** Inserts `[first, last)` into `*this` at position `at`.
 
             \pre begin() <= old_substr.begin() && old_substr.end() <= end() */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::input_iterator I, std::sentinel_for<I> S>
         // clang-format off
             requires std::convertible_to<std::iter_reference_t<I>, value_type>
-#else
-        template<typename I, typename S>
-#endif
         auto insert(const_iterator at, I first, S last)
             // clang-format on
             -> decltype(replace(at, at, first, last), const_iterator{})
@@ -506,7 +476,6 @@ namespace boost { namespace text {
 #endif
     };
 
-#if BOOST_TEXT_USE_CONCEPTS
 
     /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
         `lhs = rhs` is well-formed. */
@@ -692,181 +661,6 @@ namespace boost { namespace text {
                    std::ranges::end(rhs)) >= 0;
     }
 
-#else
-
-    /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
-        `lhs = rhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator==(basic_unencoded_rope<Char, String> lhs, T const & rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(lhs = lhs, true)>
-    {
-        return algorithm::equal(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs));
-    }
-
-    /** Returns true iff `lhs` == `rhs`, where `rhs` is an object for which
-        `rhs = lhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator==(T const & lhs, basic_unencoded_rope<Char, String> rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(rhs = lhs, true)>
-    {
-        return algorithm::equal(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs));
-    }
-
-    /** Returns true iff `lhs` != `rhs`, where `rhs` is an object for which
-        `lhs = rhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator!=(basic_unencoded_rope<Char, String> lhs, T const & rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(lhs = rhs, true)>
-    {
-        return !(lhs == rhs);
-    }
-
-    /** Returns true iff `lhs` != `rhs`, where `rhs` is an object for which
-        `rhs = lhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator!=(T const & lhs, basic_unencoded_rope<Char, String> rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(rhs = lhs, true)>
-    {
-        return !(lhs == rhs);
-    }
-
-    /** Returns true iff `lhs` < `rhs`, where `rhs` is an object for which
-        `lhs = rhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator<(basic_unencoded_rope<Char, String> lhs, T const & rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(lhs = rhs, true)>
-    {
-        return boost::text::lexicographical_compare_three_way(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs)) < 0;
-    }
-
-    /** Returns true iff `lhs` < `rhs`, where `rhs` is an object for which
-        `rhs = lhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator<(T const & lhs, basic_unencoded_rope<Char, String> rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(rhs = lhs, true)>
-    {
-        return boost::text::lexicographical_compare_three_way(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs)) < 0;
-    }
-
-    /** Returns true iff `lhs` <= `rhs`, where `rhs` is an object for which
-        `lhs = rhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator<=(basic_unencoded_rope<Char, String> lhs, T const & rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(lhs = rhs, true)>
-    {
-        return boost::text::lexicographical_compare_three_way(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs)) <= 0;
-    }
-
-    /** Returns true iff `lhs` <= `rhs`, where `rhs` is an object for which
-        `rhs = lhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator<=(T const & lhs, basic_unencoded_rope<Char, String> rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(rhs = lhs, true)>
-    {
-        return boost::text::lexicographical_compare_three_way(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs)) <= 0;
-    }
-
-    /** Returns true iff `lhs` > `rhs`, where `rhs` is an object for which
-        `lhs = rhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator>(basic_unencoded_rope<Char, String> lhs, T const & rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(lhs = rhs, true)>
-    {
-        return boost::text::lexicographical_compare_three_way(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs)) > 0;
-    }
-
-    /** Returns true iff `lhs` > `rhs`, where `rhs` is an object for which
-        `rhs = lhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator>(T const & lhs, basic_unencoded_rope<Char, String> rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(rhs = lhs, true)>
-    {
-        return boost::text::lexicographical_compare_three_way(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs)) > 0;
-    }
-
-    /** Returns true iff `lhs` >= `rhs`, where `rhs` is an object for which
-        `lhs = rhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator>=(basic_unencoded_rope<Char, String> lhs, T const & rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(lhs = rhs, true)>
-    {
-        return boost::text::lexicographical_compare_three_way(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs)) >= 0;
-    }
-
-    /** Returns true iff `lhs` >= `rhs`, where `rhs` is an object for which
-        `rhs = lhs` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator>=(T const & lhs, basic_unencoded_rope<Char, String> rhs)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(rhs = lhs, true)>
-    {
-        return boost::text::lexicographical_compare_three_way(
-                   std::ranges::begin(lhs),
-                   std::ranges::end(lhs),
-                   std::ranges::begin(rhs),
-                   std::ranges::end(rhs)) >= 0;
-    }
-
-#endif
 
 }}
 
@@ -877,9 +671,7 @@ namespace boost { namespace text {
 namespace boost { namespace text {
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_unencoded_rope<Char, String>::basic_unencoded_rope(
         unencoded_rope_view rv)
     {
@@ -887,9 +679,7 @@ namespace boost { namespace text {
     }
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_unencoded_rope<Char, String> &
     basic_unencoded_rope<Char, String>::operator=(unencoded_rope_view rv)
     {
@@ -899,9 +689,7 @@ namespace boost { namespace text {
     }
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_unencoded_rope_view<Char, String>
     basic_unencoded_rope<Char, String>::operator()(
         std::ptrdiff_t lo, std::ptrdiff_t hi) const
@@ -917,9 +705,7 @@ namespace boost { namespace text {
     }
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_unencoded_rope<Char, String> &
     basic_unencoded_rope<Char, String>::erase(unencoded_rope_view rv)
     {
@@ -928,9 +714,7 @@ namespace boost { namespace text {
     }
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_unencoded_rope<Char, String> &
     basic_unencoded_rope<Char, String>::replace(
         const_iterator first, const_iterator last, unencoded_rope_view rv)
@@ -951,9 +735,7 @@ namespace boost { namespace text {
     }
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     template<typename R>
     basic_unencoded_rope<Char, String> &
     basic_unencoded_rope<Char, String>::replace_shim(
@@ -967,9 +749,7 @@ namespace boost { namespace text {
     }
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     template<typename I, typename S>
     basic_unencoded_rope<Char, String> &
     basic_unencoded_rope<Char, String>::replace_shim(
@@ -988,7 +768,6 @@ namespace boost { namespace text {
 
 namespace boost { namespace text {
 
-#if BOOST_TEXT_USE_CONCEPTS
 
     /** Creates a new `basic_unencoded_rope` object that is the concatenation
         of `t` and some object `x` for which `ur = x` is well-formed. */
@@ -1018,37 +797,9 @@ namespace boost { namespace text {
         return ur;
     }
 
-#else
-
-    /** Creates a new `basic_unencoded_rope` object that is the concatenation
-        of `t` and some object `x` for which `ur = x` is well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator+(basic_unencoded_rope<Char, String> ur, T const & x)
-        -> decltype(ur = x, basic_unencoded_rope<Char, String>{})
-    {
-        ur.insert(ur.end(), x);
-        return ur;
-    }
-
-    /** Creates a new `basic_unencoded_rope` object that is the concatenation
-        of `x` and `t`, where `x` is an object for which `ur = x` is
-        well-formed. */
-    template<typename Char, typename String, typename T>
-    auto operator+(T const & x, basic_unencoded_rope<Char, String> ur)
-        -> std::enable_if_t<
-            !std::is_same<T, basic_unencoded_rope<Char, String>>::value,
-            decltype(ur = x, basic_unencoded_rope<Char, String>{})>
-    {
-        ur.insert(ur.begin(), x);
-        return ur;
-    }
-
-#endif
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     basic_unencoded_rope_view<Char, String>::basic_unencoded_rope_view(
         basic_unencoded_rope<Char, String> const & r,
         size_type lo,

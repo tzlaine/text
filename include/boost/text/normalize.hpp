@@ -265,7 +265,6 @@ namespace boost { namespace text {
     }
 }}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace boost { namespace text {
     BOOST_TEXT_NAMESPACE_V2
@@ -647,11 +646,7 @@ namespace boost { namespace text {
                 {
                     using T = std::remove_cvref_t<R>;
                     if constexpr (detail::is_empty_view<T>) {
-#if BOOST_TEXT_USE_CONCEPTS
                         return std::ranges::empty_view<T>{};
-#else
-                        return 42; // Never gonna happen.
-#endif
                     } else if constexpr (is_normalize_view<T>) {
                         if constexpr (N == T::normalization_form) {
                             return std::forward<R>(r);
@@ -702,6 +697,5 @@ namespace std::ranges {
 #endif
 }
 
-#endif
 
 #endif

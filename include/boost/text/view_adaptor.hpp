@@ -135,32 +135,15 @@ namespace boost { namespace text {
         `std::ranges::range_adaptor_closure`.  `range_adaptor_closure` may be
         a struct template or may be an alias, as required to maintain
         compatability with the standard library's view adaptors. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<typename D>
     requires std::is_class_v<D> && std::same_as<D, std::remove_cv_t<D>>
-#else
-    template<
-        typename D,
-        typename Enable = std::enable_if_t<
-            std::is_class<D>::value &&
-            std::is_same<D, std::remove_cv_t<D>>::value>>
-#endif
     struct range_adaptor_closure;
 
     namespace detail {
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename T>
         concept range_adaptor_closure_ = std::derived_from<
             std::remove_cvref_t<T>,
             range_adaptor_closure<std::remove_cvref_t<T>>>;
-#else
-        template<typename T>
-        using range_adaptor_closure_tag_expr = typename range_adaptor_closure<
-            T>::inheritance_tag_with_an_unlikely_name_;
-        template<typename T>
-        constexpr bool range_adaptor_closure_ =
-            is_detected_v<range_adaptor_closure_tag_expr, remove_cv_ref_t<T>>;
-#endif
     }
 
 #endif
@@ -182,36 +165,19 @@ namespace boost { namespace text {
 
 #else
 
-#if BOOST_TEXT_USE_CONCEPTS
     template<typename D>
     requires std::is_class_v<D> && std::same_as<D, std::remove_cv_t<D>>
-#else
-    template<typename D, typename>
-#endif
     struct range_adaptor_closure
     {
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename T>
         requires std::invocable<D, T>
-#else
-        template<
-            typename T,
-            typename Enable = std::enable_if_t<detail::is_invocable_v<D, T>>>
-#endif
         [[nodiscard]] friend constexpr decltype(auto) operator|(T && t, D && d)
         {
             return std::move(d)((T &&) t);
         }
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename T>
         requires std::invocable<D const &, T>
-#else
-        template<
-            typename T,
-            typename Enable =
-                std::enable_if_t<detail::is_invocable_v<D const &, T>>>
-#endif
         [[nodiscard]] friend constexpr decltype(auto)
         operator|(T && t, D const & d)
         {
@@ -232,15 +198,8 @@ namespace boost { namespace text {
     {
         constexpr closure(F f) : f_(f) {}
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename T>
         requires std::invocable<F const &, T>
-#else
-        template<
-            typename T,
-            typename Enable =
-                std::enable_if_t<detail::is_invocable_v<F const &, T>>>
-#endif
         constexpr decltype(auto) operator()(T && t) const
         {
             return f_((T &&) t);
@@ -251,28 +210,6 @@ namespace boost { namespace text {
     };
 
     namespace detail {
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<typename F, bool Invocable, typename... Args>
-        struct adaptor_impl
-        {
-            static constexpr decltype(auto) call(F const & f, Args &&... args)
-            {
-                return f((Args &&) args...);
-            }
-        };
-
-        template<typename F, typename... Args>
-        struct adaptor_impl<F, false, Args...>
-        {
-            static constexpr auto call(F const & f, Args &&... args)
-            {
-                using closure_func = std::decay_t<decltype(text::bind_back(
-                    f, (Args &&) args...))>;
-                return closure<closure_func>(
-                    text::bind_back(f, (Args &&) args...));
-            }
-        };
-#endif
     }
 
     /** Adapts an invocable `f` as a view adaptor.  Calling
@@ -289,19 +226,12 @@ namespace boost { namespace text {
         constexpr auto operator()(Args &&... args) const
         // clang-format on
         {
-#if BOOST_TEXT_USE_CONCEPTS
             if constexpr (std::is_invocable_v<F const &, Args...>) {
                 return f((Args &&) args...);
             } else {
                 return closure(
                     text::bind_back(f_, (Args &&) args...));
             }
-#else
-            return detail::adaptor_impl<
-                F const &,
-                detail::is_invocable_v<F const &, Args...>,
-                Args...>::call(f_, (Args &&) args...);
-#endif
         }
 
     private:

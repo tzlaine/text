@@ -219,7 +219,6 @@ namespace boost { namespace text {
     };
 }}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 #include <ranges>
 
@@ -254,6 +253,5 @@ namespace std::ranges {
         true;
 }
 
-#endif
 
 #endif

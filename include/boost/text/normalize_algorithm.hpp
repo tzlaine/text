@@ -240,7 +240,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 
 }}}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
@@ -314,7 +313,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
 }}}
 
-#endif
 
 #include <boost/text/normalize_string.hpp>
 
@@ -735,7 +733,6 @@ namespace boost { namespace text { namespace detail {
 
 }}}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<typename Iter>
@@ -752,6 +749,5 @@ namespace std::ranges {
             true;
 }
 
-#endif
 
 #endif

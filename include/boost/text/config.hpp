@@ -26,34 +26,6 @@
 #    define BOOST_TEXT_STRING_INSERT_MAX 4096
 #endif
 
-#define BOOST_TEXT_USE_CONCEPTS 1
-#define BOOST_TEXT_USE_COROUTINES 1
-#define BOOST_TEXT_USE_STD_FILESYSTEM 1
-#if 0
-// The contents of <ranges> in libstdc++ is incomplete (e.g. no owning_view)
-// before GCC 12.
-#if defined(__cpp_lib_concepts) && !defined(BOOST_TEXT_DISABLE_CONCEPTS) &&    \
-    (!defined(__GNUC__) || 12 <= __GNUC__)
-#    define BOOST_TEXT_USE_CONCEPTS 1
-#else
-#    define BOOST_TEXT_USE_CONCEPTS 0
-#    define BOOST_STL_INTERFACES_DISABLE_CONCEPTS
-#endif
-
-#if 202002L <= __cplusplus && defined(__cpp_lib_coroutine) &&                  \
-    !defined(BOOST_TEXT_DISABLE_COROUTINES)
-#    define BOOST_TEXT_USE_COROUTINES 1
-#else
-#    define BOOST_TEXT_USE_COROUTINES 0
-#endif
-
-#if defined(__cpp_lib_filesystem) && !defined(BOOST_TEXT_DISABLE_STD_FILESYSTEM)
-#    define BOOST_TEXT_USE_STD_FILESYSTEM 1
-#else
-#    define BOOST_TEXT_USE_STD_FILESYSTEM 0
-#endif
-#endif
-
 // GCC 12 claims to support 201907L <= __cpp_deduction_guides, but does not.
 #if defined(__cpp_deduction_guides) && 201907L <= __cpp_deduction_guides &&    \
     (!defined(__GNUC__) || 13 <= __GNUC__)
@@ -86,13 +58,8 @@ namespace boost { namespace text {
 // Note that this only applies to code for which a v2 namespace alternative
 // exists.  Some instances of the v1 namespace may still be inline, if there
 // is no v2 version of its contents.
-#if BOOST_TEXT_USE_CONCEPTS
 #    define BOOST_TEXT_NAMESPACE_V1 namespace v1
 #    define BOOST_TEXT_NAMESPACE_V2 inline namespace v2
-#else
-#    define BOOST_TEXT_NAMESPACE_V1 inline namespace v1
-#    define BOOST_TEXT_NAMESPACE_V2 namespace v2
-#endif
 
 // Implements separate compilation features as described in
 // http://www.boost.org/more/separate_compilation.html

@@ -9,22 +9,13 @@
 #include <boost/text/collation_table.hpp>
 #include <boost/text/detail/serialization.hpp>
 
-#if BOOST_TEXT_USE_STD_FILESYSTEM
 #include <fstream>
-#else
-#include <boost/filesystem/fstream.hpp>
-#endif
 
 
 namespace boost { namespace text {
 
-#if BOOST_TEXT_USE_STD_FILESYSTEM
     using fs_ifstream = std::ifstream;
     using fs_ofstream = std::ofstream;
-#else
-    using fs_ifstream = fs::ifstream;
-    using fs_ofstream = fs::ofstream;
-#endif
 
     struct collation_table;
 

@@ -27,22 +27,14 @@
 #include <iostream>
 #endif
 
-#if BOOST_TEXT_USE_STD_FILESYSTEM
 #include <filesystem>
-#else
-#include <boost/filesystem.hpp>
-#endif
 
 #endif
 
 
 namespace boost { namespace text {
 
-#if BOOST_TEXT_USE_STD_FILESYSTEM
     namespace fs = std::filesystem;
-#else
-    namespace fs = boost::filesystem;
-#endif
 
     namespace detail {
 
@@ -416,11 +408,7 @@ namespace boost { namespace text {
         {}
 
         /** Compares code point ranges `R1` and `R2`. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_point_range R1, code_point_range R2>
-#else
-        template<typename R1, typename R2>
-#endif
         bool operator()(R1 const & r1, R2 const & r2) const;
 
     private:
@@ -1439,11 +1427,7 @@ namespace boost { namespace text {
             size_out);
     }
 
-#if BOOST_TEXT_USE_CONCEPTS
     template<code_point_range R1, code_point_range R2>
-#else
-    template<typename R1, typename R2>
-#endif
     bool collation_compare::operator()(R1 const & r1, R2 const & r2) const
     {
         return collate(

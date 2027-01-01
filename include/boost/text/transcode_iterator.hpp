@@ -114,7 +114,6 @@ namespace boost { namespace text {
         template<typename I>
         auto bidirectional_at_most()
         {
-#if BOOST_TEXT_USE_CONCEPTS
             if constexpr (std::bidirectional_iterator<I>) {
                 return std::bidirectional_iterator_tag{};
             } else if constexpr (std::forward_iterator<I>) {
@@ -122,17 +121,6 @@ namespace boost { namespace text {
             } else if constexpr (std::input_iterator<I>) {
                 return std::input_iterator_tag{};
             }
-#else
-            using category =
-                typename std::iterator_traits<I>::iterator_category;
-            if constexpr (std::is_base_of_v<
-                              std::bidirectional_iterator_tag,
-                              category>) {
-                return std::bidirectional_iterator_tag{};
-            } else {
-                return category{};
-            }
-#endif
         }
 
         template<typename I>
@@ -577,11 +565,7 @@ namespace boost { namespace text {
         {
             using value_type = void;
             using difference_type =
-#if BOOST_TEXT_USE_CONCEPTS
                 std::ptrdiff_t;
-#else
-                void;
-#endif
             using pointer = void;
             using reference = void;
             using iterator_category = std::output_iterator_tag;
@@ -777,7 +761,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 
 }}}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
@@ -919,7 +902,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
 }}}
 
-#endif
 
 namespace boost { namespace text {
 
@@ -949,45 +931,23 @@ namespace boost { namespace text {
         4-byte integral value, iff the pointer is null. */
     struct null_sentinel_t
     {
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::input_iterator I>
             requires std::default_initializable<std::iter_value_t<I>> &&
                      std::equality_comparable_with<std::iter_reference_t<I>, std::iter_value_t<I>>
-#else
-        template<typename I>
-#endif
         friend constexpr auto operator==(I it, null_sentinel_t)
         {
             return *it == detail::iter_value_t<I>{};
         }
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<typename I>
-        friend constexpr auto operator!=(I it, null_sentinel_t)
-        {
-            return *it != detail::iter_value_t<I>{};
-        }
-#endif
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::input_iterator I>
             requires std::default_initializable<std::iter_value_t<I>> &&
                      std::equality_comparable_with<
                          std::iter_reference_t<I>,
                          std::iter_value_t<I>>
-#else
-        template<typename I>
-#endif
         friend constexpr auto operator==(null_sentinel_t ns, I it)
         {
             return it == ns;
         }
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<typename I>
-        friend constexpr auto operator!=(null_sentinel_t, I it)
-        {
-            return *it != detail::iter_value_t<I>{};
-        }
-#endif
     };
 
 #if defined(__cpp_inline_variables)
@@ -999,11 +959,7 @@ namespace boost { namespace text {
 #endif
 
     /** An out iterator that converts UTF-32 to UTF-8. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<std::output_iterator<char8_t> Iter>
-#else
-    template<typename Iter>
-#endif
     struct utf_32_to_8_out_iterator
         : detail::trans_ins_iter<utf_32_to_8_out_iterator<Iter>, Iter>
     {
@@ -1128,11 +1084,7 @@ namespace boost { namespace text {
     }
 
     /** An out iterator that converts UTF-8 to UTF-32. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<std::output_iterator<char32_t> Iter>
-#else
-    template<typename Iter>
-#endif
     struct utf_8_to_32_out_iterator
         : detail::trans_ins_iter<utf_8_to_32_out_iterator<Iter>, Iter>
     {
@@ -1250,11 +1202,7 @@ namespace boost { namespace text {
 
 
     /** An out iterator that converts UTF-8 to UTF-16. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<std::output_iterator<char16_t> Iter>
-#else
-    template<typename Iter>
-#endif
     struct utf_32_to_16_out_iterator
         : detail::trans_ins_iter<utf_32_to_16_out_iterator<Iter>, Iter>
     {
@@ -1378,11 +1326,7 @@ namespace boost { namespace text {
     }
 
     /** An out iterator that converts UTF-16 to UTF-32. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<std::output_iterator<char32_t> Iter>
-#else
-    template<typename Iter>
-#endif
     struct utf_16_to_32_out_iterator
         : detail::trans_ins_iter<utf_16_to_32_out_iterator<Iter>, Iter>
     {
@@ -1524,11 +1468,7 @@ namespace boost { namespace text {
     }
 
     /** An out iterator that converts UTF-16 to UTF-8. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<std::output_iterator<char8_t> Iter>
-#else
-    template<typename Iter>
-#endif
     struct utf_16_to_8_out_iterator
         : detail::trans_ins_iter<utf_16_to_8_out_iterator<Iter>, Iter>
     {
@@ -1675,11 +1615,7 @@ namespace boost { namespace text {
     }
 
     /** An out iterator that converts UTF-8 to UTF-16. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<std::output_iterator<char16_t> Iter>
-#else
-    template<typename Iter>
-#endif
     struct utf_8_to_16_out_iterator
         : detail::trans_ins_iter<utf_8_to_16_out_iterator<Iter>, Iter>
     {
@@ -2315,7 +2251,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 
 }}}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
@@ -2519,7 +2454,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
 }}}
 
-#endif
 
 namespace boost { namespace text {
     namespace detail {
@@ -2537,13 +2471,7 @@ namespace boost { namespace text {
 
         template<typename I>
         constexpr bool is_bidi =
-#if BOOST_TEXT_USE_CONCEPTS
             std::bidirectional_iterator<I>
-#else
-            std::is_base_of_v<
-                std::bidirectional_iterator_tag,
-                typename std::iterator_traits<I>::iterator_category>
-#endif
             ;
 
         template<typename I, bool SupportReverse = is_bidi<I>>
@@ -2554,14 +2482,8 @@ namespace boost { namespace text {
             constexpr first_and_curr(const first_and_curr & other) = default;
             template<
                 class I2
-#if !BOOST_TEXT_USE_CONCEPTS
-                ,
-                typename Enable = std::enable_if_t<std::is_convertible_v<I2, I>>
-#endif
                 >
-#if BOOST_TEXT_USE_CONCEPTS // TODO
                 requires std::convertible_to<I2, I>
-#endif
             constexpr first_and_curr(const first_and_curr<I2> & other) :
                 curr{other.curr}
             {}
@@ -2577,14 +2499,8 @@ namespace boost { namespace text {
             constexpr first_and_curr(const first_and_curr & other) = default;
             template<
                 class I2
-#if !BOOST_TEXT_USE_CONCEPTS
-                ,
-                typename Enable = std::enable_if_t<std::is_convertible_v<I2, I>>
-#endif
                 >
-#if BOOST_TEXT_USE_CONCEPTS
                 requires std::convertible_to<I2, I>
-#endif
             constexpr first_and_curr(const first_and_curr<I2> & other) :
                 first{other.first}, curr{other.curr}
             {}
@@ -2594,7 +2510,6 @@ namespace boost { namespace text {
         };
     }
 
-#if BOOST_TEXT_USE_CONCEPTS
     template<
         format FromFormat,
         format ToFormat,
@@ -2602,14 +2517,6 @@ namespace boost { namespace text {
         std::sentinel_for<I> S,
         transcoding_error_handler ErrorHandler>
         requires std::convertible_to<std::iter_value_t<I>, detail::format_to_type_t<FromFormat>>
-#else
-    template<
-        format FromFormat,
-        format ToFormat,
-        typename I,
-        typename S,
-        typename ErrorHandler>
-#endif
     class utf_iterator
         : public stl_interfaces::iterator_interface<
               detail::bidirectional_at_most_t<I>,
@@ -2623,25 +2530,9 @@ namespace boost { namespace text {
             ToFormat == format::utf8 || ToFormat == format::utf16 ||
             ToFormat == format::utf32);
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<typename T>
-        constexpr static bool is_bidirectional = std::is_base_of_v<
-            std::bidirectional_iterator_tag,
-            detail::bidirectional_at_most_t<T>>;
-        template<typename T>
-        constexpr static bool is_forward = std::is_base_of_v<
-            std::forward_iterator_tag,
-            detail::bidirectional_at_most_t<T>>;
-        template<typename T>
-        constexpr static bool is_input = !is_bidirectional<T> && !is_forward<T>;
-#endif
 
         static_assert(
-#if BOOST_TEXT_USE_CONCEPTS
             std::forward_iterator<I>
-#else
-            is_forward<I>
-#endif
             || noexcept(ErrorHandler{}("")));
 
     public:
@@ -2649,29 +2540,15 @@ namespace boost { namespace text {
 
         constexpr utf_iterator() = default;
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename J = I,
-            typename Enable = std::enable_if_t<is_bidirectional<J>>>
-#endif
         constexpr utf_iterator(I first, I it, S last)
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::bidirectional_iterator<I>
-#endif
             : first_and_curr_{first, it}, last_(last)
         {
             if (curr() != last_)
                 read();
         }
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename J = I,
-            typename Enable = std::enable_if_t<is_bidirectional<J>>>
-#endif
         constexpr utf_iterator(I it, S last)
-#if BOOST_TEXT_USE_CONCEPTS
             requires(!std::bidirectional_iterator<I>)
-#endif
             :
             first_and_curr_{it}, last_(last)
         {
@@ -2682,15 +2559,8 @@ namespace boost { namespace text {
         template<
             class I2,
             class S2
-#if !BOOST_TEXT_USE_CONCEPTS
-            ,
-            typename Enable = std::enable_if_t<
-                std::is_convertible_v<I2, I> && std::is_convertible_v<S2, S>>
-#endif
             >
-#if BOOST_TEXT_USE_CONCEPTS
         requires std::convertible_to<I2, I> && std::convertible_to<S2, S>
-#endif
         constexpr utf_iterator(
             utf_iterator<FromFormat, ToFormat, I2, S2, ErrorHandler> const &
                 other) :
@@ -2701,29 +2571,15 @@ namespace boost { namespace text {
             last_(other.last_)
         {}
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename J = I,
-            typename Enable = std::enable_if_t<is_bidirectional<J>>>
-#endif
         constexpr I begin() const
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::bidirectional_iterator<I>
-#endif
         {
             return first();
         }
         constexpr S end() const { return last_; }
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename J = I,
-            typename Enable = std::enable_if_t<is_forward<J>>>
-#endif
         constexpr I base() const
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::forward_iterator<I>
-#endif
         {
             return curr();
         }
@@ -2739,11 +2595,7 @@ namespace boost { namespace text {
             BOOST_ASSERT(buf_index_ != buf_last_ || curr() != last_);
             if (buf_index_ + 1 == buf_last_ && curr() != last_) {
                 if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
                     std::forward_iterator<I>
-#else
-                    is_forward<I>
-#endif
                 ) {
                     std::advance(curr(), to_increment_);
                 }
@@ -2757,15 +2609,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename J = I,
-            typename Enable = std::enable_if_t<is_bidirectional<J>>>
-#endif
         constexpr utf_iterator & operator--()
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::bidirectional_iterator<I>
-#endif
         {
             BOOST_ASSERT(buf_index_ || curr() != first());
             if (!buf_index_ && curr() != first())
@@ -2776,22 +2621,12 @@ namespace boost { namespace text {
         }
 
         friend constexpr bool operator==(
-#if BOOST_TEXT_USE_CONCEPTS
             utf_iterator
-#else
-            std::enable_if_t<is_forward<I>, utf_iterator>
-#endif
             lhs, utf_iterator rhs)
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::forward_iterator<I> || requires(I i) { i == i; }
-#endif
         {
             if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
                 std::forward_iterator<I>
-#else
-                is_forward<I>
-#endif
             ) {
                 return lhs.curr() == rhs.curr() && lhs.buf_index_ == rhs.buf_index_;
             } else {
@@ -2808,20 +2643,11 @@ namespace boost { namespace text {
             }
         }
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        friend constexpr bool operator!=(
-            std::enable_if_t<is_forward<I>, utf_iterator> lhs, utf_iterator rhs)
-        { return !(lhs == rhs); }
-#endif
 
         friend constexpr bool operator==(utf_iterator lhs, S rhs)
         {
             if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
                 std::forward_iterator<I>
-#else
-                is_forward<I>
-#endif
             ) {
                 return lhs.curr() == rhs;
             } else {
@@ -2829,10 +2655,6 @@ namespace boost { namespace text {
             }
         }
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        friend constexpr bool operator!=(utf_iterator lhs, S rhs)
-        { return !(lhs == rhs); }
-#endif
 
         // exposition only
         using base_type = stl_interfaces::iterator_interface<
@@ -3072,15 +2894,8 @@ namespace boost { namespace text {
             }
         }
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename J = I,
-            typename Enable = std::enable_if_t<is_bidirectional<J>>>
-#endif
         constexpr char32_t decode_code_point_reverse()
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::bidirectional_iterator<I>
-#endif
         {
             if constexpr (FromFormat == format::utf8) {
                 curr() = detail::decrement(first(), curr());
@@ -3156,11 +2971,7 @@ namespace boost { namespace text {
         {
             I initial;
             if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
                 std::forward_iterator<I>
-#else
-                is_forward<I>
-#endif
             ) {
                 initial = curr();
             }
@@ -3171,27 +2982,19 @@ namespace boost { namespace text {
                 buf_last_ = it - buf_.begin();
             } else {
                 auto buf = buf_;
-#if BOOST_TEXT_USE_CONCEPTS
                 try {
-#endif
                     char32_t cp = decode_code_point();
                     auto it = encode_code_point(cp, buf_.begin());
                     buf_index_ = 0;
                     buf_last_ = it - buf_.begin();
-#if BOOST_TEXT_USE_CONCEPTS
                 } catch (...) {
                     buf_ = buf;
                     curr() = initial;
                     throw;
                 }
-#endif
             }
             if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
                 std::forward_iterator<I>
-#else
-                is_forward<I>
-#endif
             ) {
                 curr() = initial;
             }
@@ -3208,33 +3011,22 @@ namespace boost { namespace text {
                 to_increment_ = std::distance(curr(), initial);
             } else {
                 auto buf = buf_;
-#if BOOST_TEXT_USE_CONCEPTS
                 try {
-#endif
                     char32_t cp = decode_code_point_reverse();
                     auto it = encode_code_point(cp, buf_.begin());
                     buf_last_ = it - buf_.begin();
                     buf_index_ = buf_last_ - 1;
                     to_increment_ = std::distance(curr(), initial);
-#if BOOST_TEXT_USE_CONCEPTS
                 } catch (...) {
                     buf_ = buf;
                     curr() = initial;
                     throw;
                 }
-#endif
             }
         }
 
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename J = I,
-            typename Enable = std::enable_if_t<is_bidirectional<J>>>
-#endif
         constexpr I first() const
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::bidirectional_iterator<I>
-#endif
         {
             return first_and_curr_.first;
         }
@@ -3251,7 +3043,6 @@ namespace boost { namespace text {
 
         [[no_unique_address]] S last_;
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<
             format FromFormat2,
             format ToFormat2,
@@ -3259,14 +3050,6 @@ namespace boost { namespace text {
             std::sentinel_for<I2> S2,
             transcoding_error_handler ErrorHandler2>
         requires std::convertible_to<std::iter_value_t<I2>, detail::format_to_type_t<FromFormat2>>
-#else
-        template<
-            format FromFormat2,
-            format ToFormat2,
-            typename I2,
-            typename S2,
-            typename ErrorHandler2>
-#endif
         friend class utf_iterator;
     };
 
@@ -3289,7 +3072,6 @@ namespace boost { namespace text { namespace detail {
     // These are here because so many downstream views that use
     // utf_iterator use them.
 
-#if BOOST_TEXT_USE_CONCEPTS
 
     template<typename V>
     constexpr bool common_range_v = std::ranges::common_range<V>;
@@ -3303,45 +3085,6 @@ namespace boost { namespace text { namespace detail {
     template<typename V>
     constexpr bool utf32_range_v = utf32_range<V>;
 
-#else
-
-    template<typename T>
-    using range_expr =
-        decltype(std::ranges::begin(std::declval<T &>()) == std::ranges::end(std::declval<T &>()));
-    template<typename T>
-    constexpr bool is_range_v = is_detected_v<range_expr, T>;
-
-    template<typename V>
-    constexpr bool common_range_v =
-        is_range_v<V> && std::is_same_v<iterator_t<V>, sentinel_t<V>>;
-    template<typename V>
-    constexpr bool input_range_v = is_range_v<V> && std::is_base_of_v<
-        std::input_iterator_tag,
-        typename std::iterator_traits<iterator_t<V>>::iterator_category>;
-    template<typename V>
-    constexpr bool forward_range_v = is_range_v<V> && std::is_base_of_v<
-        std::forward_iterator_tag,
-        typename std::iterator_traits<iterator_t<V>>::iterator_category>;
-    template<typename V>
-    constexpr bool bidirectional_range_v = is_range_v<V> && std::is_base_of_v<
-        std::bidirectional_iterator_tag,
-        typename std::iterator_traits<iterator_t<V>>::iterator_category>;
-    template<typename T>
-    constexpr bool default_initializable_v = std::is_default_constructible_v<T>;
-
-    template<typename V>
-    constexpr bool utf_range_v = is_range_v<V> && code_unit_v<range_value_t<V>>;
-
-    template<typename V>
-    constexpr bool
-        utf32_range_v = is_range_v<V> &&
-                        (
-#if !defined(_MSC_VER)
-                            std::is_same_v<range_value_t<V>, wchar_t> ||
-#endif
-                            std::is_same_v<range_value_t<V>, char32_t>);
-
-#endif
 
     template<typename I>
     constexpr bool random_access_iterator_v = std::is_base_of_v<
@@ -3363,17 +3106,9 @@ namespace boost { namespace text { namespace detail {
         bool StoreLast = !is_utf_iter<iterator_t<V>>>
     struct first_last_storage
     {
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename Enable = std::enable_if_t<
-                default_initializable_v<iterator_t<V>> &&
-                default_initializable_v<sentinel_t<V>>>>
-#endif
         constexpr first_last_storage()
-#if BOOST_TEXT_USE_CONCEPTS
             requires default_initializable_v<iterator_t<V>> &&
             default_initializable_v<sentinel_t<V>>
-#endif
         {}
         constexpr first_last_storage(V & base) :
             first_{std::ranges::begin(base)}, last_{std::ranges::end(base)}
@@ -3395,26 +3130,15 @@ namespace boost { namespace text { namespace detail {
     template<class V>
     struct first_last_storage<V, true, false>
     {
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename Enable =
-                std::enable_if_t<default_initializable_v<iterator_t<V>>>>
-#endif
         constexpr first_last_storage()
-#if BOOST_TEXT_USE_CONCEPTS
             requires default_initializable_v<iterator_t<V>>
-#endif
         {}
         constexpr first_last_storage(V & base) : first_{std::ranges::begin(base)} {}
 
         constexpr auto begin(iterator_t<V> & it) const { return first_; }
         constexpr auto end(iterator_t<V> & it) const {
             if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
                 requires { iterator_t<V>(it.begin(), it.end(), it.end()); }
-#else
-                is_detected_v<trinary_iter_ctor, iterator_t<V>>
-#endif
             ) {
                 return iterator_t<V>(it.begin(), it.end(), it.end());
             } else {
@@ -3428,15 +3152,8 @@ namespace boost { namespace text { namespace detail {
     template<class V>
     struct first_last_storage<V, false, true>
     {
-#if !BOOST_TEXT_USE_CONCEPTS
-        template<
-            typename Enable =
-                std::enable_if_t<default_initializable_v<sentinel_t<V>>>>
-#endif
         constexpr first_last_storage()
-#if BOOST_TEXT_USE_CONCEPTS
             requires default_initializable_v<sentinel_t<V>>
-#endif
         {}
         constexpr first_last_storage(V & base) : last_{std::ranges::end(base)} {}
 
@@ -3467,11 +3184,7 @@ namespace boost { namespace text { namespace detail {
         }
         constexpr auto end(iterator_t<V> & it) const {
             if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
                 requires { iterator_t<V>(it.begin(), it.end(), it.end()); }
-#else
-                is_detected_v<trinary_iter_ctor, iterator_t<V>>
-#endif
             ) {
                 return iterator_t<V>(it.begin(), it.end(), it.end());
             } else {
@@ -3498,10 +3211,8 @@ namespace boost { namespace text { namespace detail {
 
     template<class T>
     constexpr bool is_empty_view = false;
-#if BOOST_TEXT_USE_CONCEPTS
     template<class T>
     constexpr bool is_empty_view<std::ranges::empty_view<T>> = true;
-#endif
 
 }}}
 

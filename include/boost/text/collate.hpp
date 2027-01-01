@@ -1287,7 +1287,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 
 }}}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
@@ -1463,7 +1462,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
 }}}
 
-#endif
 
 #include <boost/text/collation_table.hpp>
 

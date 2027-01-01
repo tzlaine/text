@@ -29,58 +29,36 @@ namespace boost { namespace text { namespace detail {
             box<I, T>{std::move(x)}...
         {}
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::input_range R>
         requires std::ranges::viewable_range<R> &&
             std::invocable<Func, R, T &...> &&
             std::ranges::view<std::invoke_result_t<Func, R, T &...>>
         constexpr auto operator()(R && r) &
-#else
-        template<typename R>
-        constexpr auto operator()(R && r) & -> decltype(
-            Func{}((R &&) r, std::declval<box<I, T> &>().value_...))
-#endif
         {
             return Func{}((R &&) r, static_cast<box<I, T> &>(*this).value_...);
         }
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::input_range R>
         requires std::ranges::viewable_range<R> &&
             std::invocable<Func, R, T const &...> &&
             std::ranges::view<std::invoke_result_t<Func, R, T const &...>>
         constexpr auto operator()(R && r) const &
-#else
-        template<typename R>
-        constexpr auto operator()(R && r) const & -> decltype(
-            Func{}((R &&) r, std::declval<box<I, T> const &>().value_...))
-#endif
         {
             return Func{}(
                 (R &&) r, static_cast<box<I, T> const &>(*this).value_...);
         }
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::input_range R>
         requires std::ranges::viewable_range<R> &&
             std::invocable<Func, R, T...> &&
             std::ranges::view<std::invoke_result_t<Func, R, T...>>
         constexpr auto operator()(R && r) &&
-#else
-        template<typename R>
-        constexpr auto operator()(R && r) && -> decltype(
-            Func{}((R &&) r, std::declval<box<I, T> &&>().value_...))
-#endif
         {
             return Func{}((R &&) r, static_cast<box<I, T> &&>(*this).value_...);
         }
     };
 
-#if BOOST_TEXT_USE_CONCEPTS
     template<std::semiregular Func, std::copy_constructible... T>
-#else
-    template<typename Func, typename... T>
-#endif
     struct view_closure
         : pipeable<view_closure<Func, T...>>,
           view_closure_impl<std::index_sequence_for<T...>, Func, T...>

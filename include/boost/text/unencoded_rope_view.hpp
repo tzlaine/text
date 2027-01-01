@@ -18,10 +18,8 @@
 namespace boost { namespace text {
 
     template<typename Char, typename String>
-#if BOOST_TEXT_USE_CONCEPTS
     // clang-format off
         requires std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     struct basic_unencoded_rope_view
         // clang-format on
         : stl_interfaces::view_interface<
@@ -113,17 +111,11 @@ namespace boost { namespace text {
 
         /** Constructs a `basic_unencoded_rope_view` from a range of
             `value_type`. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::contiguous_range R>
         // clang-format off
             requires std::is_same_v<std::ranges::range_value_t<R>, value_type>
         explicit basic_unencoded_rope_view(R const & r) :
         // clang-format on
-#else
-        template<typename R>
-        explicit basic_unencoded_rope_view(
-            R const & r, detail::contig_rng_alg_ret_t<int *, R> = 0) :
-#endif
             ref_(rope_ref())
         {
             if (std::ranges::begin(r) == std::ranges::end(r)) {
@@ -258,17 +250,11 @@ namespace boost { namespace text {
         }
 
         /** Assignment from a contiguous range of `value_type` elements. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::contiguous_range R>
         // clang-format off
             requires std::is_same_v<std::ranges::range_value_t<R>, value_type>
         basic_unencoded_rope_view & operator=(R const & r)
         // clang-format on
-#else
-        template<typename R>
-        auto operator=(R const & r)
-            -> detail::contig_rng_alg_ret_t<basic_unencoded_rope_view &, R>
-#endif
         {
             return *this = basic_unencoded_rope_view(r);
         }
@@ -410,7 +396,6 @@ namespace std {
 
 #endif
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<typename Char, typename String>
@@ -418,6 +403,5 @@ namespace std::ranges {
         boost::text::basic_unencoded_rope_view<Char, String>> = true;
 }
 
-#endif
 
 #endif

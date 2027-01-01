@@ -22,7 +22,6 @@ namespace boost { namespace text {
 
 }}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 #include <ranges>
 
@@ -42,6 +41,5 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
 }}}
 
-#endif
 
 #endif

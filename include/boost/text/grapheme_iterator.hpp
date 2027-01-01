@@ -23,11 +23,7 @@ namespace boost { namespace text {
     // TODO: forward and input friendliness
     /** A bidirectional filtering iterator that iterates over the extended
         grapheme clusters in a sequence of code points. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<code_point_iter I, std::sentinel_for<I> S = I>
-#else
-    template<typename I, typename S = I>
-#endif
     class grapheme_iterator : public stl_interfaces::iterator_interface<
                                   decltype(detail::bidirectional_at_most<I>()),
                                   grapheme_ref<I>,
@@ -47,9 +43,7 @@ namespace boost { namespace text {
         {}
 
         template<class I2, class S2>
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::convertible_to<I2, I> && std::convertible_to<S2, S>
-#endif
         constexpr grapheme_iterator(grapheme_iterator<I2, S2> const & other) :
             first_(other.first_),
             grapheme_first_(other.grapheme_first_),
@@ -58,9 +52,7 @@ namespace boost { namespace text {
         {}
 
         constexpr I begin() const
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::bidirectional_iterator<I>
-#endif
         { return seq_begin(); }
         constexpr S end() const { return seq_end(); }
 
@@ -98,15 +90,9 @@ namespace boost { namespace text {
         }
 
         friend constexpr
-#if BOOST_TEXT_USE_CONCEPTS
         bool
-#else
-        std::enable_if_t<!std::is_same_v<I, S>, bool>
-#endif
         operator==(grapheme_iterator lhs, S rhs)
-#if BOOST_TEXT_USE_CONCEPTS
             requires(!std::same_as<I, S>)
-#endif
         {
             return lhs.base() == rhs;
         }
@@ -129,11 +115,7 @@ namespace boost { namespace text {
         static auto make_iter(I1 first, I2 it, S2 last)
         {
             if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
                 requires { ResultType(first, it, last); }
-#else
-                is_detected_v<make_iter_trinary_expr, ResultType, I1, I2, S2>
-#endif
                 ) {
                 return ResultType{first, it, last};
             } else {
@@ -163,11 +145,7 @@ namespace boost { namespace text {
         cu_iterator grapheme_last_;
         [[no_unique_address]] cu_sentinel last_;
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_point_iter I2, std::sentinel_for<I2> S2>
-#else
-        template<typename I2, typename S2>
-#endif
         friend class grapheme_iterator;
     };
 

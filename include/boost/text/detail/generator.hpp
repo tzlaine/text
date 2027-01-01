@@ -7,7 +7,6 @@
 #ifndef BOOST_TEXT_DETAIL_GENERATOR_HPP
 #define BOOST_TEXT_DETAIL_GENERATOR_HPP
 
-#if BOOST_TEXT_USE_COROUTINES
 
 #include <coroutine>
 #include <exception>
@@ -250,6 +249,5 @@ namespace boost::text::detail {
     }
 }
 
-#endif
 
 #endif

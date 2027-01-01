@@ -38,14 +38,8 @@ namespace boost { namespace text {
             }
         };
 
-#if BOOST_TEXT_USE_CONCEPTS
         template<typename View>
         requires std::is_object_v<View>
-#else
-        template<
-            typename View,
-            typename Enable = std::enable_if_t<std::is_object<View>::value>>
-#endif
         struct reverse_view : stl_interfaces::view_interface<reverse_view<View>>
         {
             using v_iter = iterator_t<View>;
@@ -62,15 +56,8 @@ namespace boost { namespace text {
 
             constexpr reverse_view() = default;
 
-#if BOOST_TEXT_USE_CONCEPTS
             template<typename V>
             requires std::is_same_v<std::remove_reference_t<V>, View>
-#else
-            template<
-                typename V,
-                typename E = std::enable_if_t<
-                    std::is_same<std::remove_reference_t<V>, View>::value>>
-#endif
             constexpr reverse_view(int, V && v) : v_{(V &&) v}
             {
                 first_ = set_rev_rng_first<
@@ -136,7 +123,6 @@ namespace boost { namespace text {
 
 }}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<typename View>
@@ -144,6 +130,5 @@ namespace std::ranges {
         enable_borrowed_range<boost::text::detail::reverse_view<View>> = true;
 }
 
-#endif
 
 #endif

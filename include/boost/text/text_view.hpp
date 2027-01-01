@@ -25,10 +25,8 @@
 namespace boost { namespace text {
 
     template<nf Normalization, typename Char>
-#if BOOST_TEXT_USE_CONCEPTS
         // clang-format off
         requires utf8_code_unit<Char> || utf16_code_unit<Char>
-#endif
     struct basic_text_view
     // clang-format on
     {
@@ -258,7 +256,6 @@ namespace std {
 
 #endif
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<boost::text::nf Normalization, typename Char>
@@ -266,6 +263,5 @@ namespace std::ranges {
         boost::text::basic_text_view<Normalization, Char>> = true;
 }
 
-#endif
 
 #endif

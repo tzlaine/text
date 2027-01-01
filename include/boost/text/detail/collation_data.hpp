@@ -586,7 +586,6 @@ namespace boost { namespace text { namespace detail {
 
 }}}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<int N>
@@ -595,6 +594,5 @@ namespace std::ranges {
             true;
 }
 
-#endif
 
 #endif

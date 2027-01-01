@@ -35,24 +35,14 @@ namespace boost { namespace text {
         struct repacker
         {
             repacker() = default;
-#if !BOOST_TEXT_USE_CONCEPTS
-            template<bool Enable = Bidi, typename = std::enable_if_t<Enable>>
-#endif
             repacker(I first, S last, Then then)
-#if BOOST_TEXT_USE_CONCEPTS
                 requires Bidi
-#endif
                 : first{first},
                   last{last},
                   then{then}
             {}
-#if !BOOST_TEXT_USE_CONCEPTS
-            template<bool Enable = !Bidi, typename = std::enable_if_t<Enable>>
-#endif
             repacker(S last, Then then)
-#if BOOST_TEXT_USE_CONCEPTS
                 requires(!Bidi)
-#endif
                 :
                 last{last}, then{then}
             {}
@@ -109,15 +99,11 @@ namespace boost { namespace text {
 
         struct unpack_iterator_and_sentinel_cpo
         {
-#if BOOST_TEXT_USE_CONCEPTS
             template<
                 utf_iter I,
                 std::sentinel_for<I> S,
                 typename Repack = no_op_repacker>
             requires std::forward_iterator<I>
-#else
-            template<typename I, typename S, typename Repack = no_op_repacker>
-#endif
             constexpr auto
             operator()(I first, S last, Repack repack = Repack()) const
             {
@@ -131,11 +117,7 @@ namespace boost { namespace text {
             unpack_iterator_and_sentinel{};
     }
 
-#if BOOST_TEXT_USE_CONCEPTS
     template<format FormatTag, utf_iter I, std::sentinel_for<I> S, class Repack>
-#else
-    template<format FormatTag, typename I, typename S, class Repack>
-#endif
     struct unpack_result
     {
         static constexpr format format_tag = FormatTag;
@@ -204,13 +186,7 @@ namespace boost { namespace text { namespace detail {
     {
         using iterator = utf_iterator<FromFormat, ToFormat, I, S, ErrorHandler>;
         if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
             std::bidirectional_iterator<I>
-#else
-            std::is_base_of_v<
-                std::bidirectional_iterator_tag,
-                typename std::iterator_traits<I>::iterator_category>
-#endif
         ) {
             return boost::text::unpack_iterator_and_sentinel(
                 first.base(),
@@ -244,13 +220,7 @@ namespace boost { namespace text { namespace detail {
     {
         using iterator = utf_iterator<FromFormat, ToFormat, I, S, ErrorHandler>;
         if constexpr (
-#if BOOST_TEXT_USE_CONCEPTS
             std::bidirectional_iterator<I>
-#else
-            std::is_base_of_v<
-                std::bidirectional_iterator_tag,
-                typename std::iterator_traits<I>::iterator_category>
-#endif
         ) {
             return boost::text::unpack_iterator_and_sentinel(
                 first.base(),

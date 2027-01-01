@@ -28,7 +28,6 @@
 
 namespace boost { namespace text {
 
-#if BOOST_TEXT_USE_CONCEPTS
     // concepts, etc.
 
     //[ collation_search_concepts
@@ -43,15 +42,10 @@ namespace boost { namespace text {
 
     //]
 
-#endif
 
     /** The result type returned from the code point overloads of
         `collation_search()`. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<code_point_iter I, std::sentinel_for<I> S = I>
-#else
-    template<typename I, typename S = I>
-#endif
     struct collation_search_result : subrange<I>
     {
         using iterator = I;
@@ -223,7 +217,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 }}}
 
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
@@ -275,7 +268,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
 }}}
 
-#endif
 
 #ifndef BOOST_TEXT_DOXYGEN
 
@@ -918,11 +910,7 @@ namespace boost { namespace text {
         collation search API. */
     struct cp_break
     {
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_point_iter I, std::sentinel_for<I> S>
-#else
-        template<typename I, typename S>
-#endif
         I operator()(I first, I it, S last) const
         {
             return it;
@@ -935,14 +923,10 @@ namespace boost { namespace text {
     /** A searcher for use with the collation_search() algorithm.  This
         searcher uses a simple brute-force matching algorithm, like that
         found in `std::search()`. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<
         code_point_iter I,
         std::sentinel_for<I> S,
         searcher_break_func<I, S> BreakFunc>
-#else
-    template<typename I, typename S, typename BreakFunc>
-#endif
     struct simple_collation_searcher
     {
         /** Constructs a simple_collation_searcher from: a sequence of code
@@ -978,11 +962,7 @@ namespace boost { namespace text {
         /** Returns a code point range indicating the matching subsequence
             within `[first, last)` in which this searcher's pattern was
             found. The range will be empty if no match exists. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_point_iter I2, std::sentinel_for<I2> S2>
-#else
-        template<typename I2, typename S2>
-#endif
         utf32_view<I2> operator()(I2 first, S2 last) const
         {
             using mismatch_t = std::pair<
@@ -1014,14 +994,10 @@ namespace boost { namespace text {
 
     /** A searcher for use with the collation_search() algorithm.  This
         searcher uses the Boyer-Moore-Horspool matching algorithm.  */
-#if BOOST_TEXT_USE_CONCEPTS
     template<
         code_point_iter I,
         std::sentinel_for<I> S,
         searcher_break_func<I, S> BreakFunc>
-#else
-    template<typename I, typename S, typename BreakFunc>
-#endif
     struct boyer_moore_horspool_collation_searcher
     {
         /** Constructs a boyer_moore_horspool_collation_searcher from a
@@ -1071,11 +1047,7 @@ namespace boost { namespace text {
         /** Returns a code point range indicating the matching subsequence
             within `[first, last)` in which this searcher's pattern was
             found. The range will be empty if no match exists.*/
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_point_iter I2, std::sentinel_for<I2> S2>
-#else
-        template<typename I2, typename S2>
-#endif
         utf32_view<I2> operator()(I2 first, S2 last) const
         {
             using mismatch_t = std::pair<
@@ -1111,14 +1083,10 @@ namespace boost { namespace text {
 
     /** A searcher for use with the collation_search() algorithm.  This
         searcher uses the Boyer-Moore matching algorithm. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<
         code_point_iter I,
         std::sentinel_for<I> S,
         searcher_break_func<I, S> BreakFunc>
-#else
-    template<typename I, typename S, typename BreakFunc>
-#endif
     struct boyer_moore_collation_searcher
     {
         /** Constructs a boyer_moore_collation_searcher from: a sequence of
@@ -1163,11 +1131,7 @@ namespace boost { namespace text {
         /** Returns a code point range indicating the matching subsequence
             within `[first, last)` in which this searcher's pattern was
             found. The range will be empty if no match exists.*/
-#if BOOST_TEXT_USE_CONCEPTS
         template<code_point_iter I2, std::sentinel_for<I2> S2>
-#else
-        template<typename I2, typename S2>
-#endif
         utf32_view<I2> operator()(I2 first, S2 last) const
         {
             using mismatch_t = std::pair<
@@ -1956,7 +1920,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 }}}
 
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
@@ -2416,7 +2379,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
 }}}
 
-#endif
 
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 
@@ -2684,7 +2646,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
 }}}
 
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
@@ -2841,9 +2802,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
 
 }}}
 
-#endif
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<typename Iter, typename Sentinel>
@@ -2851,6 +2810,5 @@ namespace std::ranges {
         boost::text::collation_search_result<Iter, Sentinel>> = true;
 }
 
-#endif
 
 #endif

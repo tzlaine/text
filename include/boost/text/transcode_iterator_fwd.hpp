@@ -33,7 +33,6 @@ namespace boost { namespace text {
         using format_to_type_t = decltype(format_to_type<Format>());
     }
 
-#if BOOST_TEXT_USE_CONCEPTS
     template<
         format FromFormat,
         format ToFormat,
@@ -41,14 +40,6 @@ namespace boost { namespace text {
         std::sentinel_for<I> S = I,
         transcoding_error_handler ErrorHandler = use_replacement_character>
         requires std::convertible_to<std::iter_value_t<I>, detail::format_to_type_t<FromFormat>>
-#else
-    template<
-        format FromFormat,
-        format ToFormat,
-        typename I,
-        typename S = I,
-        typename ErrorHandler = use_replacement_character>
-#endif
     class utf_iterator;
 
 #if BOOST_TEXT_USE_ALIAS_CTAD

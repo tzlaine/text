@@ -1159,7 +1159,6 @@ namespace boost { namespace text { namespace detail {
 
 }}}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<typename Iter>
@@ -1167,6 +1166,5 @@ namespace std::ranges {
         enable_borrowed_range<boost::text::detail::reversed_range<Iter>> = true;
 }
 
-#endif
 
 #endif

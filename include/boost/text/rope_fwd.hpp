@@ -21,10 +21,8 @@ namespace boost { namespace text {
         nf Normalization,
         typename Char = char8_type,
         typename String = std::basic_string<Char>>
-#if BOOST_TEXT_USE_CONCEPTS
         // clang-format off
         requires utf8_code_unit<Char> || utf16_code_unit<Char>
-#endif
     struct basic_rope_view;
     // clang-format on
 
@@ -36,11 +34,9 @@ namespace boost { namespace text {
         nf Normalization,
         typename Char = char8_type,
         typename String = std::basic_string<Char>>
-#if BOOST_TEXT_USE_CONCEPTS
         // clang-format off
         requires (utf8_code_unit<Char> || utf16_code_unit<Char>) &&
             std::is_same_v<Char, std::ranges::range_value_t<String>>
-#endif
     struct basic_rope;
     // clang-format on
 

@@ -18,9 +18,7 @@
 #include <numeric>
 #include <type_traits>
 #include <utility>
-#if BOOST_TEXT_USE_CONCEPTS
 #include <ranges>
-#endif
 
 
 namespace boost { namespace text { namespace detail {
@@ -28,27 +26,18 @@ namespace boost { namespace text { namespace detail {
     template<typename I>
     auto prev(I it)
     {
-#if BOOST_TEXT_USE_CONCEPTS
         return std::ranges::prev(it);
-#else
-        return std::prev(it);
-#endif
     }
     template<typename I>
     auto next(I it)
     {
-#if BOOST_TEXT_USE_CONCEPTS
         return std::ranges::next(it);
-#else
-        return std::next(it);
-#endif
     }
 
     template<typename T>
     using remove_cv_ref_t =
         typename std::remove_cv<typename std::remove_reference<T>::type>::type;
 
-#if BOOST_TEXT_USE_CONCEPTS
     // A grapheme_range that has a sentinel type that is not an iterator, but
     // that is comparable with T's interator type.
     template<typename T>
@@ -69,35 +58,6 @@ namespace boost { namespace text { namespace detail {
         sentinel_t<T>,
         gr_rng_cp_iter_t<T>>;
 
-#else
-
-    template<typename T>
-    using has_base = decltype(std::declval<T>().base());
-    template<typename T>
-    using sentinel_comparable_to_iter_base =
-        decltype(std::declval<T>().begin().base() == std::declval<T>().end());
-
-    // A grapheme_range that has a sentinel type that is not an iterator, but
-    // that is comparable with T's interator type.
-    template<
-        typename T,
-        bool IsIt = is_detected_v<has_base, iterator_t<T>> &&
-                    !is_detected_v<has_base, sentinel_t<T>> &&
-                    is_detected_v<sentinel_comparable_to_iter_base, T>>
-    constexpr bool is_cp_sentinel_gr_rng_v = false;
-    template<typename T>
-    constexpr bool is_cp_sentinel_gr_rng_v<T, true> = true;
-
-    template<typename T>
-    using gr_rng_cp_iter_t =
-        decltype(std::ranges::begin(std::declval<T &>()).base());
-    template<typename T>
-    using gr_rng_cp_sent_t = std::conditional_t<
-        is_cp_sentinel_gr_rng_v<T>,
-        sentinel_t<T>,
-        gr_rng_cp_iter_t<T>>;
-
-#endif
 
     template<typename...>
     struct void_

@@ -19,11 +19,7 @@
 namespace boost { namespace text {
 
     struct grapheme;
-#if BOOST_TEXT_USE_CONCEPTS
     template<code_point_iter I>
-#else
-    template<typename I>
-#endif
     struct grapheme_ref;
 
     /** An owning sequence of code points that comprise an extended grapheme
@@ -41,11 +37,7 @@ namespace boost { namespace text {
 
             \pre The code points in [first, last) comprise at most one
             grapheme. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<utf_iter I, std::sentinel_for<I> S>
-#else
-        template<typename I, typename S>
-#endif
         grapheme(I first, S last)
         {
             boost::text::transcode_to_utf8(
@@ -65,11 +57,7 @@ namespace boost { namespace text {
         /** Constructs *this from r.
 
             \pre The code points in r comprise at most one grapheme. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<utf_range_like R>
-#else
-        template<typename R>
-#endif
         grapheme(R && r)
         {
             if constexpr (std::is_pointer_v<std::remove_reference_t<R>>) {
@@ -129,11 +117,7 @@ namespace boost { namespace text {
 
     /** A non-owning reference to a range of code points that comprise a
         grapheme. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<code_point_iter I>
-#else
-    template<typename I>
-#endif
     struct grapheme_ref : utf32_view<std::ranges::subrange<I>>
     {
         /** Default ctor. */
@@ -153,13 +137,9 @@ namespace boost { namespace text {
         /** Constructs *this from r.
 
             \pre The code points in r comprise at most one grapheme. */
-#if BOOST_TEXT_USE_CONCEPTS
         template<std::ranges::viewable_range R>
             requires std::same_as<std::ranges::iterator_t<R>, I> &&
                      utf32_range<R> && std::ranges::common_range<R>
-#else
-        template<typename R>
-#endif
         constexpr grapheme_ref(R && r) :
             utf32_view<std::ranges::subrange<I>>(std::ranges::subrange(
                 std::ranges::begin(r), std::ranges::end(r)))
@@ -172,9 +152,7 @@ namespace boost { namespace text {
 
         /** Constructs *this from g. */
         constexpr grapheme_ref(grapheme const & g)
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::same_as<grapheme::iterator, I>
-#endif
             : utf32_view<std::ranges::subrange<I>>(g)
         {}
     };
@@ -192,11 +170,7 @@ namespace boost { namespace text {
 #endif
 
     /** Returns the number of bytes g refers to. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<code_point_iter I>
-#else
-    template<typename I>
-#endif
     int storage_code_units(grapheme_ref<I> g)
     {
         return std::distance(g.begin().base(), g.end().base());
@@ -211,7 +185,6 @@ namespace boost { namespace text {
 
 }}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<typename I>
@@ -219,6 +192,5 @@ namespace std::ranges {
         true;
 }
 
-#endif
 
 #endif

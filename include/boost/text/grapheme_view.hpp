@@ -26,13 +26,9 @@ namespace boost { namespace text {
 
     /** A view over graphemes that occur in an underlying sequence of code
         points. */
-#if BOOST_TEXT_USE_CONCEPTS
     template<std::ranges::view V>
     // clang-format off
         requires utf32_range<V>
-#else
-    template<typename V>
-#endif
     class grapheme_view : public stl_interfaces::view_interface<grapheme_view<V>>
     // clang-format on
     {
@@ -40,16 +36,12 @@ namespace boost { namespace text {
 
     public:
         constexpr grapheme_view()
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::default_initializable<V>
-#endif
         = default;
         constexpr grapheme_view(V base) : base_{std::move(base)} {}
 
         constexpr V base() const &
-#if BOOST_TEXT_USE_CONCEPTS
             requires std::copy_constructible<V>
-#endif
         {
             return base_;
         }
@@ -100,17 +92,13 @@ namespace boost { namespace text {
 #endif
     };
 
-#if BOOST_TEXT_USE_CONCEPTS
     template<class R>
     grapheme_view(R &&) -> grapheme_view<std::views::all_t<R>>;
-#endif
 
     namespace detail {
-#if BOOST_TEXT_USE_CONCEPTS
         template<class R>
         concept can_grapheme_view =
             requires { grapheme_view(std::declval<R &>()); };
-#endif
 
         template<class R>
         constexpr decltype(auto) unpack_range_to_utf32(R && r)
@@ -121,12 +109,8 @@ namespace boost { namespace text {
             } else if constexpr (forward_range_v<T>) {
                 auto unpacked = boost::text::unpack_iterator_and_sentinel(
                     std::ranges::begin(r), std::ranges::end(r));
-#if BOOST_TEXT_USE_CONCEPTS
                 return std::ranges::subrange(unpacked.first, unpacked.last) |
                        as_utf32;
-#else
-                return subrange{unpacked.first, unpacked.last} | as_utf32;
-#endif
             } else {
                 return std::forward<R>(r) | as_utf32;
             }
@@ -139,11 +123,9 @@ namespace boost { namespace text {
         struct as_graphemes_impl : range_adaptor_closure<as_graphemes_impl>
         {
             template<class R>
-#if BOOST_TEXT_USE_CONCEPTS
                 requires(std::ranges::viewable_range<R> &&
                          can_grapheme_view<unpacked_range_utf32<R>>) ||
                         utf_pointer<std::remove_cvref_t<R>>
-#endif
             [[nodiscard]] constexpr auto operator()(R && r) const
             {
                 using T = remove_cv_ref_t<R>;
@@ -151,11 +133,7 @@ namespace boost { namespace text {
                     return r;
                 } else if constexpr (std::is_pointer_v<T>) {
                     return grapheme_view(
-#if BOOST_TEXT_USE_CONCEPTS
                         std::ranges::subrange(r, null_sentinel)
-#else
-                        subrange{r, null_sentinel}
-#endif
                         | as_utf32);
                 } else {
                     return grapheme_view(
@@ -169,7 +147,6 @@ namespace boost { namespace text {
 
 }}
 
-#if BOOST_TEXT_USE_CONCEPTS
 
 namespace std::ranges {
     template<class V>
@@ -177,6 +154,5 @@ namespace std::ranges {
         enable_borrowed_range<V>;
 }
 
-#endif
 
 #endif
