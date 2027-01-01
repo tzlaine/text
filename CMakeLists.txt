@@ -67,7 +67,6 @@ include(dependencies)
 # text library
 ##################################################
 add_library(text
-    src/sentence_break.cpp
     src/normalization_data_cp_props.cpp
     src/normalization_data_compose.cpp
     src/collation_data_0.cpp
