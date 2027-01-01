@@ -43,18 +43,6 @@ namespace boost { namespace text {
     };
 
     namespace detail {
-        struct word_prop_interval
-        {
-            uint32_t lo_;
-            uint32_t hi_;
-            word_property prop_;
-        };
-
-        constexpr bool operator<(word_prop_interval lhs, word_prop_interval rhs)
-        {
-            return lhs.hi_ <= rhs.lo_;
-        }
-
         inline constexpr std::size_t wb_page_count = 4352;
         inline constexpr std::size_t wb_block_count = 119;
         inline constexpr std::size_t wb_block_size = 256;
