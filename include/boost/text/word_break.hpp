@@ -2371,10 +2371,10 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
                 !detail::skippable(state.caps[ph::prev].prop) &&
                 detail::skippable(state.caps[ph::curr].prop)) {
                 auto last_prop = word_property::Other;
-                auto temp_it = boost::text::find_if_not(
+                auto temp_it = std::ranges::find_if(
                     state.it, last, [word_prop, &last_prop](uint32_t cp) {
                         last_prop = word_prop(cp);
-                        return detail::skippable(last_prop);
+                        return !detail::skippable(last_prop);
                     });
                 if (temp_it == last) {
                     --temp_it;
@@ -2504,10 +2504,10 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
             // Special case: If state.caps[ph::curr].prop is skippable, we
             // need to skip backward until we find a non-skippable.
             if (detail::skippable(state.caps[ph::curr].prop)) {
-                auto const prev = boost::text::find_if_not_backward(
+                auto const prev = std::ranges::find_last_if(
                     first, it, [word_prop](uint32_t cp) {
-                        return detail::skippable(word_prop(cp));
-                    });
+                        return !detail::skippable(word_prop(cp));
+                    }).begin();
                 if (prev != it) {
                     state.it = prev;
                     state.caps[ph::next] = cp_and_word_prop(
@@ -2584,10 +2584,14 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
                             detail::word_break_state<CPIter> state,
                             CPIter first) {
                 if (detail::skippable(state.caps[ph::prev].prop)) {
-                    auto temp_it = boost::text::find_if_not_backward(
-                        first, state.it, [word_prop](uint32_t cp) {
-                            return detail::skippable(word_prop(cp));
-                        });
+                    auto temp_it =
+                        std::ranges::find_last_if(
+                            first,
+                            state.it,
+                            [word_prop](uint32_t cp) {
+                                return !detail::skippable(word_prop(cp));
+                            })
+                            .begin();
                     if (temp_it == state.it)
                         return state;
                     auto temp_prev_cap = cp_and_word_prop(*temp_it, word_prop);
