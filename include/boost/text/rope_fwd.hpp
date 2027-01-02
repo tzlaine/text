@@ -19,7 +19,7 @@ namespace boost { namespace text {
         unused. */
     template<
         nf Normalization,
-        typename Char = char8_type,
+        typename Char = char8_t,
         typename String = std::basic_string<Char>>
         // clang-format off
         requires utf8_code_unit<Char> || utf16_code_unit<Char>
@@ -32,7 +32,7 @@ namespace boost { namespace text {
         in normalization form `Normalization`. */
     template<
         nf Normalization,
-        typename Char = char8_type,
+        typename Char = char8_t,
         typename String = std::basic_string<Char>>
         // clang-format off
         requires (utf8_code_unit<Char> || utf16_code_unit<Char>) &&
@@ -42,11 +42,11 @@ namespace boost { namespace text {
 
     /** The specialization of `basic_rope` that should be used in most
         situations. */
-    using rope = basic_rope<nf::c, char8_type>;
+    using rope = basic_rope<nf::c, char8_t>;
 
     /** The specialization of `basic_rope_view` that should be used in most
         situations. */
-    using rope_view = basic_rope_view<nf::c, char8_type>;
+    using rope_view = basic_rope_view<nf::c, char8_t>;
 
     namespace detail {
         template<typename T, typename Iter, int Size = sizeof(T)>

@@ -329,7 +329,7 @@ namespace boost { namespace text { namespace detail {
     template<typename String>
     using normalized_insert_buffer_t = std::conditional_t<
         utf8_range<String>,
-        container::small_vector<char8_type, 1024>,
+        container::small_vector<char8_t, 1024>,
         container::small_vector<char16_t, 512>>;
 
     template<typename Buffer, bool UTF8 = utf8_range<Buffer>>

@@ -225,10 +225,9 @@ namespace boost { namespace text {
 
 #else
 
-#if defined(__cpp_char8_t)
     template<std::ranges::input_range V>
         requires std::ranges::view<V> && std::convertible_to<std::ranges::range_reference_t<V>, char8_t>
-    class char8_view : public project_view<V, detail::cast_to_charn<char8_type>{}>
+    class char8_view : public project_view<V, detail::cast_to_charn<char8_t>{}>
     {
     public:
         constexpr char8_view() requires std::default_initializable<V> = default;
@@ -236,7 +235,6 @@ namespace boost { namespace text {
             project_view<V, detail::cast_to_charn<char8_t>{}>{std::move(base)}
         {}
     };
-#endif
     template<std::ranges::input_range V>
         requires std::ranges::view<V> && std::convertible_to<std::ranges::range_reference_t<V>, char16_t>
     class char16_view : public project_view<V, detail::cast_to_charn<char16_t>{}>
@@ -303,9 +301,7 @@ namespace boost { namespace text {
         constexpr bool is_charn_view<char32_view<V>> = true;
     }
 
-#if defined(__cpp_char8_t)
     inline constexpr detail::as_charn_impl<char8_view, format::utf8> as_char8_t;
-#endif
     inline constexpr detail::as_charn_impl<char16_view, format::utf16> as_char16_t;
     inline constexpr detail::as_charn_impl<char32_view, format::utf32> as_char32_t;
 

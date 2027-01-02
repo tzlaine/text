@@ -45,14 +45,6 @@ namespace boost { namespace text { namespace detail {
 #include <boost/text/detail/begin_end.hpp>
 #endif
 
-namespace boost { namespace text {
-#if defined(__cpp_char8_t)
-    using char8_type = char8_t;
-#else
-    using char8_type = char;
-#endif
-}}
-
 // Implements separate compilation features as described in
 // http://www.boost.org/more/separate_compilation.html
 

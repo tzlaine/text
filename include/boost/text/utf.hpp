@@ -24,9 +24,7 @@ namespace boost { namespace text {
         {
             if constexpr (
                 std::is_same_v<T, char>
-#if defined(__cpp_char8_t)
                 || std::is_same_v<T, char8_t>
-#endif
             ) {
                 return format::utf8;
             } else if (

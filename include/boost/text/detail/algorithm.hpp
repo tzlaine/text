@@ -129,11 +129,9 @@ namespace boost { namespace text { namespace detail {
     constexpr bool is_char_iter_v =
         std::is_same<char *, typename std::remove_cv<T>::type>::value ||
         std::is_same<char const *, typename std::remove_cv<T>::type>::value ||
-#if defined(__cpp_char8_t)
         std::is_same<char8_t *, typename std::remove_cv<T>::type>::value ||
         std::is_same<char8_t const *, typename std::remove_cv<T>::type>::
             value ||
-#endif
         is_convertible_and_n_bytes_v<detected_t<value_type_, T>, char, 1>;
 
     // Needed for detected_or_t.
@@ -152,7 +150,6 @@ namespace boost { namespace text { namespace detail {
              remove_cv_ref_t<detected_t<has_end, T>>,
              char,
              1>);
-
 
 
     template<
@@ -208,14 +205,12 @@ namespace boost { namespace text { namespace detail {
           std::is_same<
               fixup_ptr_t<detected_t<has_contig_end, T>>,
               char const *>::value)
-#if defined(__cpp_char8_t)
          || (std::is_same<
                  fixup_ptr_t<detected_t<has_contig_begin, T>>,
                  char8_t const *>::value &&
              std::is_same<
                  fixup_ptr_t<detected_t<has_contig_end, T>>,
                  char8_t const *>::value)
-#endif
              ) &&
         std::is_convertible<
             iterator_category_<T>,

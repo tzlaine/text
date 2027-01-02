@@ -2441,8 +2441,8 @@ namespace boost::text {
                 if (prop == bidi_property::NSM) {
                     elem.prop_ = prev_prop == bidi_property::PDI ||
                                          detail::isolate_initiator(prev_prop)
-                                     ? (char8_type)bidi_property::ON
-                                     : (char8_type)prev_prop;
+                                     ? (char8_t)bidi_property::ON
+                                     : (char8_t)prev_prop;
                     elem.originally_nsm_ = true;
                     prop = elem.prop();
                 }
@@ -2472,7 +2472,7 @@ namespace boost::text {
                     std::ranges::find_last_if(first, from_it, strong).begin();
                 if ((pred_it == from_it && seq.sos() == trigger) ||
                     (*pred_it).prop() == trigger) {
-                    (*from_it).prop_ = (char8_type)replacement;
+                    (*from_it).prop_ = (char8_t)replacement;
                 }
                 --it;
             }
@@ -2499,7 +2499,7 @@ namespace boost::text {
         {
             for (auto & elem : seq) {
                 if (elem.prop() == bidi_property::AL)
-                    elem.prop_ = (char8_type)bidi_property::R;
+                    elem.prop_ = (char8_t)bidi_property::R;
             }
         }
 
@@ -2526,13 +2526,13 @@ namespace boost::text {
                 if ((*prev_it).prop() == bidi_property::EN &&
                     (*it).prop() == bidi_property::ES &&
                     (*next_it).prop() == bidi_property::EN) {
-                    (*it).prop_ = (char8_type)bidi_property::EN;
+                    (*it).prop_ = (char8_t)bidi_property::EN;
                 } else if (
                     (*it).prop() == bidi_property::CS &&
                     (*prev_it).prop() == (*next_it).prop() &&
                     ((*prev_it).prop() == bidi_property::EN ||
                      (*prev_it).prop() == bidi_property::AN)) {
-                    (*it).prop_ = (char8_type)(*prev_it).prop();
+                    (*it).prop_ = (char8_t)(*prev_it).prop();
                 }
             }
         }
@@ -2543,7 +2543,7 @@ namespace boost::text {
             prop_and_embedding_t<CPIter>
             operator()(prop_and_embedding_t<CPIter> pae)
             {
-                pae.prop_ = (char8_type)prop_;
+                pae.prop_ = (char8_t)prop_;
                 return pae;
             }
             bidi_property prop_;
@@ -2597,7 +2597,7 @@ namespace boost::text {
                     if (pae.prop() == bidi_property::ES ||
                         pae.prop() == bidi_property::CS ||
                         pae.prop() == bidi_property::ET) {
-                        pae.prop_ = (char8_type)bidi_property::ON;
+                        pae.prop_ = (char8_t)bidi_property::ON;
                     }
                     return pae;
                 });
@@ -2766,7 +2766,7 @@ namespace boost::text {
                                  typename run_sequence_t<CPIter>::iterator end,
                                  bidi_property prop) {
                 prev_strong_prop = prop;
-                (*pair.begin()).prop_ = (char8_type)prop;
+                (*pair.begin()).prop_ = (char8_t)prop;
                 auto transform_end = std::find_if(
                     std::ranges::next(pair.end()),
                     end,
@@ -2897,7 +2897,7 @@ namespace boost::text {
                 seq.begin(),
                 [seq_embedding_prop](prop_and_embedding_t<CPIter> pae) {
                     if (detail::neutral_or_isolate(pae))
-                        pae.prop_ = (char8_type)seq_embedding_prop;
+                        pae.prop_ = (char8_t)seq_embedding_prop;
                     return pae;
                 });
         }
@@ -3304,12 +3304,12 @@ namespace boost::text {
                     if (stack.top().directional_override_ ==
                         directional_override_t::left_to_right) {
                         props_and_embeddings.back().prop_ =
-                            (char8_type)bidi_property::L;
+                            (char8_t)bidi_property::L;
                     } else if (
                         stack.top().directional_override_ ==
                         directional_override_t::right_to_left) {
                         props_and_embeddings.back().prop_ =
-                            (char8_type)bidi_property::R;
+                            (char8_t)bidi_property::R;
                     }
                 };
 
@@ -3388,7 +3388,7 @@ namespace boost::text {
                 props_and_embeddings.push_back(prop_and_embedding_t<CPIter>{
                     it.base(),
                     stack.top().embedding_,
-                    (char8_type)prop,
+                    (char8_t)prop,
                     false,
                     false});
 

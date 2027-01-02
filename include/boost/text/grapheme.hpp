@@ -27,7 +27,7 @@ namespace boost { namespace text {
     struct grapheme
     {
         using iterator =
-            utf_iterator<format::utf8, format::utf32, char8_type const *>;
+            utf_iterator<format::utf8, format::utf32, char8_t const *>;
         using const_iterator = iterator;
 
         /** Default ctor. */
@@ -111,7 +111,7 @@ namespace boost { namespace text {
         }
 
     private:
-        container::small_vector<char8_type, 8> chars_;
+        container::small_vector<char8_t, 8> chars_;
     };
 
 

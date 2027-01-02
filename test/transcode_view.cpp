@@ -166,30 +166,30 @@ TEST(formatter, basic) // TODO
 
 TEST(transcode_view, from_utf8)
 {
-    char8_type const * str8 = u8"foo";
+    char8_t const * str8 = u8"foo";
 
     {
-        utf_iterator<format::utf8, format::utf32, char8_type const *> it1(str8, str8, str8 + 3);
-        utf_iterator<format::utf8, format::utf32, char8_type const *> it2(str8, str8 + 3, str8 + 3);
+        utf_iterator<format::utf8, format::utf32, char8_t const *> it1(str8, str8, str8 + 3);
+        utf_iterator<format::utf8, format::utf32, char8_t const *> it2(str8, str8 + 3, str8 + 3);
         auto unpacked = boost::text::unpack_iterator_and_sentinel(it1, it2);
         static_assert(unpacked.format_tag == format::utf8, "");
         static_assert(
-            std::is_same<decltype(unpacked.first), char8_type const *>::value, "");
+            std::is_same<decltype(unpacked.first), char8_t const *>::value, "");
         static_assert(
-            std::is_same<decltype(unpacked.last), char8_type const *>::value, "");
+            std::is_same<decltype(unpacked.last), char8_t const *>::value, "");
         EXPECT_EQ(unpacked.first, str8);
         EXPECT_EQ(unpacked.last, str8 + 3);
         EXPECT_EQ(unpacked.repack(unpacked.first), it1);
         EXPECT_TRUE(std::equal(unpacked.repack(unpacked.first), it2, it1, it2));
     }
     {
-        utf_iterator<format::utf8, format::utf32, char8_type const *, null_sentinel_t> it(
+        utf_iterator<format::utf8, format::utf32, char8_t const *, null_sentinel_t> it(
             str8, str8, null_sentinel);
         auto unpacked =
             boost::text::unpack_iterator_and_sentinel(it, null_sentinel);
         static_assert(unpacked.format_tag == format::utf8, "");
         static_assert(
-            std::is_same<decltype(unpacked.first), char8_type const *>::value, "");
+            std::is_same<decltype(unpacked.first), char8_t const *>::value, "");
         static_assert(
             std::is_same<decltype(unpacked.last), null_sentinel_t>::value, "");
         EXPECT_EQ(unpacked.first, str8);
@@ -202,27 +202,27 @@ TEST(transcode_view, from_utf8)
     }
 
     {
-        utf_iterator<format::utf8, format::utf16, char8_type const *> it1(str8, str8, str8 + 3);
-        utf_iterator<format::utf8, format::utf16, char8_type const *> it2(str8, str8 + 3, str8 + 3);
+        utf_iterator<format::utf8, format::utf16, char8_t const *> it1(str8, str8, str8 + 3);
+        utf_iterator<format::utf8, format::utf16, char8_t const *> it2(str8, str8 + 3, str8 + 3);
         auto unpacked = boost::text::unpack_iterator_and_sentinel(it1, it2);
         static_assert(unpacked.format_tag == format::utf8, "");
         static_assert(
-            std::is_same<decltype(unpacked.first), char8_type const *>::value, "");
+            std::is_same<decltype(unpacked.first), char8_t const *>::value, "");
         static_assert(
-            std::is_same<decltype(unpacked.last), char8_type const *>::value, "");
+            std::is_same<decltype(unpacked.last), char8_t const *>::value, "");
         EXPECT_EQ(unpacked.first, str8);
         EXPECT_EQ(unpacked.last, str8 + 3);
         EXPECT_EQ(unpacked.repack(unpacked.first), it1);
         EXPECT_TRUE(std::equal(unpacked.repack(unpacked.first), it2, it1, it2));
     }
     {
-        utf_iterator<format::utf8, format::utf16, char8_type const *, null_sentinel_t> it(
+        utf_iterator<format::utf8, format::utf16, char8_t const *, null_sentinel_t> it(
             str8, str8, null_sentinel);
         auto unpacked =
             boost::text::unpack_iterator_and_sentinel(it, null_sentinel);
         static_assert(unpacked.format_tag == format::utf8, "");
         static_assert(
-            std::is_same<decltype(unpacked.first), char8_type const *>::value, "");
+            std::is_same<decltype(unpacked.first), char8_t const *>::value, "");
         static_assert(
             std::is_same<decltype(unpacked.last), null_sentinel_t>::value, "");
         EXPECT_EQ(unpacked.first, str8);
@@ -388,28 +388,28 @@ TEST(transcode_view, from_utf32)
 
 TEST(transcode_view, null_terminated_arrays)
 {
-    char8_type const utf8_[10] = {
-        (char8_type)0x4d,
-        (char8_type)0xd0,
-        (char8_type)0xb0,
-        (char8_type)0xe4,
-        (char8_type)0xba,
-        (char8_type)0x8c,
-        (char8_type)0xf0,
-        (char8_type)0x90,
-        (char8_type)0x8c,
-        (char8_type)0x82};
-    char8_type const utf8_null[] = {
-        (char8_type)0x4d,
-        (char8_type)0xd0,
-        (char8_type)0xb0,
-        (char8_type)0xe4,
-        (char8_type)0xba,
-        (char8_type)0x8c,
-        (char8_type)0xf0,
-        (char8_type)0x90,
-        (char8_type)0x8c,
-        (char8_type)0x82,
+    char8_t const utf8_[10] = {
+        (char8_t)0x4d,
+        (char8_t)0xd0,
+        (char8_t)0xb0,
+        (char8_t)0xe4,
+        (char8_t)0xba,
+        (char8_t)0x8c,
+        (char8_t)0xf0,
+        (char8_t)0x90,
+        (char8_t)0x8c,
+        (char8_t)0x82};
+    char8_t const utf8_null[] = {
+        (char8_t)0x4d,
+        (char8_t)0xd0,
+        (char8_t)0xb0,
+        (char8_t)0xe4,
+        (char8_t)0xba,
+        (char8_t)0x8c,
+        (char8_t)0xf0,
+        (char8_t)0x90,
+        (char8_t)0x8c,
+        (char8_t)0x82,
         0};
 
     {
@@ -431,32 +431,32 @@ TEST(transcode_view, null_terminated_arrays)
 // Unicode 9, 3.9/D90-D92
 char32_t const utf32_[4] = {0x004d, 0x0430, 0x4e8c, 0x10302};
 char16_t const utf16_[5] = {0x004d, 0x0430, 0x4e8c, 0xd800, 0xdf02};
-char8_type const utf8_[10] = {
-    (char8_type)0x4d,
-    (char8_type)0xd0,
-    (char8_type)0xb0,
-    (char8_type)0xe4,
-    (char8_type)0xba,
-    (char8_type)0x8c,
-    (char8_type)0xf0,
-    (char8_type)0x90,
-    (char8_type)0x8c,
-    (char8_type)0x82};
+char8_t const utf8_[10] = {
+    (char8_t)0x4d,
+    (char8_t)0xd0,
+    (char8_t)0xb0,
+    (char8_t)0xe4,
+    (char8_t)0xba,
+    (char8_t)0x8c,
+    (char8_t)0xf0,
+    (char8_t)0x90,
+    (char8_t)0x8c,
+    (char8_t)0x82};
 
 char32_t const utf32_null[5] = {0x004d, 0x0430, 0x4e8c, 0x10302, 0};
 char16_t const utf16_null[6] = {0x004d, 0x0430, 0x4e8c, 0xd800, 0xdf02, 0};
-char8_type const utf8_null[11] = {
-    (char8_type)0x4d,
-    (char8_type)0xd0,
-    (char8_type)0xb0,
-    (char8_type)0xe4,
-    (char8_type)0xba,
-    (char8_type)0x8c,
-    (char8_type)0xf0,
-    (char8_type)0x90,
-    (char8_type)0x8c,
-    (char8_type)0x82,
-    (char8_type)0};
+char8_t const utf8_null[11] = {
+    (char8_t)0x4d,
+    (char8_t)0xd0,
+    (char8_t)0xb0,
+    (char8_t)0xe4,
+    (char8_t)0xba,
+    (char8_t)0x8c,
+    (char8_t)0xf0,
+    (char8_t)0x90,
+    (char8_t)0x8c,
+    (char8_t)0x82,
+    (char8_t)0};
 
 TEST(transcode_view, as_utfN)
 {
@@ -476,13 +476,13 @@ TEST(transcode_view, as_utfN)
         static_assert(
             std::is_same<
                 decltype(r.begin()),
-                utf_iterator<format::utf8, format::utf8, char8_type const *>>::
+                utf_iterator<format::utf8, format::utf8, char8_t const *>>::
                 value,
             "");
         static_assert(
             std::is_same<
                 decltype(r.begin()),
-                utf_iterator<format::utf8, format::utf8, char8_type const *>>::
+                utf_iterator<format::utf8, format::utf8, char8_t const *>>::
                 value,
             "");
         EXPECT_TRUE(boost::algorithm::equal(
@@ -503,13 +503,13 @@ TEST(transcode_view, as_utfN)
         static_assert(
             std::is_same<
                 decltype(r.begin()),
-                utf_iterator<format::utf8, format::utf8, char8_type const *>>::
+                utf_iterator<format::utf8, format::utf8, char8_t const *>>::
                 value,
             "");
         static_assert(
             std::is_same<
                 decltype(r.end()),
-                utf_iterator<format::utf8, format::utf8, char8_type const *>>::
+                utf_iterator<format::utf8, format::utf8, char8_t const *>>::
                 value,
             "");
         EXPECT_TRUE(boost::algorithm::equal(
@@ -544,7 +544,7 @@ TEST(transcode_view, as_utfN)
 
     // single pointers
     {
-        char8_type const * ptr = utf8_null;
+        char8_t const * ptr = utf8_null;
         auto r = as_utf8(ptr);
         static_assert(
             std::is_same<
@@ -552,7 +552,7 @@ TEST(transcode_view, as_utfN)
                 utf_iterator<
                     format::utf8,
                     format::utf8,
-                    char8_type const *,
+                    char8_t const *,
                     null_sentinel_t>>::value,
             "");
         static_assert(
@@ -586,7 +586,7 @@ TEST(transcode_view, as_utfN)
         }
     }
     {
-        char8_type const * ptr = utf8_null;
+        char8_t const * ptr = utf8_null;
         auto r = as_utf16(ptr);
         static_assert(
             std::is_same<decltype(r.end()), null_sentinel_t>::value, "");
@@ -619,7 +619,7 @@ TEST(transcode_view, as_utfN)
         }
     }
     {
-        char8_type const * ptr = utf8_null;
+        char8_t const * ptr = utf8_null;
         auto r = as_utf32(ptr);
         static_assert(
             std::is_same<decltype(r.end()), null_sentinel_t>::value, "");
@@ -652,7 +652,7 @@ TEST(transcode_view, as_utfN)
         }
     }
     {
-        char8_type const * ptr = utf8_null;
+        char8_t const * ptr = utf8_null;
         auto r = ptr | as_utf8;
         static_assert(
             std::is_same<
@@ -660,7 +660,7 @@ TEST(transcode_view, as_utfN)
                 utf_iterator<
                     format::utf8,
                     format::utf8,
-                    char8_type const *,
+                    char8_t const *,
                     null_sentinel_t>>::value,
             "");
         static_assert(
@@ -694,7 +694,7 @@ TEST(transcode_view, as_utfN)
         }
     }
     {
-        char8_type const * ptr = utf8_null;
+        char8_t const * ptr = utf8_null;
         auto r = ptr | as_utf16;
         static_assert(
             std::is_same<decltype(r.end()), null_sentinel_t>::value, "");
@@ -727,7 +727,7 @@ TEST(transcode_view, as_utfN)
         }
     }
     {
-        char8_type const * ptr = utf8_null;
+        char8_t const * ptr = utf8_null;
         auto r = ptr | as_utf32;
         static_assert(
             std::is_same<decltype(r.end()), null_sentinel_t>::value, "");
@@ -771,13 +771,13 @@ TEST(transcode_view, as_utfN)
         static_assert(
             std::is_same<
                 decltype(r.begin()),
-                utf_iterator<format::utf8, format::utf8, char8_type const *>>::
+                utf_iterator<format::utf8, format::utf8, char8_t const *>>::
                 value,
             "");
         static_assert(
             std::is_same<
                 decltype(r.end()),
-                utf_iterator<format::utf8, format::utf8, char8_type const *>>::
+                utf_iterator<format::utf8, format::utf8, char8_t const *>>::
                 value,
             "");
     }
@@ -787,14 +787,14 @@ TEST(transcode_view, stream_insertion)
 {
     std::string const truth(std::begin(utf8_null), std::end(utf8_null) - 1);
     {
-        char8_type const * ptr = utf8_null;
+        char8_t const * ptr = utf8_null;
         auto r = ptr | as_utf16;
         std::stringstream ss;
         ss << r;
         EXPECT_EQ(ss.str(), truth);
     }
     {
-        char8_type const * ptr = utf8_null;
+        char8_t const * ptr = utf8_null;
         auto r = ptr | as_utf32;
         std::stringstream ss;
         ss << r;

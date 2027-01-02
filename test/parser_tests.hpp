@@ -30,11 +30,7 @@ seq_dumper<Seq> dump(Seq const & seq)
     return seq_dumper<Seq>(seq);
 }
 
-#if defined(__cpp_char8_t)
 using char_type = char8_t;
-#else
-using char_type = char;
-#endif
 
 char_type const case_3_3[] = u8R"( [caseLevel on]
     &c < k)";

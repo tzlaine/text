@@ -137,9 +137,7 @@ namespace boost { namespace text {
             using value_type = detail::iter_value_t<I>;
             if constexpr (
                 std::is_same_v<value_type, char>
-#if defined(__cpp_char8_t)
                 || std::is_same_v<value_type, char8_t>
-#endif
             ) {
                 return unpack_result<format::utf8, I, S, Repack>{
                     first, last, repack};

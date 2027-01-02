@@ -175,19 +175,19 @@ namespace boost { namespace text {
 
     /** Returns true iff `c` is a UTF-8 lead code unit (which must be followed
         by 1-3 following units). */
-    constexpr bool lead_code_unit(char8_type c)
+    constexpr bool lead_code_unit(char8_t c)
     {
         return uint8_t((unsigned char)c - 0xc2) <= 0x32;
     }
 
     /** Returns true iff `c` is a UTF-8 continuation code unit. */
-    constexpr bool continuation(char8_type c) { return (int8_t)c < -0x40; }
+    constexpr bool continuation(char8_t c) { return (int8_t)c < -0x40; }
 
     /** Given the first (and possibly only) code unit of a UTF-8-encoded code
         point, returns the number of bytes occupied by that code point (in the
         range `[1, 4]`).  Returns a value < 0 if `first_unit` is not a valid
         initial UTF-8 code unit. */
-    inline constexpr int utf8_code_units(char8_type first_unit_)
+    inline constexpr int utf8_code_units(char8_t first_unit_)
     {
         auto first_unit = (unsigned int)first_unit_;
         return first_unit <= 0x7f ? 1
@@ -927,7 +927,7 @@ namespace boost { namespace text {
             state_(detail::invalid_table_state)
         {}
 
-        constexpr utf_8_to_32_out_iterator & operator=(char8_type cu)
+        constexpr utf_8_to_32_out_iterator & operator=(char8_t cu)
         {
             auto & out = this->iter();
             out = detail::assign_8_to_32_insert(cu, cp_, state_, out);
@@ -1458,7 +1458,7 @@ namespace boost { namespace text {
             state_(detail::invalid_table_state)
         {}
 
-        constexpr utf_8_to_16_out_iterator & operator=(char8_type cu)
+        constexpr utf_8_to_16_out_iterator & operator=(char8_t cu)
         {
             auto & out = this->iter();
             out = detail::assign_8_to_16_insert(cu, cp_, state_, out);
@@ -2006,7 +2006,7 @@ namespace boost { namespace text {
         constexpr auto format_to_type()
         {
             if constexpr (Format == format::utf8) {
-                return char8_type{};
+                return char8_t{};
             } else if constexpr (Format == format::utf16) {
                 return char16_t{};
             } else {
@@ -2242,7 +2242,7 @@ namespace boost { namespace text {
             */
                 // clang-format on
 
-                char8_type curr_c = char8_type(cp);
+                char8_t curr_c = char8_t(cp);
 
                 auto error = [&]() {
                     return ErrorHandler{}("Ill-formed UTF-8.");
@@ -2483,19 +2483,19 @@ namespace boost { namespace text {
         {
             if constexpr (ToFormat == format::utf8) {
                 if (cp < 0x80) {
-                    *out++ = static_cast<char8_type>(cp);
+                    *out++ = static_cast<char8_t>(cp);
                 } else if (cp < 0x800) {
-                    *out++ = static_cast<char8_type>(0xC0 + (cp >> 6));
-                    *out++ = static_cast<char8_type>(0x80 + (cp & 0x3f));
+                    *out++ = static_cast<char8_t>(0xC0 + (cp >> 6));
+                    *out++ = static_cast<char8_t>(0x80 + (cp & 0x3f));
                 } else if (cp < 0x10000) {
-                    *out++ = static_cast<char8_type>(0xe0 + (cp >> 12));
-                    *out++ = static_cast<char8_type>(0x80 + ((cp >> 6) & 0x3f));
-                    *out++ = static_cast<char8_type>(0x80 + (cp & 0x3f));
+                    *out++ = static_cast<char8_t>(0xe0 + (cp >> 12));
+                    *out++ = static_cast<char8_t>(0x80 + ((cp >> 6) & 0x3f));
+                    *out++ = static_cast<char8_t>(0x80 + (cp & 0x3f));
                 } else {
-                    *out++ = static_cast<char8_type>(0xf0 + (cp >> 18));
-                    *out++ = static_cast<char8_type>(0x80 + ((cp >> 12) & 0x3f));
-                    *out++ = static_cast<char8_type>(0x80 + ((cp >> 6) & 0x3f));
-                    *out++ = static_cast<char8_type>(0x80 + (cp & 0x3f));
+                    *out++ = static_cast<char8_t>(0xf0 + (cp >> 18));
+                    *out++ = static_cast<char8_t>(0x80 + ((cp >> 12) & 0x3f));
+                    *out++ = static_cast<char8_t>(0x80 + ((cp >> 6) & 0x3f));
+                    *out++ = static_cast<char8_t>(0x80 + (cp & 0x3f));
                 }
             } else if constexpr (ToFormat == format::utf16) {
                 if (cp < 0x10000) {
