@@ -458,7 +458,6 @@ namespace boost { namespace text {
             lhs.swap(rhs);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         template<typename R>
@@ -473,7 +472,6 @@ namespace boost { namespace text {
 
         friend unencoded_rope_view;
 
-#endif
     };
 
 
@@ -666,7 +664,6 @@ namespace boost { namespace text {
 
 #include <boost/text/unencoded_rope_view.hpp>
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace boost { namespace text {
 
@@ -764,7 +761,6 @@ namespace boost { namespace text {
 
 }}
 
-#endif
 
 namespace boost { namespace text {
 
@@ -834,7 +830,6 @@ namespace boost { namespace text {
     }
 }}
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace std {
     template<typename Char, typename String>
@@ -849,6 +844,5 @@ namespace std {
     };
 }
 
-#endif
 
 #endif

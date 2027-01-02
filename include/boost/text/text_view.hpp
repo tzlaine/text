@@ -170,7 +170,6 @@ namespace boost { namespace text {
             lhs.swap(rhs);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         static iterator
@@ -188,7 +187,6 @@ namespace boost { namespace text {
         iterator first_;
         iterator last_;
 
-#endif
     };
 
     /** Returns a collation sort key for `str`, using the given collation
@@ -239,7 +237,6 @@ namespace boost { namespace text {
 
 }}
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace std {
     template<boost::text::nf Normalization, typename Char>
@@ -254,7 +251,6 @@ namespace std {
     };
 }
 
-#endif
 
 
 namespace std::ranges {

@@ -509,18 +509,6 @@ namespace boost { namespace text {
 
 #endif
 
-#if defined(BOOST_TEXT_DOXYGEN)
-
-    /** A view adaptor that produces a UTF-8 view of the given view. */
-    constexpr detail::unspecified as_utf8;
-
-    /** A view adaptor that produces a UTF-16 view of the given view. */
-    constexpr detail::unspecified as_utf16;
-
-    /** A view adaptor that produces a UTF-32 view of the given view. */
-    constexpr detail::unspecified as_utf32;
-
-#endif
 
     namespace detail {
         template<class R, template<class> class View>

@@ -317,7 +317,6 @@ namespace boost { namespace text {
             lhs.swap(rhs);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         enum class which{r, tv};
@@ -362,7 +361,6 @@ namespace boost { namespace text {
         friend basic_rope_view<nf::d, Char, String>;
         friend basic_rope_view<nf::kd, Char, String>;
         friend basic_rope_view<nf::fcc, Char, String>;
-#endif
     };
 
 }}
@@ -378,7 +376,6 @@ namespace boost { namespace text {
 
 }}
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace std {
     template<typename Char, typename String>
@@ -394,7 +391,6 @@ namespace std {
     };
 }
 
-#endif
 
 
 namespace std::ranges {

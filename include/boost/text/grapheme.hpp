@@ -157,7 +157,6 @@ namespace boost { namespace text {
         {}
     };
 
-#if defined(__cpp_deduction_guides)
     template<class I>
     grapheme_ref(I, I) -> grapheme_ref<I>;
 
@@ -166,7 +165,6 @@ namespace boost { namespace text {
 
 #if !defined(_MSC_VER)
     grapheme_ref(grapheme) -> grapheme_ref<grapheme::const_iterator>;
-#endif
 #endif
 
     /** Returns the number of bytes g refers to. */

@@ -17,7 +17,6 @@
 
 #include <vector>
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 #ifndef BOOST_TEXT_COLLATE_INSTRUMENTATION
 #define BOOST_TEXT_COLLATE_INSTRUMENTATION 0
@@ -31,7 +30,6 @@
 #include <iostream>
 #endif
 
-#endif
 
 
 namespace boost { namespace text {
@@ -1871,7 +1869,6 @@ namespace boost { namespace text { namespace detail {
 
 }}}
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace std {
     template<>
@@ -1890,6 +1887,5 @@ namespace std {
     };
 }
 
-#endif
 
 #endif

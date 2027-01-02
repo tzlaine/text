@@ -23,7 +23,6 @@
 #include <climits>
 
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 #ifdef BOOST_TEXT_TESTING
 #define BOOST_TEXT_CHECK_TEXT_NORMALIZATION()                                  \
@@ -36,7 +35,6 @@
 #define BOOST_TEXT_CHECK_TEXT_NORMALIZATION()
 #endif
 
-#endif
 
 namespace boost { namespace text {
 
@@ -527,7 +525,7 @@ namespace boost { namespace text {
             }
             return os;
         }
-#if defined(BOOST_TEXT_DOXYGEN) || defined(_MSC_VER)
+#if defined(_MSC_VER)
         /** Stream inserter; performs formatted output, in UTF-16 encoding.
             Defined on Windows only. */
         friend std::wostream &
@@ -660,7 +658,6 @@ namespace boost { namespace text {
 
         friend void swap(basic_text & lhs, basic_text & rhs) { lhs.swap(rhs); }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         static iterator
@@ -762,7 +759,6 @@ namespace boost { namespace text {
 
         string str_;
 
-#endif // Doxygen
     };
 
     /** Returns a collation sort key for `str`, using the given collation
@@ -824,7 +820,6 @@ namespace boost { namespace text {
         }
     }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     template<nf Normalization, typename Char, typename String>
     requires(utf8_code_unit<Char> || utf16_code_unit<Char>) &&
@@ -911,7 +906,6 @@ namespace boost { namespace text {
             first, last, buf.data(), out, insertion_not_normalized);
     }
 
-#endif // Doxygen
 
 
     /** Creates a new `basic_text` object that is the concatenation of `t` and
@@ -944,7 +938,6 @@ namespace boost { namespace text {
 
 }}
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace std {
     template<boost::text::nf Normalization, typename Char, typename String>
@@ -960,6 +953,5 @@ namespace std {
     };
 }
 
-#endif
 
 #endif

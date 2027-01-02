@@ -18,13 +18,11 @@
 #include <vector>
 
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 #ifndef BOOST_TEXT_COLLATION_SEARCH_INSTRUMENTATION
 #define BOOST_TEXT_COLLATION_SEARCH_INSTRUMENTATION 0
 #endif
 
-#endif
 
 namespace boost { namespace text {
 
@@ -194,7 +192,6 @@ namespace boost { namespace text {
 }}
 
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 // Le sigh.
 namespace std {
@@ -210,7 +207,6 @@ namespace std {
     };
 }
 
-#endif
 
 namespace boost { namespace text {
 
@@ -1086,7 +1082,6 @@ namespace boost { namespace text {
                 });
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         using ces_t = container::small_vector<detail::collation_element, 256>;
         using ces_iter = ces_t::iterator;
@@ -1148,7 +1143,6 @@ namespace boost { namespace text {
         std::vector<std::ptrdiff_t> suffixes_;
         ces_t pattern_ces_;
         BreakFunc break_fn_;
-#endif
     };
 
 }}

@@ -29,10 +29,8 @@ namespace boost { namespace text {
         immutable.  In order to "mutate" one, use the single-element overload
         of `replace()`. */
     template<typename T, typename Segment>
-    // clang-format off
         requires std::is_same_v<T, std::ranges::range_value_t<Segment>>
     struct segmented_vector
-        // clang-format on
         : boost::stl_interfaces::sequence_container_interface<
               segmented_vector<T, Segment>,
               boost::stl_interfaces::element_layout::discontiguous>
@@ -335,7 +333,6 @@ namespace boost { namespace text {
             lhs.swap(rhs);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         enum allocation_note_t { would_allocate, would_not_allocate };
@@ -394,10 +391,8 @@ namespace boost { namespace text {
 
         friend struct detail::const_vector_iterator<T, Segment>;
 
-#endif
     };
 
-#if defined(__cpp_deduction_guides)
     template<typename T>
     segmented_vector(std::size_t, T) -> segmented_vector<T>;
 
@@ -406,7 +401,6 @@ namespace boost { namespace text {
 
     template<typename T>
     segmented_vector(std::initializer_list<T>) -> segmented_vector<T>;
-#endif
 
 }}
 

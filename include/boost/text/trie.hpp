@@ -437,7 +437,6 @@ namespace boost { namespace text {
         bool empty() const { return size_ == 0; }
         size_type size() const { return size_; }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 #define BOOST_TRIE_C_STR_OVERLOAD(rtype, func)                                 \
     template<typename Char, std::size_t N>                                     \
@@ -459,7 +458,6 @@ namespace boost { namespace text {
         return func(detail::char_range<Char const>{chars, chars + N - 1});     \
     }
 
-#endif
 
         /** Returns true if `key` is found in *this. */
         template<typename KeyRange>
@@ -471,9 +469,7 @@ namespace boost { namespace text {
             return first == last && match.match;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_C_STR_OVERLOAD_QUALS(bool, contains, const)
-#endif
 
         /** Returns the longest subsequence of `[first, last)` found in *this,
             whether or not it is a match. */
@@ -491,9 +487,7 @@ namespace boost { namespace text {
             return longest_subsequence(std::ranges::begin(key), std::ranges::end(key));
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_C_STR_OVERLOAD_QUALS(match_result, longest_subsequence, const)
-#endif
 
         /** Returns the longest matching subsequence of `[first, last)` found
             in *this. */
@@ -511,9 +505,7 @@ namespace boost { namespace text {
             return longest_match(std::ranges::begin(key), std::ranges::end(key));
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_C_STR_OVERLOAD_QUALS(match_result, longest_match, const)
-#endif
 
         /** Returns the result of extending `prev` by one element, `e`. */
         template<typename KeyElementT>
@@ -579,10 +571,8 @@ namespace boost { namespace text {
             return *to_node_ptr(match.node)->value();
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_C_STR_OVERLOAD_QUALS(
             optional_ref<value_type const>, operator[], const)
-#endif
 
         /** Returns an optional reference to the const value associated with
             `match` in *this (if any). */
@@ -612,9 +602,7 @@ namespace boost { namespace text {
             return *const_cast<node_t *>(to_node_ptr(match.node))->value();
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_C_STR_OVERLOAD(optional_ref<value_type>, operator[])
-#endif
 
         /** Returns an optional reference to the value associated with `match`
             in *this (if any). */
@@ -773,9 +761,7 @@ namespace boost { namespace text {
             return true;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_C_STR_OVERLOAD(bool, erase)
-#endif
 
         void swap(trie & other)
         {
@@ -795,7 +781,6 @@ namespace boost { namespace text {
             return !(lhs == rhs);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         trie const * const_this() { return const_cast<trie const *>(this); }
@@ -870,7 +855,6 @@ namespace boost { namespace text {
 
         template<typename Key2, typename Value2, typename Compare2>
         friend struct trie_map;
-#endif
     };
 
     namespace detail {

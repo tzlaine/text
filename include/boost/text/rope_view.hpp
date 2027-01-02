@@ -247,7 +247,6 @@ namespace boost { namespace text {
             lhs.swap(rhs);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         using urv_iter = detail::const_rope_view_iterator<char_type, string>;
@@ -265,7 +264,6 @@ namespace boost { namespace text {
 
         unencoded_rope_view view_;
 
-#endif
     };
 
     /** Returns a collation sort key for `str`, using the given collation
@@ -392,7 +390,6 @@ namespace boost { namespace text {
 
 }}
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace std {
     template<boost::text::nf Normalization, typename Char, typename String>
@@ -408,7 +405,6 @@ namespace std {
     };
 }
 
-#endif
 
 
 namespace std::ranges {

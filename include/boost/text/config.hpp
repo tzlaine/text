@@ -32,7 +32,6 @@
 #define BOOST_TEXT_USE_ALIAS_CTAD 0
 #endif
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 // Implements separate compilation features as described in
 // http://www.boost.org/more/separate_compilation.html
@@ -66,6 +65,5 @@
 #    define BOOST_TEXT_DECL
 #endif
 
-#endif // doxygen
 
 #endif

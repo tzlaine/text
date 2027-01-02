@@ -32,11 +32,6 @@ namespace boost::text {
         case mapping functions. */
     struct next_word_break_callable
     {
-#ifdef BOOST_TEXT_DOXYGEN
-
-        template<typename CPIter, typename Sentinel>
-        CPIter operator()(CPIter it, Sentinel last) const;
-#else
 
         template<typename CPIter, typename Sentinel>
         constexpr auto operator()(CPIter it, Sentinel last) const
@@ -45,7 +40,6 @@ namespace boost::text {
             return boost::text::next_word_break(it, last);
         }
 
-#endif
     };
 
     /** An alias for `in_out_result` returned by algorithms that perform a

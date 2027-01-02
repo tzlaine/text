@@ -325,7 +325,6 @@ namespace boost { namespace text {
         const_reverse_iterator crbegin() const { return rbegin(); }
         const_reverse_iterator crend() const { return rend(); }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 #define BOOST_TRIE_MAP_C_STR_OVERLOAD(rtype, func)                             \
     template<typename Char, std::size_t N>                                     \
@@ -347,7 +346,6 @@ namespace boost { namespace text {
         return func(detail::char_range<Char const>{chars, chars + N - 1});     \
     }
 
-#endif
 
         /** Returns true if `key` is found in *this. */
         template<typename KeyRange>
@@ -356,9 +354,7 @@ namespace boost { namespace text {
             return find(key) != end();
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD_QUALS(bool, contains, const)
-#endif
 
         /** Returns the iterator pointing to the key/value pair associated
             with `key`, if `key` is found in *this.  Returns end()
@@ -377,9 +373,7 @@ namespace boost { namespace text {
             return this->end();
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD_QUALS(const_iterator, find, const)
-#endif
 
         /** Returns the iterator pointing to the first key/value pair whose
             key is not less than `key`.  Returns end() if no such key can be
@@ -390,9 +384,7 @@ namespace boost { namespace text {
             return bound_impl<true>(key);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD_QUALS(const_iterator, lower_bound, const)
-#endif
 
         /** Returns the iterator pointing to the first key/value pair whose
             key is not greater than `key`.  Returns end() if no such key can
@@ -403,9 +395,7 @@ namespace boost { namespace text {
             return bound_impl<false>(key);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD_QUALS(const_iterator, upper_bound, const)
-#endif
 
         /** Returns the `const_range(lower_bound(key), upper_bound(key))`.*/
         template<typename KeyRange>
@@ -414,9 +404,7 @@ namespace boost { namespace text {
             return {lower_bound(key), upper_bound(key)};
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD_QUALS(const_range, equal_range, const)
-#endif
 
         /** Returns the longest subsequence of `[first, last)` found in *this,
             whether or not it is a match. */
@@ -435,10 +423,8 @@ namespace boost { namespace text {
             return longest_subsequence(std::ranges::begin(key), std::ranges::end(key));
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD_QUALS(
             match_result, longest_subsequence, const)
-#endif
 
         /** Returns the longest matching subsequence of `[first, last)` found
             in *this. */
@@ -457,9 +443,7 @@ namespace boost { namespace text {
             return longest_match(std::ranges::begin(key), std::ranges::end(key));
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD_QUALS(match_result, longest_match, const)
-#endif
 
         /** Returns the result of extending `prev` by one element, `e`. */
         template<typename KeyElementT>
@@ -523,10 +507,8 @@ namespace boost { namespace text {
             return it->value;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD_QUALS(
             optional_ref<mapped_type const>, operator[], const)
-#endif
 
         /** Returns an optional reference to the const value associated with
             `match` in *this (if any). */
@@ -558,9 +540,7 @@ namespace boost { namespace text {
             return iterator(const_this()->find(key));
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD(iterator, find)
-#endif
 
         /** Returns the iterator pointing to the first key/value pair whose
             key is not less than `key`.  Returns end() if no such key can be
@@ -571,9 +551,7 @@ namespace boost { namespace text {
             return iterator(const_this()->lower_bound(key));
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD(iterator, lower_bound)
-#endif
 
         /** Returns the iterator pointing to the first key/value pair whose
             key is not greater than `key`.  Returns end() if no such key can
@@ -584,9 +562,7 @@ namespace boost { namespace text {
             return iterator(const_this()->upper_bound(key));
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD(iterator, upper_bound)
-#endif
 
         /** Returns the `const_range(lower_bound(key), upper_bound(key))`.*/
         template<typename KeyRange>
@@ -595,9 +571,7 @@ namespace boost { namespace text {
             return {lower_bound(key), upper_bound(key)};
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD(range, equal_range)
-#endif
 
         /** Returns an optional reference to the value associated with `key`
             in *this (if any). */
@@ -610,10 +584,8 @@ namespace boost { namespace text {
             return it->value;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD(
             optional_ref<mapped_type>, operator[])
-#endif
 
         /** Returns an optional reference to the value associated with `match`
             in *this (if any). */
@@ -767,9 +739,7 @@ namespace boost { namespace text {
             return true;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
         BOOST_TRIE_MAP_C_STR_OVERLOAD(bool, erase)
-#endif
 
         /** Erases the key/value pair pointed to by `it` from *this.  Returns
             an iterator to the next key/value pair in this. */
@@ -840,7 +810,6 @@ namespace boost { namespace text {
             return !(lhs == rhs);
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         trie_map const * const_this()
@@ -990,7 +959,6 @@ namespace boost { namespace text {
         size_type size_;
         key_compare comp_;
 
-#endif
     };
 
     template<typename Key, typename Compare>
@@ -1119,7 +1087,6 @@ namespace boost { namespace text {
         using base_type::operator++;
         using base_type::operator--;
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         explicit const_trie_map_iterator(state_t state) : state_(state) {}
@@ -1133,7 +1100,6 @@ namespace boost { namespace text {
         template<typename KeyT>
         friend struct const_trie_set_iterator;
 
-#endif
     };
 
     template<typename Key, typename Value>
@@ -1191,7 +1157,6 @@ namespace boost { namespace text {
         using base_type::operator++;
         using base_type::operator--;
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         explicit trie_map_iterator(
@@ -1207,7 +1172,6 @@ namespace boost { namespace text {
         template<typename KeyT, typename Compare>
         friend struct trie_set;
 
-#endif
     };
 
 }}

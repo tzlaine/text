@@ -20,7 +20,6 @@
 #include <numeric>
 #include <vector>
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 #define BOOST_TEXT_TAILORING_INSTRUMENTATION 0
 #if BOOST_TEXT_TAILORING_INSTRUMENTATION
@@ -29,7 +28,6 @@
 
 #include <filesystem>
 
-#endif
 
 
 namespace boost { namespace text {
@@ -247,7 +245,6 @@ namespace boost { namespace text {
     */
     struct collation_table
     {
-#ifndef BOOST_TEXT_DOXYGEN
 
         /** Returns a comparison object. */
         collation_compare compare(
@@ -369,15 +366,8 @@ namespace boost { namespace text {
             variable_weighting weighting,
             l2_weight_order l2_order,
             collation_table const & table);
-#endif
     };
 
-#ifdef BOOST_TEXT_DOXYGEN
-
-    bool operator==(collation_table const & lhs, collation_table const & rhs);
-    bool operator!=(collation_table const & lhs, collation_table const & rhs);
-
-#endif
 
     /** A function object suitable for use with standard algorithms that
         accept a comparison object. */
@@ -1260,7 +1250,6 @@ namespace boost { namespace text {
     }
 }}
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace std {
     template<>
@@ -1281,7 +1270,6 @@ namespace std {
     };
 }
 
-#endif
 
 namespace boost { namespace text {
 

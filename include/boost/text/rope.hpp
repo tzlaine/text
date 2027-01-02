@@ -20,7 +20,6 @@
 #include <iterator>
 
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 #ifdef BOOST_TEXT_TESTING
 #define BOOST_TEXT_CHECK_ROPE_NORMALIZATION()                                  \
@@ -33,7 +32,6 @@
 #define BOOST_TEXT_CHECK_ROPE_NORMALIZATION()
 #endif
 
-#endif
 
 namespace boost { namespace text {
 
@@ -676,7 +674,6 @@ namespace boost { namespace text {
 
         friend void swap(basic_rope & lhs, basic_rope & rhs) { lhs.swap(rhs); }
 
-#ifndef BOOST_TEXT_DOXYGEN
 
     private:
         using ur_iter = detail::const_vector_iterator<char_type, string>;
@@ -782,7 +779,6 @@ namespace boost { namespace text {
 
         friend rope_view;
 
-#endif // Doxygen
     };
 
     /** Returns a collation sort key for `str`, using the given collation
@@ -835,7 +831,6 @@ namespace boost { namespace text {
 #include <boost/text/normalize_string.hpp>
 #include <boost/text/detail/rope_iterator.hpp>
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace boost { namespace text {
 
@@ -959,7 +954,6 @@ namespace boost { namespace text {
 
 }}
 
-#endif
 
 namespace boost { namespace text {
 
@@ -1011,7 +1005,6 @@ namespace boost { namespace text {
 
 }}
 
-#ifndef BOOST_TEXT_DOXYGEN
 
 namespace std {
     template<boost::text::nf Normalization, typename Char, typename String>
@@ -1027,6 +1020,5 @@ namespace std {
     };
 }
 
-#endif
 
 #endif

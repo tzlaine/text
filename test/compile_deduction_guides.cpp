@@ -8,8 +8,6 @@
 #include <boost/text/segmented_vector.hpp>
 
 
-#if defined(__cpp_deduction_guides)
-
 using namespace boost::text;
 
 void grapheme_guides()
@@ -67,6 +65,4 @@ void segmented_vector_guides()
         static_assert(std::is_same_v<decltype(sv), segmented_vector<double>>);
     }
 }
-#endif
-
 #endif

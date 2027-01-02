@@ -73,10 +73,8 @@ namespace boost { namespace text { namespace detail {
         {}
     };
 
-#if defined(__cpp_deduction_guides)
     template<typename Func, typename... T>
     view_closure(Func, T...) -> view_closure<Func, T...>;
-#endif
 
 }}}
 

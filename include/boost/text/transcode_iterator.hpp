@@ -935,11 +935,9 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         int state_;
         char32_t cp_;
-#endif
     };
 
     /** An insert-iterator analogous to std::insert_iterator, that also
@@ -965,11 +963,9 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         int state_;
         char32_t cp_;
-#endif
     };
 
     /** An insert-iterator analogous to std::front_insert_iterator, that also
@@ -996,11 +992,9 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         int state_;
         char32_t cp_;
-#endif
     };
 
     /** An insert-iterator analogous to std::back_insert_iterator, that also
@@ -1027,11 +1021,9 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         int state_;
         char32_t cp_;
-#endif
     };
 
 
@@ -1177,10 +1169,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         char16_t prev_cu_;
-#endif
     };
 
     /** An insert-iterator analogous to std::insert_iterator, that also
@@ -1207,10 +1197,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         char16_t prev_cu_;
-#endif
     };
 
     /** An insert-iterator analogous to std::front_insert_iterator, that also
@@ -1237,10 +1225,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         char16_t prev_cu_;
-#endif
     };
 
     /** An insert-iterator analogous to std::back_insert_iterator, that also
@@ -1267,10 +1253,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         char16_t prev_cu_;
-#endif
     };
 
 
@@ -1319,10 +1303,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         char16_t prev_cu_;
-#endif
     };
 
     /** An insert-iterator analogous to std::insert_iterator, that also
@@ -1348,10 +1330,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         char16_t prev_cu_;
-#endif
     };
 
     /** An insert-iterator analogous to std::front_insert_iterator, that also
@@ -1378,10 +1358,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         char16_t prev_cu_;
-#endif
     };
 
     /** An insert-iterator analogous to std::back_insert_iterator, that also
@@ -1408,10 +1386,8 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         char16_t prev_cu_;
-#endif
     };
 
 
@@ -1466,11 +1442,9 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         int state_;
         char32_t cp_;
-#endif
     };
 
     /** An insert-iterator analogous to std::insert_iterator, that also
@@ -1496,11 +1470,9 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         int state_;
         char32_t cp_;
-#endif
     };
 
     /** An insert-iterator analogous to std::front_insert_iterator, that also
@@ -1527,11 +1499,9 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         int state_;
         char32_t cp_;
-#endif
     };
 
     /** An insert-iterator analogous to std::back_insert_iterator, that also
@@ -1558,11 +1528,9 @@ namespace boost { namespace text {
             return *this;
         }
 
-#ifndef BOOST_TEXT_DOXYGEN
     private:
         int state_;
         char32_t cp_;
-#endif
     };
 
 }}
