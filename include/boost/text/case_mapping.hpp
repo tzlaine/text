@@ -51,7 +51,7 @@ namespace boost::text {
     /** An alias for `in_out_result` returned by algorithms that perform a
         case-mapping copy. */
     template<typename Iter, typename OutIter>
-    using case_mapping_result = in_out_result<Iter, OutIter>;
+    using case_mapping_result = std::ranges::in_out_result<Iter, OutIter>;
 
     namespace detail {
         // Data and algorithm for handling Greek special-casing comes from

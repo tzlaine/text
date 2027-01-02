@@ -7,7 +7,6 @@
 #ifndef BOOST_TEXT_TRANSCODE_ALGORITHM_HPP
 #define BOOST_TEXT_TRANSCODE_ALGORITHM_HPP
 
-#include <boost/text/in_out_result.hpp>
 #include <boost/text/transcode_iterator.hpp>
 #include <algorithm>
 
@@ -64,7 +63,7 @@ namespace boost { namespace text {
     /** An alias for `in_out_result` returned by algorithms that perform a
         transcoding copy. */
     template<typename Iter, typename OutIter>
-    using transcode_result = in_out_result<Iter, OutIter>;
+    using transcode_result = std::ranges::in_out_result<Iter, OutIter>;
 
     namespace detail {
         template<typename OutIter>
@@ -581,7 +580,7 @@ namespace boost { namespace text {
 
     template<typename R, std::output_iterator<uint32_t> O>
         requires(utf16_range_like<R> || utf32_range_like<R>)
-    transcode_result<dtl::uc_result_iterator<R>, O> transcode_to_utf8(
+    transcode_result<std::ranges::borrowed_iterator_t<R>, O> transcode_to_utf8(
         R && r, O out)
     {
         if constexpr (std::is_pointer_v<std::remove_reference_t<R>>) {
@@ -612,7 +611,7 @@ namespace boost { namespace text {
 
     template<typename R, std::output_iterator<uint32_t> O>
         requires(utf8_range_like<R> || utf32_range_like<R>)
-    transcode_result<dtl::uc_result_iterator<R>, O> transcode_to_utf16(
+    transcode_result<std::ranges::borrowed_iterator_t<R>, O> transcode_to_utf16(
         R && r, O out)
     {
         if constexpr (std::is_pointer_v<std::remove_reference_t<R>>) {
@@ -643,7 +642,7 @@ namespace boost { namespace text {
 
     template<typename R, std::output_iterator<uint32_t> O>
         requires(utf8_range_like<R> || utf16_range_like<R>)
-    transcode_result<dtl::uc_result_iterator<R>, O> transcode_to_utf32(
+    transcode_result<std::ranges::borrowed_iterator_t<R>, O> transcode_to_utf32(
         R && r, O out)
     {
         if constexpr (std::is_pointer_v<std::remove_reference_t<R>>) {

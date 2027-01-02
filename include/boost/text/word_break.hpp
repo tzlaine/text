@@ -3239,7 +3239,7 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
         utf_range_like R,
         word_prop_func WordPropFunc = word_prop_callable,
         word_break_func WordBreakFunc = untailored_word_break>
-    dtl::uc_result_iterator<R> prev_word_break(
+    std::ranges::borrowed_iterator_t<R> prev_word_break(
         R && r,
         dtl::uc_range_like_iterator<R> it,
         WordPropFunc const & word_prop = WordPropFunc{},
@@ -3263,7 +3263,7 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
         word_prop_func WordPropFunc = word_prop_callable,
         word_break_func WordBreakFunc = untailored_word_break>
         requires utf_code_unit<std::ranges::range_value_t<R>>
-    dtl::uc_result_iterator<R> next_word_break(
+    std::ranges::borrowed_iterator_t<R> next_word_break(
         R && r,
         std::ranges::iterator_t<R> it,
         WordPropFunc const & word_prop = WordPropFunc{},

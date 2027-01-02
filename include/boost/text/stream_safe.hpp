@@ -8,7 +8,6 @@
 
 #include <boost/text/concepts.hpp>
 #include <boost/text/dangling.hpp>
-#include <boost/text/in_out_result.hpp>
 #include <boost/text/transcode_view.hpp>
 #include <boost/text/view_adaptor.hpp>
 #include <boost/text/detail/normalization_data.hpp>
@@ -21,7 +20,7 @@ namespace boost { namespace text {
     /** An alias for `in_out_result` returned by algorithms that perform a
         copy. */
     template<typename I, typename O>
-    using copy_result = in_out_result<I, O>;
+    using copy_result = std::ranges::in_out_result<I, O>;
 
     namespace detail {
         constexpr int stream_safe_max_nonstarters = 20;
