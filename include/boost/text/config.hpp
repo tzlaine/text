@@ -11,9 +11,7 @@
 // Included for definition of __cpp_lib_concepts.
 #include <iterator>
 
-#if 202002L <= __cplusplus && defined(__cpp_impl_coroutine) && __has_include(<coroutine>)
 #include <coroutine>
-#endif
 
 
 /** When you insert into a rope, the incoming sequence may be inserted as a
@@ -35,15 +33,6 @@
 #endif
 
 #ifndef BOOST_TEXT_DOXYGEN
-
-#if defined(__cpp_lib_ranges)
-namespace boost { namespace text { namespace detail {
-    inline constexpr auto begin = std::ranges::begin;
-    inline constexpr auto end = std::ranges::end;
-}}}
-#else
-#include <boost/text/detail/begin_end.hpp>
-#endif
 
 // Implements separate compilation features as described in
 // http://www.boost.org/more/separate_compilation.html
@@ -75,29 +64,6 @@ namespace boost { namespace text { namespace detail {
 #    endif
 #else
 #    define BOOST_TEXT_DECL
-#endif
-
-#if 0 // TODO: Disabled for now.
-//  enable automatic library variant selection
-
-#if !defined(BOOST_TEXT_SOURCE) && !defined(BOOST_ALL_NO_LIB) &&               \
-    !defined(BOOST_TEXT_NO_LIB)
-//
-// Set the name of our library, this will get undef'ed by auto_link.hpp
-// once it's done with it:
-//
-#define BOOST_LIB_NAME boost_text
-//
-// If we're importing code from a dll, then tell auto_link.hpp about it:
-//
-#if defined(BOOST_ALL_DYN_LINK) || defined(BOOST_TEXT_DYN_LINK)
-#    define BOOST_DYN_LINK
-#endif
-//
-// And include the header that does the work:
-//
-#include <boost/config/auto_link.hpp>
-#endif  // auto-linking disabled
 #endif
 
 #endif // doxygen

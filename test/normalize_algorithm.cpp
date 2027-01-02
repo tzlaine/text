@@ -19,11 +19,9 @@ using erase_from = decltype(boost::text::normalize_erase<boost::text::nf::c>(
     std::declval<T &>().begin(),
     std::declval<T &>().end()));
 
-#if BOOST_TEXT_CODE_UNIT_CONCEPT_OPTION_2
 static_assert(well_formed<erase_from, std::string>::value, "");
 #if defined(_MSC_VER)
 static_assert(well_formed<erase_from, std::wstring>::value, "");
-#endif
 #endif
 static_assert(well_formed<erase_from, std::vector<char8_t>>::value, "");
 static_assert(well_formed<erase_from, std::vector<char16_t>>::value, "");

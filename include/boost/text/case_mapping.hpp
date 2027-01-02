@@ -809,7 +809,7 @@ namespace boost::text {
         code_point_iter I,
         std::sentinel_for<I> S,
         std::weakly_incrementable O>
-        requires indirectly_copyable<I, O>
+        requires std::indirectly_copyable<I, O>
     constexpr case_mapping_result<I, O> to_lower(
         I first, S last, O out, case_language lang = case_language::other)
     {
@@ -824,7 +824,7 @@ namespace boost::text {
     }
 
     template<code_point_range R, std::weakly_incrementable O>
-        requires indirectly_copyable<std::ranges::iterator_t<R>, O>
+        requires std::indirectly_copyable<std::ranges::iterator_t<R>, O>
     constexpr case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
     to_lower(R && r, O out, case_language lang = case_language::other)
     {
@@ -867,7 +867,7 @@ namespace boost::text {
         std::sentinel_for<I> S,
         std::weakly_incrementable O,
         typename NextWordBreakFunc = next_word_break_callable>
-        requires indirectly_copyable<I, O>
+        requires std::indirectly_copyable<I, O>
     constexpr case_mapping_result<I, O> to_title(
         I first,
         S last,
@@ -899,7 +899,7 @@ namespace boost::text {
         code_point_range R,
         std::weakly_incrementable O,
         typename NextWordBreakFunc = next_word_break_callable>
-        requires indirectly_copyable<std::ranges::iterator_t<R>, O>
+        requires std::indirectly_copyable<std::ranges::iterator_t<R>, O>
     constexpr case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
     to_title(
         R && r,
@@ -929,7 +929,7 @@ namespace boost::text {
         code_point_iter I,
         std::sentinel_for<I> S,
         std::weakly_incrementable O>
-        requires indirectly_copyable<I, O>
+        requires std::indirectly_copyable<I, O>
     constexpr case_mapping_result<I, O> to_upper(
         I first, S last, O out, case_language lang = case_language::other)
     {
@@ -944,7 +944,7 @@ namespace boost::text {
     }
 
     template<code_point_range R, std::weakly_incrementable O>
-        requires indirectly_copyable<std::ranges::iterator_t<R>, O>
+        requires std::indirectly_copyable<std::ranges::iterator_t<R>, O>
     constexpr case_mapping_result<std::ranges::borrowed_iterator_t<R>, O>
     to_upper(R && r, O out, case_language lang = case_language::other)
     {
