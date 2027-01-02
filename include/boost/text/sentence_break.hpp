@@ -2893,7 +2893,7 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
         };
 
         template<typename CPRange, typename CPIter>
-        iterator_t<CPRange>
+        std::ranges::iterator_t<CPRange>
         prev_sentence_break_cp_impl(CPRange && range, CPIter it)
         {
             return detail::prev_sentence_break_impl(
@@ -2901,7 +2901,7 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
         }
 
         template<typename CPRange, typename CPIter>
-        iterator_t<CPRange>
+        std::ranges::iterator_t<CPRange>
         next_sentence_break_cp_impl(CPRange && range, CPIter it)
         {
             return detail::next_sentence_break_impl(
@@ -2937,12 +2937,12 @@ constexpr std::array<std::array<bool, 15>, 15> sentence_breaks = {{
         }
 
         template<typename CPRange, typename CPIter>
-        utf_view<format::utf32, iterator_t<CPRange>>
+        utf_view<format::utf32, std::ranges::iterator_t<CPRange>>
         sentence_cr_impl(CPRange && range, CPIter it)
         {
             auto first = detail::prev_sentence_break_impl(
                 std::ranges::begin(range), it, std::ranges::end(range));
-            return utf_view<format::utf32, iterator_t<CPRange>>{
+            return utf_view<format::utf32, std::ranges::iterator_t<CPRange>>{
                 first,
                 detail::next_sentence_break_impl(
                     first, std::ranges::end(range))};

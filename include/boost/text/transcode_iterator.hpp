@@ -564,8 +564,7 @@ namespace boost { namespace text {
         struct trans_ins_iter
         {
             using value_type = void;
-            using difference_type =
-                std::ptrdiff_t;
+            using difference_type = std::ptrdiff_t;
             using pointer = void;
             using reference = void;
             using iterator_category = std::output_iterator_tag;
@@ -766,10 +765,12 @@ namespace boost { namespace text {
     {
         template<std::input_iterator I>
             requires std::default_initializable<std::iter_value_t<I>> &&
-                     std::equality_comparable_with<std::iter_reference_t<I>, std::iter_value_t<I>>
+                     std::equality_comparable_with<
+                         std::iter_reference_t<I>,
+                         std::iter_value_t<I>>
         friend constexpr auto operator==(I it, null_sentinel_t)
         {
-            return *it == detail::iter_value_t<I>{};
+            return *it == std::iter_value_t<I>{};
         }
 
         template<std::input_iterator I>
@@ -2015,9 +2016,7 @@ namespace boost { namespace text {
         }
 
         template<typename I>
-        constexpr bool is_bidi =
-            std::bidirectional_iterator<I>
-            ;
+        constexpr bool is_bidi = std::bidirectional_iterator<I>;
 
         template<typename I, bool SupportReverse = is_bidi<I>>
         struct first_and_curr
@@ -2025,9 +2024,7 @@ namespace boost { namespace text {
             constexpr first_and_curr() = default;
             constexpr first_and_curr(I curr) : curr{curr} {}
             constexpr first_and_curr(const first_and_curr & other) = default;
-            template<
-                class I2
-                >
+            template<class I2>
                 requires std::convertible_to<I2, I>
             constexpr first_and_curr(const first_and_curr<I2> & other) :
                 curr{other.curr}
@@ -2042,9 +2039,7 @@ namespace boost { namespace text {
             constexpr first_and_curr(I first, I curr) : first{first}, curr{curr}
             {}
             constexpr first_and_curr(const first_and_curr & other) = default;
-            template<
-                class I2
-                >
+            template<class I2>
                 requires std::convertible_to<I2, I>
             constexpr first_and_curr(const first_and_curr<I2> & other) :
                 first{other.first}, curr{other.curr}
@@ -2061,12 +2056,13 @@ namespace boost { namespace text {
         std::input_iterator I,
         std::sentinel_for<I> S,
         transcoding_error_handler ErrorHandler>
-        requires std::convertible_to<std::iter_value_t<I>, detail::format_to_type_t<FromFormat>>
-    class utf_iterator
-        : public stl_interfaces::iterator_interface<
-              detail::bidirectional_at_most_t<I>,
-              detail::format_to_type_t<ToFormat>,
-              detail::format_to_type_t<ToFormat>>
+        requires std::convertible_to<
+            std::iter_value_t<I>,
+            detail::format_to_type_t<FromFormat>>
+    class utf_iterator : public stl_interfaces::iterator_interface<
+                             detail::bidirectional_at_most_t<I>,
+                             detail::format_to_type_t<ToFormat>,
+                             detail::format_to_type_t<ToFormat>>
     {
         static_assert(
             FromFormat == format::utf8 || FromFormat == format::utf16 ||
@@ -2076,9 +2072,7 @@ namespace boost { namespace text {
             ToFormat == format::utf32);
 
 
-        static_assert(
-            std::forward_iterator<I>
-            || noexcept(ErrorHandler{}("")));
+        static_assert(std::forward_iterator<I> || noexcept(ErrorHandler{}("")));
 
     public:
         using value_type = detail::format_to_type_t<ToFormat>;
@@ -2094,18 +2088,14 @@ namespace boost { namespace text {
         }
         constexpr utf_iterator(I it, S last)
             requires(!std::bidirectional_iterator<I>)
-            :
-            first_and_curr_{it}, last_(last)
+            : first_and_curr_{it}, last_(last)
         {
             if (curr() != last_)
                 read();
         }
 
-        template<
-            class I2,
-            class S2
-            >
-        requires std::convertible_to<I2, I> && std::convertible_to<S2, S>
+        template<class I2, class S2>
+            requires std::convertible_to<I2, I> && std::convertible_to<S2, S>
         constexpr utf_iterator(
             utf_iterator<FromFormat, ToFormat, I2, S2, ErrorHandler> const &
                 other) :
@@ -2139,9 +2129,7 @@ namespace boost { namespace text {
         {
             BOOST_ASSERT(buf_index_ != buf_last_ || curr() != last_);
             if (buf_index_ + 1 == buf_last_ && curr() != last_) {
-                if constexpr (
-                    std::forward_iterator<I>
-                ) {
+                if constexpr (std::forward_iterator<I>) {
                     std::advance(curr(), to_increment_);
                 }
                 if (curr() == last_)
@@ -2165,15 +2153,12 @@ namespace boost { namespace text {
             return *this;
         }
 
-        friend constexpr bool operator==(
-            utf_iterator
-            lhs, utf_iterator rhs)
+        friend constexpr bool operator==(utf_iterator lhs, utf_iterator rhs)
             requires std::forward_iterator<I> || requires(I i) { i == i; }
         {
-            if constexpr (
-                std::forward_iterator<I>
-            ) {
-                return lhs.curr() == rhs.curr() && lhs.buf_index_ == rhs.buf_index_;
+            if constexpr (std::forward_iterator<I>) {
+                return lhs.curr() == rhs.curr() &&
+                       lhs.buf_index_ == rhs.buf_index_;
             } else {
                 if (lhs.curr() != rhs.curr())
                     return false;
@@ -2191,9 +2176,7 @@ namespace boost { namespace text {
 
         friend constexpr bool operator==(utf_iterator lhs, S rhs)
         {
-            if constexpr (
-                std::forward_iterator<I>
-            ) {
+            if constexpr (std::forward_iterator<I>) {
                 return lhs.curr() == rhs;
             } else {
                 return lhs.curr() == rhs && lhs.buf_index_ == lhs.buf_last_;
@@ -2515,9 +2498,7 @@ namespace boost { namespace text {
         constexpr void read()
         {
             I initial;
-            if constexpr (
-                std::forward_iterator<I>
-            ) {
+            if constexpr (std::forward_iterator<I>) {
                 initial = curr();
             }
             if constexpr (noexcept(ErrorHandler{}(""))) {
@@ -2538,9 +2519,7 @@ namespace boost { namespace text {
                     throw;
                 }
             }
-            if constexpr (
-                std::forward_iterator<I>
-            ) {
+            if constexpr (std::forward_iterator<I>) {
                 curr() = initial;
             }
         }
@@ -2594,7 +2573,9 @@ namespace boost { namespace text {
             std::input_iterator I2,
             std::sentinel_for<I2> S2,
             transcoding_error_handler ErrorHandler2>
-        requires std::convertible_to<std::iter_value_t<I2>, detail::format_to_type_t<FromFormat2>>
+            requires std::convertible_to<
+                std::iter_value_t<I2>,
+                detail::format_to_type_t<FromFormat2>>
         friend class utf_iterator;
     };
 
@@ -2646,24 +2627,30 @@ namespace boost { namespace text { namespace detail {
 
     template<
         class V,
-        bool StoreFirst = !is_utf_iter<iterator_t<V>> && common_range_v<V> &&
-                          bidirectional_range_v<V>,
-        bool StoreLast = !is_utf_iter<iterator_t<V>>>
+        bool StoreFirst = !is_utf_iter<std::ranges::iterator_t<V>> &&
+                          common_range_v<V> && bidirectional_range_v<V>,
+        bool StoreLast = !is_utf_iter<std::ranges::iterator_t<V>>>
     struct first_last_storage
     {
         constexpr first_last_storage()
-            requires default_initializable_v<iterator_t<V>> &&
-            default_initializable_v<sentinel_t<V>>
+            requires default_initializable_v<std::ranges::iterator_t<V>> &&
+                     default_initializable_v<std::ranges::sentinel_t<V>>
         {}
         constexpr first_last_storage(V & base) :
             first_{std::ranges::begin(base)}, last_{std::ranges::end(base)}
         {}
 
-        constexpr auto begin(iterator_t<V> & it) const { return first_; }
-        constexpr auto end(iterator_t<V> & it) const { return last_; }
+        constexpr auto begin(std::ranges::iterator_t<V> & it) const
+        {
+            return first_;
+        }
+        constexpr auto end(std::ranges::iterator_t<V> & it) const
+        {
+            return last_;
+        }
 
-        iterator_t<V> first_;
-        sentinel_t<V> last_;
+        std::ranges::iterator_t<V> first_;
+        std::ranges::sentinel_t<V> last_;
     };
 
     template<typename I>
@@ -2676,42 +2663,56 @@ namespace boost { namespace text { namespace detail {
     struct first_last_storage<V, true, false>
     {
         constexpr first_last_storage()
-            requires default_initializable_v<iterator_t<V>>
+            requires default_initializable_v<std::ranges::iterator_t<V>>
         {}
-        constexpr first_last_storage(V & base) : first_{std::ranges::begin(base)} {}
+        constexpr first_last_storage(V & base) :
+            first_{std::ranges::begin(base)}
+        {}
 
-        constexpr auto begin(iterator_t<V> & it) const { return first_; }
-        constexpr auto end(iterator_t<V> & it) const {
-            if constexpr (
-                requires { iterator_t<V>(it.begin(), it.end(), it.end()); }
-            ) {
-                return iterator_t<V>(it.begin(), it.end(), it.end());
+        constexpr auto begin(std::ranges::iterator_t<V> & it) const
+        {
+            return first_;
+        }
+        constexpr auto end(std::ranges::iterator_t<V> & it) const
+        {
+            if constexpr (requires {
+                              std::ranges::iterator_t<V>(
+                                  it.begin(), it.end(), it.end());
+                          }) {
+                return std::ranges::iterator_t<V>(
+                    it.begin(), it.end(), it.end());
             } else {
                 return it.end();
             }
         }
 
-        iterator_t<V> first_;
+        std::ranges::iterator_t<V> first_;
     };
 
     template<class V>
     struct first_last_storage<V, false, true>
     {
         constexpr first_last_storage()
-            requires default_initializable_v<sentinel_t<V>>
+            requires default_initializable_v<std::ranges::sentinel_t<V>>
         {}
-        constexpr first_last_storage(V & base) : last_{std::ranges::end(base)} {}
+        constexpr first_last_storage(V & base) : last_{std::ranges::end(base)}
+        {}
 
-        constexpr auto begin(iterator_t<V> & it) const {
-            if constexpr (is_utf_iter<iterator_t<V>>) {
-                return iterator_t<V>(it.begin(), it.begin(), it.end());
+        constexpr auto begin(std::ranges::iterator_t<V> & it) const
+        {
+            if constexpr (is_utf_iter<std::ranges::iterator_t<V>>) {
+                return std::ranges::iterator_t<V>(
+                    it.begin(), it.begin(), it.end());
             } else {
                 return;
             }
         }
-        constexpr auto end(iterator_t<V> & it) const { return last_; }
+        constexpr auto end(std::ranges::iterator_t<V> & it) const
+        {
+            return last_;
+        }
 
-        sentinel_t<V> last_;
+        std::ranges::sentinel_t<V> last_;
     };
 
     template<class V>
@@ -2720,18 +2721,23 @@ namespace boost { namespace text { namespace detail {
         constexpr first_last_storage() = default;
         constexpr first_last_storage(V & base) {}
 
-        constexpr auto begin(iterator_t<V> & it) const {
-            if constexpr (is_utf_iter<iterator_t<V>>) {
-                return iterator_t<V>(it.begin(), it.begin(), it.end());
+        constexpr auto begin(std::ranges::iterator_t<V> & it) const
+        {
+            if constexpr (is_utf_iter<std::ranges::iterator_t<V>>) {
+                return std::ranges::iterator_t<V>(
+                    it.begin(), it.begin(), it.end());
             } else {
                 return;
             }
         }
-        constexpr auto end(iterator_t<V> & it) const {
-            if constexpr (
-                requires { iterator_t<V>(it.begin(), it.end(), it.end()); }
-            ) {
-                return iterator_t<V>(it.begin(), it.end(), it.end());
+        constexpr auto end(std::ranges::iterator_t<V> & it) const
+        {
+            if constexpr (requires {
+                              std::ranges::iterator_t<V>(
+                                  it.begin(), it.end(), it.end());
+                          }) {
+                return std::ranges::iterator_t<V>(
+                    it.begin(), it.end(), it.end());
             } else {
                 return it.end();
             }
@@ -2740,7 +2746,8 @@ namespace boost { namespace text { namespace detail {
 
 
     template<class V>
-    constexpr auto uc_view_category() {
+    constexpr auto uc_view_category()
+    {
         if constexpr (common_range_v<V> && bidirectional_range_v<V>) {
             return std::bidirectional_iterator_tag{};
         } else {

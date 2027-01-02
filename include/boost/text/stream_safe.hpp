@@ -146,7 +146,7 @@ namespace boost { namespace text {
     }
 
     template<code_point_range R, std::weakly_incrementable O>
-    requires std::indirectly_copyable<detail::iterator_t<R>, O>
+    requires std::indirectly_copyable<std::ranges::iterator_t<R>, O>
     constexpr copy_result<std::ranges::borrowed_iterator_t<R>, O>
     stream_safe_copy(R && r, O out)
     {

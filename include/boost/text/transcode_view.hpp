@@ -95,14 +95,14 @@ namespace boost { namespace text {
     template<bool Const>
     class project_view<V, F>::iterator
         : public boost::stl_interfaces::proxy_iterator_interface<
-              detail::iterator_to_tag_t<detail::iterator_t<detail::maybe_const<Const, V>>>,
-              std::invoke_result_t<decltype(F)&, detail::range_reference_t<V>>
+              detail::iterator_to_tag_t<std::ranges::iterator_t<detail::maybe_const<Const, V>>>,
+              std::invoke_result_t<decltype(F)&, std::ranges::range_reference_t<V>>
         >
     {
-        using iterator_type = detail::iterator_t<detail::maybe_const<Const, V>>;
-        using sentinel_type = detail::sentinel_t<detail::maybe_const<Const, V>>;
+        using iterator_type = std::ranges::iterator_t<detail::maybe_const<Const, V>>;
+        using sentinel_type = std::ranges::sentinel_t<detail::maybe_const<Const, V>>;
         using reference_type =
-            std::invoke_result_t<decltype(F) &, detail::range_reference_t<V>>
+            std::invoke_result_t<decltype(F) &, std::ranges::range_reference_t<V>>
             ;
         using sentinel = project_view<V, F>::sentinel<Const>;
 
@@ -149,7 +149,7 @@ namespace boost { namespace text {
     class project_view<V, F>::sentinel
     {
         using Base = detail::maybe_const<Const, V>;
-        using sentinel_type = detail::sentinel_t<Base>;
+        using sentinel_type = std::ranges::sentinel_t<Base>;
 
         sentinel_type end_ = sentinel_type();
 
@@ -158,7 +158,7 @@ namespace boost { namespace text {
         constexpr explicit sentinel(sentinel_type end) : end_(std::move(end)) {}
         constexpr sentinel(sentinel<!Const> i)
             requires Const &&
-            std::convertible_to<detail::sentinel_t<V>, detail::sentinel_t<Base>>
+            std::convertible_to<std::ranges::sentinel_t<V>, std::ranges::sentinel_t<Base>>
             : end_(std::move(i.end_))
         {}
 
@@ -172,13 +172,13 @@ namespace boost { namespace text {
 
         template<bool OtherConst>
             requires std::sized_sentinel_for<sentinel_type, std::ranges::iterator_t<detail::maybe_const<OtherConst, V>>>
-        friend constexpr detail::range_difference_t<detail::maybe_const<OtherConst, V>>
+        friend constexpr std::ranges::range_difference_t<detail::maybe_const<OtherConst, V>>
         operator-(const iterator<OtherConst> & x, const sentinel & y)
             { return x.it_ - y.end_; }
 
         template<bool OtherConst>
             requires std::sized_sentinel_for<sentinel_type, std::ranges::iterator_t<detail::maybe_const<OtherConst, V>>>
-        friend constexpr detail::range_difference_t<detail::maybe_const<OtherConst, V>>
+        friend constexpr std::ranges::range_difference_t<detail::maybe_const<OtherConst, V>>
         operator-(const sentinel & y, const iterator<OtherConst> & x)
             { return y.end_ - x.it_; }
     };
@@ -378,7 +378,7 @@ namespace boost { namespace text {
 
         constexpr auto begin()
         {
-            constexpr format from_format = detail::format_of<detail::range_value_t<V>>();
+            constexpr format from_format = detail::format_of<std::ranges::range_value_t<V>>();
             if constexpr(detail::is_charn_view<V>) {
                 return make_begin<from_format>(std::ranges::begin(base_.base()), std::ranges::end(base_.base()));
             } else {
@@ -387,7 +387,7 @@ namespace boost { namespace text {
         }
         constexpr auto begin() const
         {
-            constexpr format from_format = detail::format_of<detail::range_value_t<const V>>();
+            constexpr format from_format = detail::format_of<std::ranges::range_value_t<const V>>();
             if constexpr(detail::is_charn_view<V>) {
                 return make_begin<from_format>(std::ranges::begin(base_.base()), std::ranges::end(base_.base()));
             } else {
@@ -397,7 +397,7 @@ namespace boost { namespace text {
 
         constexpr auto end()
         {
-            constexpr format from_format = detail::format_of<detail::range_value_t<V>>();
+            constexpr format from_format = detail::format_of<std::ranges::range_value_t<V>>();
             if constexpr(detail::is_charn_view<V>) {
                 return make_end<from_format>(std::ranges::begin(base_.base()), std::ranges::end(base_.base()));
             } else {
@@ -406,7 +406,7 @@ namespace boost { namespace text {
         }
         constexpr auto end() const
         {
-            constexpr format from_format = detail::format_of<detail::range_value_t<const V>>();
+            constexpr format from_format = detail::format_of<std::ranges::range_value_t<const V>>();
             if constexpr(detail::is_charn_view<V>) {
                 return make_end<from_format>(std::ranges::begin(base_.base()), std::ranges::end(base_.base()));
             } else {
@@ -555,8 +555,8 @@ namespace boost { namespace text {
                         --unpacked.last;
                     return std::ranges::subrange(unpacked.first, unpacked.last);
                 } else if constexpr (
-                    !std::is_same_v<decltype(unpacked.first), iterator_t<R>> ||
-                    !std::is_same_v<decltype(unpacked.last), sentinel_t<R>>) {
+                    !std::is_same_v<decltype(unpacked.first), std::ranges::iterator_t<R>> ||
+                    !std::is_same_v<decltype(unpacked.last), std::ranges::sentinel_t<R>>) {
                     return unpacking_view(std::forward<R>(r));
                 } else {
                     return std::forward<R>(r);

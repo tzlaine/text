@@ -44,18 +44,18 @@ namespace boost { namespace text { namespace detail {
     concept cp_sentinel_gr_rng =
         // clang-format off
         grapheme_range<T> &&
-        !grapheme_iter<sentinel_t<T>> &&
-        requires(iterator_t<T> first, sentinel_t<T> last) {
+        !grapheme_iter<std::ranges::sentinel_t<T>> &&
+        requires(std::ranges::iterator_t<T> first, std::ranges::sentinel_t<T> last) {
         { first.base() == last } -> std::convertible_to<bool>;
         // clang-format on
     };
 
     template<typename T>
-    using gr_rng_cp_iter_t = decltype(std::declval<iterator_t<T>>().base());
+    using gr_rng_cp_iter_t = decltype(std::declval<std::ranges::iterator_t<T>>().base());
     template<typename T>
     using gr_rng_cp_sent_t = std::conditional_t<
         cp_sentinel_gr_rng<T>,
-        sentinel_t<T>,
+        std::ranges::sentinel_t<T>,
         gr_rng_cp_iter_t<T>>;
 
 
@@ -438,7 +438,7 @@ namespace boost { namespace text { namespace detail {
 
     template<typename T, typename R>
     using cp_rng_alg_ret_t =
-        cp_iter_sntl_ret_t<T, iterator_t<R>, sentinel_t<R>>;
+        cp_iter_sntl_ret_t<T, std::ranges::iterator_t<R>, std::ranges::sentinel_t<R>>;
 
     template<
         typename T,
@@ -477,10 +477,10 @@ namespace boost { namespace text { namespace detail {
     template<typename T, typename R1, typename R2>
     using cp_rngs_alg_ret_t = cp_iters_sntls_ret_t<
         T,
-        iterator_t<R1>,
-        sentinel_t<R1>,
-        iterator_t<R2>,
-        sentinel_t<R2>>;
+        std::ranges::iterator_t<R1>,
+        std::ranges::sentinel_t<R1>,
+        std::ranges::iterator_t<R2>,
+        std::ranges::sentinel_t<R2>>;
 
 
     template<int Size, typename T>

@@ -3642,7 +3642,7 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
         template<typename CPRange, typename CPIter>
         auto prev_hard_line_break_cr_impl(CPRange && range, CPIter it)
-            -> iterator_t<CPRange>
+            -> std::ranges::iterator_t<CPRange>
         {
             return detail::prev_hard_line_break_impl(
                 std::ranges::begin(range), it, std::ranges::end(range));
@@ -3650,7 +3650,7 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
         template<typename CPRange, typename CPIter>
         auto next_hard_line_break_cr_impl(CPRange && range, CPIter it)
-            -> iterator_t<CPRange>
+            -> std::ranges::iterator_t<CPRange>
         {
             return detail::next_hard_line_break_impl(
                 it, std::ranges::end(range));
@@ -3658,17 +3658,17 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
         template<typename CPRange, typename CPIter>
         auto prev_allowed_line_break_cr_impl(CPRange && range, CPIter it)
-            -> line_break_result<iterator_t<CPRange>>
+            -> line_break_result<std::ranges::iterator_t<CPRange>>
         {
-            return detail::prev_allowed_line_break_impl<iterator_t<CPRange>>(
+            return detail::prev_allowed_line_break_impl<std::ranges::iterator_t<CPRange>>(
                 std::ranges::begin(range), it, std::ranges::end(range));
         }
 
         template<typename CPRange, typename CPIter>
         auto next_allowed_line_break_cr_impl(CPRange && range, CPIter it)
-            -> line_break_result<iterator_t<CPRange>>
+            -> line_break_result<std::ranges::iterator_t<CPRange>>
         {
-            return detail::next_allowed_line_break_impl<iterator_t<CPRange>>(
+            return detail::next_allowed_line_break_impl<std::ranges::iterator_t<CPRange>>(
                 it, std::ranges::end(range));
         }
 
@@ -3688,7 +3688,7 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
         {
             if (it == std::ranges::end(range))
                 return true;
-            return detail::prev_allowed_line_break_impl<iterator_t<CPRange>>(
+            return detail::prev_allowed_line_break_impl<std::ranges::iterator_t<CPRange>>(
                 std::ranges::begin(range), it, std::ranges::end(range));
         }
 
@@ -3703,11 +3703,11 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
         template<typename CPRange, typename CPIter>
         auto line_cr_impl(CPRange && range, CPIter it)
-            -> utf_view<format::utf32, iterator_t<CPRange>>
+            -> utf_view<format::utf32, std::ranges::iterator_t<CPRange>>
         {
-            auto first = detail::prev_hard_line_break_impl<iterator_t<CPRange>>(
+            auto first = detail::prev_hard_line_break_impl<std::ranges::iterator_t<CPRange>>(
                 std::ranges::begin(range), it, std::ranges::end(range));
-            return utf_view<format::utf32, iterator_t<CPRange>>{
+            return utf_view<format::utf32, std::ranges::iterator_t<CPRange>>{
                 first,
                 detail::next_hard_line_break_impl(
                     first, std::ranges::end(range))};
@@ -3899,8 +3899,8 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
         template<typename CPRange, typename Extent, typename CPExtentFunc>
         forward_line_break_view<
-            iterator_t<CPRange>,
-            sentinel_t<CPRange>,
+            std::ranges::iterator_t<CPRange>,
+            std::ranges::sentinel_t<CPRange>,
             Extent,
             CPExtentFunc>
         lines_cr_impl(
@@ -3930,14 +3930,14 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
         template<typename CPRange, typename CPIter>
         auto allowed_line_cr_impl(CPRange && range, CPIter it)
-            -> line_break_cp_view<iterator_t<CPRange>>
+            -> line_break_cp_view<std::ranges::iterator_t<CPRange>>
         {
             auto const first =
-                detail::prev_allowed_line_break_impl<iterator_t<CPRange>>(
+                detail::prev_allowed_line_break_impl<std::ranges::iterator_t<CPRange>>(
                     std::ranges::begin(range), it, std::ranges::end(range));
-            return line_break_cp_view<iterator_t<CPRange>>{
+            return line_break_cp_view<std::ranges::iterator_t<CPRange>>{
                 first,
-                detail::next_allowed_line_break_impl<iterator_t<CPRange>>(
+                detail::next_allowed_line_break_impl<std::ranges::iterator_t<CPRange>>(
                     first.iter, std::ranges::end(range))};
         }
 
@@ -4096,7 +4096,7 @@ constexpr std::array<std::array<bool, 42>, 42> line_breaks = {{
 
         template<typename CPRange>
         auto allowed_lines_cr_impl(CPRange && range)
-            -> line_break_view<iterator_t<CPRange>, sentinel_t<CPRange>>
+            -> line_break_view<std::ranges::iterator_t<CPRange>, std::ranges::sentinel_t<CPRange>>
         {
             return {std::ranges::begin(range), std::ranges::end(range)};
         }

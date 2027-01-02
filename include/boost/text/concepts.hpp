@@ -14,7 +14,7 @@
 #include <string_view>
 
 
-namespace boost { namespace text {
+namespace boost::text {
 
     //[ concepts_concepts
 
@@ -183,29 +183,6 @@ namespace boost { namespace text {
     concept utf32_range_like = utf32_code_unit<std::iter_value_t<T>> ||
                                utf32_pointer<std::remove_reference_t<T>>;
     //]
-
-}}
-
-
-namespace boost { namespace text { namespace detail {
-
-
-    template<typename T>
-    using iterator_t = std::ranges::iterator_t<T>;
-    template<typename T>
-    using sentinel_t = std::ranges::sentinel_t<T>;
-    template<typename T>
-    using iter_value_t = std::iter_value_t<T>;
-    template<typename T>
-    using iter_reference_t = std::iter_reference_t<T>;
-    template<typename T>
-    using range_value_t = std::ranges::range_value_t<T>;
-    template<typename T>
-    using range_reference_t = std::ranges::range_reference_t<T>;
-    template<typename T>
-    using range_difference_t = std::ranges::range_difference_t<T>;
-
-
-}}}
+}
 
 #endif

@@ -249,7 +249,7 @@ namespace boost { namespace text {
         {
             template<
                 bool Const,
-                bool StoreLast = !detail::is_utf_iter<detail::iterator_t<V>>>
+                bool StoreLast = !detail::is_utf_iter<std::ranges::iterator_t<V>>>
             class iterator;
             class sentinel;
 
@@ -318,12 +318,12 @@ namespace boost { namespace text {
                 detail::uc_view_category_t<V>,
                 std::bidirectional_iterator_tag>;
 
-            detail::iterator_t<Base> it_;
-            detail::iterator_t<Base> chunk_last_;
-            // exposition-only, and only defined when detail::iterator_t<Base>
+            std::ranges::iterator_t<Base> it_;
+            std::ranges::iterator_t<Base> chunk_last_;
+            // exposition-only, and only defined when std::ranges::iterator_t<Base>
             // is not a specialization of utf_iterator.
-            // detail::iterator_t<Base> first_;
-            // detail::sentinel_t<Base> last_;
+            // std::ranges::iterator_t<Base> first_;
+            // std::ranges::sentinel_t<Base> last_;
 
             boost::container::static_vector<char32_t, 32> buf_;
             int index_ = 0;
@@ -357,7 +357,7 @@ namespace boost { namespace text {
             {
                 read_chunk_and_normalize(false);
             }
-            constexpr iterator(Base & base, detail::iterator_t<V> it)
+            constexpr iterator(Base & base, std::ranges::iterator_t<V> it)
                 requires bidi
                 : storage_base(base), it_(it), chunk_last_(it)
             {}
@@ -373,11 +373,11 @@ namespace boost { namespace text {
                 index_(i.index_)
             {}
 
-            constexpr const detail::iterator_t<Base> & base() const & noexcept
+            constexpr const std::ranges::iterator_t<Base> & base() const & noexcept
             {
                 return it_;
             }
-            constexpr detail::iterator_t<Base> base() &&
+            constexpr std::ranges::iterator_t<Base> base() &&
             {
                 return std::move(it_);
             }

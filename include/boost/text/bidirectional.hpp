@@ -3776,7 +3776,7 @@ namespace boost::text {
             auto operator()(R && r, int paragraph_embedding_level = -1) const
             {
                 return detail::bidi_subranges<
-                    bidirectional_cp_subrange<detail::iterator_t<R>>>(
+                    bidirectional_cp_subrange<std::ranges::iterator_t<R>>>(
                     std::ranges::begin(r),
                     std::ranges::end(r),
                     paragraph_embedding_level);
@@ -3815,7 +3815,7 @@ namespace boost::text {
             template<
                 code_point_range R,
                 typename Extent,
-                line_break_cp_extent_func<detail::iterator_t<R>, Extent> Func>
+                line_break_cp_extent_func<std::ranges::iterator_t<R>, Extent> Func>
                 requires std::integral<Extent> || std::floating_point<Extent>
             auto operator()(
                 R && r,
@@ -3831,7 +3831,7 @@ namespace boost::text {
                             std::move(cp_extent),
                             break_overlong_lines};
                 return detail::bidi_subranges<
-                    bidirectional_cp_subrange<detail::iterator_t<R>>>(
+                    bidirectional_cp_subrange<std::ranges::iterator_t<R>>>(
                     std::ranges::begin(r),
                     std::ranges::end(r),
                     paragraph_embedding_level,

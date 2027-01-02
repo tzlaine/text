@@ -72,7 +72,7 @@ namespace boost { namespace text {
         nf Normalization,
         utf_string String,
         code_point_iter I,
-        typename StringIter = detail::iterator_t<String>>
+        typename StringIter = std::ranges::iterator_t<String>>
     replace_result<StringIter> normalize_replace(
         String & string,
         StringIter str_first,
@@ -89,7 +89,7 @@ namespace boost { namespace text {
         nf Normalization,
         utf_string String,
         code_point_iter I,
-        typename StringIter = detail::iterator_t<String>>
+        typename StringIter = std::ranges::iterator_t<String>>
     replace_result<StringIter> normalize_insert(
         String & string,
         StringIter at,
@@ -107,7 +107,7 @@ namespace boost { namespace text {
         nf Normalization,
         utf_string String,
         code_point_range R,
-        typename StringIter = detail::iterator_t<String>>
+        typename StringIter = std::ranges::iterator_t<String>>
     replace_result<StringIter> normalize_insert(
         String & string,
         StringIter at,
@@ -128,7 +128,7 @@ namespace boost { namespace text {
     template<
         nf Normalization,
         utf_string String,
-        typename StringIter = detail::iterator_t<String>>
+        typename StringIter = std::ranges::iterator_t<String>>
     replace_result<StringIter> normalize_erase(
         String & string, StringIter str_first, StringIter str_last)
     {

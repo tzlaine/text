@@ -78,7 +78,7 @@ namespace boost::text::detail {
 
 
     template<typename CPRange, typename CPIter>
-    iterator_t<CPRange>
+    std::ranges::iterator_t<CPRange>
     prev_paragraph_break_cr_impl(CPRange && range, CPIter it)
     {
         return detail::prev_paragraph_break_impl(
@@ -86,7 +86,7 @@ namespace boost::text::detail {
     }
 
     template<typename CPRange, typename CPIter>
-    iterator_t<CPRange>
+    std::ranges::iterator_t<CPRange>
     next_paragraph_break_cr_impl(CPRange && range, CPIter it)
     {
         return detail::next_paragraph_break_impl(it, std::ranges::end(range));
@@ -120,7 +120,7 @@ namespace boost::text::detail {
     }
 
     template<typename CPRange, typename CPIter>
-    utf_view<format::utf32, iterator_t<CPRange>>
+    utf_view<format::utf32, std::ranges::iterator_t<CPRange>>
     paragraph_cr_impl(CPRange && range, CPIter it)
     {
         auto first = detail::prev_paragraph_break_impl(

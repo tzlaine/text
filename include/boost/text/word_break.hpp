@@ -2404,7 +2404,7 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
             typename T,
             typename F,
             typename R,
-            bool RIsCPRange = is_cp_iter_v<iterator_t<R>>,
+            bool RIsCPRange = is_cp_iter_v<std::ranges::iterator_t<R>>,
             bool FIsWordPropFunc = std::
                 is_same<detected_t<word_prop_func_, F>, word_property>::value>
         struct word_prop_func_ret
@@ -2963,7 +2963,7 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
             typename CPIter,
             typename WordPropFunc = word_prop_callable,
             typename WordBreakFunc = untailored_word_break>
-        constexpr iterator_t<CPRange> prev_word_break_cr_impl(
+        constexpr std::ranges::iterator_t<CPRange> prev_word_break_cr_impl(
             CPRange && range,
             CPIter it,
             WordPropFunc const & word_prop = WordPropFunc{},
@@ -2982,7 +2982,7 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
             typename CPIter,
             typename WordPropFunc = word_prop_callable,
             typename WordBreakFunc = untailored_word_break>
-        constexpr iterator_t<CPRange> next_word_break_cr_impl(
+        constexpr std::ranges::iterator_t<CPRange> next_word_break_cr_impl(
             CPRange && range,
             CPIter it,
             WordPropFunc const & word_prop = WordPropFunc{},
@@ -3089,7 +3089,7 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
             typename CPIter,
             typename WordPropFunc = word_prop_callable,
             typename WordBreakFunc = untailored_word_break>
-        constexpr utf_view<format::utf32, iterator_t<CPRange>> word_cr_impl(
+        constexpr utf_view<format::utf32, std::ranges::iterator_t<CPRange>> word_cr_impl(
             CPRange && range,
             CPIter it,
             WordPropFunc const & word_prop = WordPropFunc{},
@@ -3101,7 +3101,7 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
                 std::ranges::end(range),
                 word_prop,
                 word_break);
-            return utf_view<format::utf32, iterator_t<CPRange>>{
+            return utf_view<format::utf32, std::ranges::iterator_t<CPRange>>{
                 first,
                 detail::next_word_break_impl(
                     first, std::ranges::end(range), word_prop, word_break)};
@@ -3140,15 +3140,15 @@ constexpr std::array<std::array<bool, 20>, 20> word_breaks = {{
             WordPropFunc word_prop = WordPropFunc{},
             WordBreakFunc word_break = WordBreakFunc{})
             -> break_view<
-                iterator_t<CPRange>,
-                sentinel_t<CPRange>,
+                std::ranges::iterator_t<CPRange>,
+                std::ranges::sentinel_t<CPRange>,
                 prev_word_callable<
-                    iterator_t<CPRange>,
+                    std::ranges::iterator_t<CPRange>,
                     WordPropFunc,
                     WordBreakFunc>,
                 next_word_callable<
-                    iterator_t<CPRange>,
-                    sentinel_t<CPRange>,
+                    std::ranges::iterator_t<CPRange>,
+                    std::ranges::sentinel_t<CPRange>,
                     WordPropFunc,
                     WordBreakFunc>>
         {

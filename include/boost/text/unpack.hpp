@@ -134,7 +134,7 @@ namespace boost { namespace text {
         constexpr auto
         unpack_iterator_and_sentinel_impl(I first, S last, Repack repack)
         {
-            using value_type = detail::iter_value_t<I>;
+            using value_type = std::iter_value_t<I>;
             if constexpr (
                 std::is_same_v<value_type, char>
                 || std::is_same_v<value_type, char8_t>

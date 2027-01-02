@@ -32,10 +32,12 @@ namespace boost { namespace text { namespace detail {
         class NextFunc,
         typename CPRange>
     break_view<
-        iterator_t<CPRange>,
-        sentinel_t<CPRange>,
-        PrevFunc<iterator_t<CPRange>>,
-        NextFunc<iterator_t<CPRange>, sentinel_t<CPRange>>>
+        std::ranges::iterator_t<CPRange>,
+        std::ranges::sentinel_t<CPRange>,
+        PrevFunc<std::ranges::iterator_t<CPRange>>,
+        NextFunc<
+            std::ranges::iterator_t<CPRange>,
+            std::ranges::sentinel_t<CPRange>>>
     breaks_cr_impl(CPRange && range)
     {
         return {std::ranges::begin(range), std::ranges::end(range), {}, {}};

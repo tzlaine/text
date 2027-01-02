@@ -162,7 +162,7 @@ namespace boost { namespace text {
     grapheme_ref(I, I) -> grapheme_ref<I>;
 
     template<class R>
-    grapheme_ref(R &&) -> grapheme_ref<detail::iterator_t<R>>;
+    grapheme_ref(R &&) -> grapheme_ref<std::ranges::iterator_t<R>>;
 
 #if !defined(_MSC_VER)
     grapheme_ref(grapheme) -> grapheme_ref<grapheme::const_iterator>;
