@@ -176,99 +176,6 @@ namespace boost { namespace text { namespace detail {
 }}}
 
 namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V1
-    {
-
-#ifdef BOOST_TEXT_DOXYGEN
-
-        /** Writes sequence `[first, last)` in Unicode normalization form
-            `Normalization` to `out`.
-
-            \see https://unicode.org/notes/tn5 */
-        template<
-            nf Normalization,
-            code_point_iter I,
-            std::sentinel_for<I> S,
-            std::output_iterator<uint32_t> O>
-        O normalize(I first, S last, O out);
-
-        /** Writes sequence `r` in Unicode normalization form `Normalization` to
-            `out`.
-
-            \see https://unicode.org/notes/tn5 */
-        template<
-            nf Normalization,
-            code_point_range R,
-            std::output_iterator<uint32_t> O>
-        O normalize(R && r, O out);
-
-        /** Returns true iff the given sequence of code points is in Unicode
-            normalization form `Normalization`.
-
-            \see https://unicode.org/notes/tn5 */
-        template<nf Normalization, code_point_iter I, std::sentinel_for<I> S>
-        bool is_normalized(I first, S last);
-
-        /** Returns true iff the given sequence of code points is in Unicode
-            normalization form `Normalization`. */
-        template<nf Normalization, code_point_range R>
-        bool is_normalized(R && r);
-
-#else
-
-        template<
-            nf Normalization,
-            typename CPIter,
-            typename Sentinel,
-            typename OutIter>
-        auto normalize(CPIter first, Sentinel last, OutIter out)
-            -> detail::cp_iter_ret_t<OutIter, CPIter>
-        {
-            BOOST_TEXT_STATIC_ASSERT_NORMALIZATION();
-            detail::normalization_appender_t<
-                Normalization,
-                CPIter,
-                Sentinel,
-                OutIter>
-                appender(out);
-            return detail::norm_impl<Normalization, OutIter, CPIter, Sentinel>::
-                call(first, last, appender)
-                    .out_;
-        }
-
-        template<nf Normalization, typename CPRange, typename OutIter>
-        OutIter normalize(CPRange && r, OutIter out)
-        {
-            return v1::normalize<Normalization>(
-                std::ranges::begin(r), std::ranges::end(r), out);
-        }
-
-        template<nf Normalization, typename CPIter, typename Sentinel>
-        auto is_normalized(
-            CPIter first, Sentinel last) -> detail::cp_iter_ret_t<bool, CPIter>
-        {
-            BOOST_TEXT_STATIC_ASSERT_NORMALIZATION();
-            detail::null_appender appender;
-            return detail::norm_impl<Normalization, bool, CPIter, Sentinel>::
-                call(first, last, appender)
-                    .normalized_;
-        }
-
-        template<nf Normalization, typename CPRange>
-        bool is_normalized(CPRange && r)
-        {
-            return v1::is_normalized<Normalization>(
-                std::ranges::begin(r), std::ranges::end(r));
-        }
-
-#endif
-    }
-}}
-
-
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V2
-    {
 
         template<
             nf Normalization,
@@ -671,7 +578,7 @@ namespace boost { namespace text {
         inline constexpr dtl::normalize_impl<nfkd_view, nf::kd> as_nfkd;
         inline constexpr dtl::normalize_impl<fcc_view, nf::fcc> as_fcc;
     }
-}}
+}
 
 namespace std::ranges {
     template<boost::text::nf N, class V>

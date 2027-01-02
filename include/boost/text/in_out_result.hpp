@@ -25,7 +25,7 @@ namespace boost { namespace text {
 
 #include <ranges>
 
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
+namespace boost { namespace text {
 
     namespace dtl {
         template<typename R>
@@ -39,7 +39,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
             decltype(dtl::result_iterator(std::declval<T>()));
     }
 
-}}}
+}}
 
 
 #endif

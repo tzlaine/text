@@ -10,8 +10,10 @@
 
 #include <boost/stl_interfaces/iterator_interface.hpp>
 
+#include <ranges>
 
-namespace boost { namespace text {
+
+namespace boost::text {
 
     namespace detail {
         template<
@@ -217,28 +219,20 @@ namespace boost { namespace text {
         iterator first_;
         [[no_unique_address]] sentinel last_;
     };
-}}
 
 
-#include <ranges>
+    namespace dtl {
+        template<typename R>
+        std::ranges::iterator_t<R> iterator_for_range_like(R &&);
+        template<typename Ptr>
+            requires std::is_pointer_v<std::remove_reference_t<Ptr>>
+        Ptr iterator_for_range_like(Ptr &&);
 
-namespace boost { namespace text {
-    BOOST_TEXT_NAMESPACE_V2
-    {
-
-        namespace dtl {
-            template<typename R>
-            std::ranges::iterator_t<R> iterator_for_range_like(R &&);
-            template<typename Ptr>
-                requires std::is_pointer_v<std::remove_reference_t<Ptr>>
-            Ptr iterator_for_range_like(Ptr &&);
-
-            template<typename T>
-            using uc_range_like_iterator =
-                decltype(dtl::iterator_for_range_like(std::declval<T>()));
-        }
+        template<typename T>
+        using uc_range_like_iterator =
+            decltype(dtl::iterator_for_range_like(std::declval<T>()));
     }
-}}
+}
 
 namespace std::ranges {
     template<

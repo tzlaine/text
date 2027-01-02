@@ -52,46 +52,7 @@ namespace boost { namespace text { namespace detail {
     }
 }}}
 
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
-
-#ifdef BOOST_TEXT_DOXYGEN
-
-    /** Returns the estimated width of the graphemes within `[first, last)`,
-        using the same technique that used by `std::format()`.
-
-        \see [format.string.std] for a full description */
-    template<code_point_iter I, std::sentinel_for<I> S>
-    std::size_t estimated_width_of_graphemes(I first, S last);
-
-    /** Returns the estimated width of the graphemes within `r`, using the
-        same technique that used by `std::format()`.
-
-        \see [format.string.std] for a full description */
-    template<code_point_range R>
-    std::size_t estimated_width_of_graphemes(R && r);
-
-#endif
-
-    template<typename CPIter, typename Sentinel>
-    auto estimated_width_of_graphemes(CPIter first, Sentinel last)
-        ->detail::cp_iter_ret_t<std::size_t, CPIter>
-    {
-        return detail::estimated_width_of_graphemes_impl(first, last);
-    }
-
-    template<typename CPRange>
-    auto estimated_width_of_graphemes(CPRange && r)
-        ->decltype(detail::estimated_width_of_graphemes_impl(
-            std::ranges::begin(r), std::ranges::end(r)))
-    {
-        return detail::estimated_width_of_graphemes_impl(
-            std::ranges::begin(r), std::ranges::end(r));
-    }
-
-}}}
-
-
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
+namespace boost { namespace text {
 
     template<code_point_iter I, std::sentinel_for<I> S>
     std::size_t estimated_width_of_graphemes(I first, S last)
@@ -106,7 +67,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
             std::ranges::begin(r), std::ranges::end(r));
     }
 
-}}}
+}}
 
 
 #endif

@@ -53,14 +53,6 @@ namespace boost { namespace text {
 #endif
 }}
 
-// The inline namespaces v1 and v2 represent pre- and post-C++20.  v1 is
-// inline for standards before C++20, and v2 is inline for C++20 and later.
-// Note that this only applies to code for which a v2 namespace alternative
-// exists.  Some instances of the v1 namespace may still be inline, if there
-// is no v2 version of its contents.
-#    define BOOST_TEXT_NAMESPACE_V1 namespace v1
-#    define BOOST_TEXT_NAMESPACE_V2 inline namespace v2
-
 // Implements separate compilation features as described in
 // http://www.boost.org/more/separate_compilation.html
 

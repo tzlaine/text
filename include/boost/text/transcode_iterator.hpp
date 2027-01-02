@@ -597,172 +597,7 @@ namespace boost { namespace text {
 
 }}
 
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
-
-#if defined(BOOST_TEXT_DOXYGEN)
-
-    /** Returns the first code unit in `[r.begin(), r.end())` that is not
-        properly UTF-8 encoded, or `r.begin() + std::distance(r)` if no such
-        code unit is found. */
-    template<utf8_range R>
-        requires std::ranges::forward_range<R>
-    constexpr std::ranges::borrowed_iterator_t<R> find_invalid_encoding(R && r);
-
-    /** Returns the first code unit in `[r.begin(), r.end())` that is not
-        properly UTF-16 encoded, or `r.begin() + std::distance(r)` if no such
-        code unit is found. */
-    template<utf16_range R>
-        requires std::ranges::forward_range<R>
-    constexpr std::ranges::borrowed_iterator_t<R> find_invalid_encoding(R && r);
-
-    /** Returns true iff `r` is properly UTF-8 encoded. */
-    template<utf8_range R>
-        requires std::ranges::forward_range<R>
-    constexpr bool encoded(R && r);
-
-    /** Returns true iff `r` is properly UTF-16 encoded */
-    template<utf16_range R>
-        requires std::ranges::forward_range<R>
-    constexpr bool encoded(R && r);
-
-    /** Returns true iff `r` is empty or the initial UTF-8 code units in `r`
-        form a valid Unicode code point. */
-    template<utf8_range R>
-        requires std::ranges::forward_range<R>
-    constexpr bool starts_encoded(R && r);
-
-    /** Returns true iff `r` is empty or the initial UTF-16 code units in `r`
-        form a valid Unicode code point. */
-    template<utf16_range R>
-        requires std::ranges::forward_range<R>
-    constexpr bool starts_encoded(R && r);
-
-    /** Returns true iff `r` is empty or the final UTF-8 code units in `r`
-        form a valid Unicode code point. */
-    template<utf8_range R>
-        requires std::ranges::bidirectional_range<R> &&
-                 std::ranges::common_range<R>
-    constexpr bool ends_encoded(R && r);
-
-    /** Returns true iff `r` is empty or the final UTF-16 code units in `r`
-        form a valid Unicode code point. */
-    template<utf8_range R>
-        requires std::ranges::bidirectional_range<R> &&
-                 std::ranges::common_range<R>
-    constexpr bool ends_encoded(R && r);
-
-#endif
-
-    template<typename Iter>
-    constexpr detail::enable_utf8_cp_t<Iter>
-    find_invalid_encoding(Iter first, Iter last)
-    {
-        while (first != last) {
-            int const cp_bytes = boost::text::utf8_code_units(*first);
-            if (cp_bytes == -1 || last - first < cp_bytes)
-                return first;
-
-            if (detail::end_of_invalid_utf8(first))
-                return first;
-
-            first += cp_bytes;
-        }
-
-        return last;
-    }
-
-    template<typename Iter>
-    constexpr detail::enable_utf16_cp_t<Iter>
-    find_invalid_encoding(Iter first, Iter last)
-    {
-        while (first != last) {
-            int const cp_units = boost::text::utf16_code_units(*first);
-            if (cp_units == -1 || last - first < cp_units)
-                return first;
-
-            if (cp_units == 2 && !boost::text::low_surrogate(*(first + 1)))
-                return first;
-
-            first += cp_units;
-        }
-
-        return last;
-    }
-
-    template<typename Iter>
-    constexpr detail::enable_utf8_cp_t<Iter, bool> encoded(
-        Iter first, Iter last)
-    {
-        return v1::find_invalid_encoding(first, last) == last;
-    }
-
-    template<typename Iter>
-    constexpr detail::enable_utf16_cp_t<Iter, bool> encoded(
-        Iter first, Iter last)
-    {
-        return v1::find_invalid_encoding(first, last) == last;
-    }
-
-    template<typename Iter>
-    constexpr detail::enable_utf8_cp_t<Iter, bool>
-    starts_encoded(Iter first, Iter last)
-    {
-        if (first == last)
-            return true;
-
-        int const cp_bytes = boost::text::utf8_code_units(*first);
-        if (cp_bytes == -1 || last - first < cp_bytes)
-            return false;
-
-        return !detail::end_of_invalid_utf8(first);
-    }
-
-    template<typename Iter>
-    constexpr detail::enable_utf16_cp_t<Iter, bool>
-    starts_encoded(Iter first, Iter last)
-    {
-        if (first == last)
-            return true;
-
-        int const cp_units = boost::text::utf16_code_units(*first);
-        if (cp_units == -1 || last - first < cp_units)
-            return false;
-
-        return cp_units == 1 || boost::text::low_surrogate(*(first + 1));
-    }
-
-    template<typename Iter>
-    constexpr detail::enable_utf8_cp_t<Iter, bool>
-    ends_encoded(Iter first, Iter last)
-    {
-        if (first == last)
-            return true;
-
-        auto it = last;
-        while (first != --it && boost::text::continuation(*it))
-            ;
-
-        return v1::starts_encoded(it, last);
-    }
-
-    template<typename Iter>
-    constexpr detail::enable_utf16_cp_t<Iter, bool>
-    ends_encoded(Iter first, Iter last)
-    {
-        if (first == last)
-            return true;
-
-        auto it = last;
-        if (boost::text::low_surrogate(*--it))
-            --it;
-
-        return v1::starts_encoded(it, last);
-    }
-
-}}}
-
-
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
+namespace boost { namespace text {
 
     template<utf8_range R>
         requires std::ranges::forward_range<R>
@@ -818,16 +653,14 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         requires std::ranges::forward_range<R>
     constexpr bool encoded(R && r)
     {
-        return boost::text::v1::find_invalid_encoding(r.begin(), r.end()) ==
-               r.end();
+        return text::find_invalid_encoding(r.begin(), r.end()) == r.end();
     }
 
     template<utf16_range R>
         requires std::ranges::forward_range<R>
     constexpr bool encoded(R && r)
     {
-        return boost::text::v1::find_invalid_encoding(r.begin(), r.end()) ==
-               r.end();
+        return text::find_invalid_encoding(r.begin(), r.end()) == r.end();
     }
 
     template<utf8_range R>
@@ -900,7 +733,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         return boost::text::starts_encoded(it, last);
     }
 
-}}}
+}}
 
 
 namespace boost { namespace text {
@@ -1949,310 +1782,7 @@ namespace boost { namespace text { namespace detail {
 
 }}}
 
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
-
-#if defined(BOOST_TEXT_DOXYGEN)
-
-    /** Returns a `utf_32_to_8_out_iterator<O>` constructed from the given
-        iterator. */
-    template<std::output_iterator<char8_t> O>
-    utf_32_to_8_out_iterator<O> utf_32_to_8_out(O it);
-
-    /** Returns a `utf_8_to_32_out_iterator<O>` constructed from the given
-        iterator. */
-    template<std::output_iterator<char32_t> O>
-    utf_8_to_32_out_iterator<O> utf_8_to_32_out(O it);
-
-    /** Returns a `utf_32_to_16_out_iterator<O>` constructed from the given
-        iterator. */
-    template<std::output_iterator<char16_t> O>
-    utf_32_to_16_out_iterator<O> utf_32_to_16_out(O it);
-
-    /** Returns a `utf_16_to_32_out_iterator<O>` constructed from the given
-        iterator. */
-    template<std::output_iterator<char32_t> O>
-    utf_16_to_32_out_iterator<O> utf_16_to_32_out(O it);
-
-    /** Returns a `utf_16_to_8_out_iterator<O>` constructed from the given
-        iterator. */
-    template<std::output_iterator<char8_t> O>
-    utf_16_to_8_out_iterator<O> utf_16_to_8_out(O it);
-
-    /** Returns a `utf_8_to_16_out_iterator<O>` constructed from the given
-        iterator. */
-    template<std::output_iterator<char16_t> O>
-    utf_8_to_16_out_iterator<O> utf_8_to_16_out(O it);
-
-    /** Returns an iterator equivalent to `it` that transcodes `[first, last)`
-        to UTF-8. */
-    template<std::input_iterator I, std::sentinel_for<I> S>
-    auto utf8_iterator(I first, I it, S last);
-
-    /** Returns an iterator equivalent to `it` that transcodes `[first, last)`
-        to UTF-16. */
-    template<std::input_iterator I, std::sentinel_for<I> S>
-    auto utf16_iterator(I first, I it, S last);
-
-    /** Returns an iterator equivalent to `it` that transcodes `[first, last)`
-        to UTF-32. */
-    template<std::input_iterator I, std::sentinel_for<I> S>
-    auto utf32_iterator(I first, I it, S last);
-
-    /** Returns a inserting iterator that transcodes from UTF-8 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf8_inserter(Cont & c, typename Cont::iterator it);
-
-    /** Returns a inserting iterator that transcodes from UTF-16 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf16_inserter(Cont & c, typename Cont::iterator it);
-
-    /** Returns a inserting iterator that transcodes from UTF-32 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf32_inserter(Cont & c, typename Cont::iterator it);
-
-    /** Returns a back-inserting iterator that transcodes from UTF-8 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf8_back_inserter(Cont & c);
-
-    /** Returns a back-inserting iterator that transcodes from UTF-16 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf16_back_inserter(Cont & c);
-
-    /** Returns a back-inserting iterator that transcodes from UTF-32 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf32_back_inserter(Cont & c);
-
-    /** Returns a front-inserting iterator that transcodes from UTF-8 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf8_front_inserter(Cont & c);
-
-    /** Returns a front-inserting iterator that transcodes from UTF-16 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf16_front_inserter(Cont & c);
-
-    /** Returns a front-inserting iterator that transcodes from UTF-32 to UTF-8,
-        UTF-16, or UTF-32.  Which UTF the iterator transcodes to depends on
-        `sizeof(Cont::value_type)`: `1` implies UTF-8; `2` implies UTF-16; and
-        any other size implies UTF-32. */
-    template<typename Cont>
-    requires requires { typename Cont::value_type; } &&
-             std::is_integral_v<typename Cont::value_type>
-    auto from_utf32_front_inserter(Cont & c);
-
-#endif
-
-    template<typename Iter>
-    utf_32_to_8_out_iterator<Iter> utf_32_to_8_out(Iter it)
-    {
-        return utf_32_to_8_out_iterator<Iter>(it);
-    }
-
-    template<typename Iter>
-    utf_8_to_32_out_iterator<Iter> utf_8_to_32_out(Iter it)
-    {
-        return utf_8_to_32_out_iterator<Iter>(it);
-    }
-
-    template<typename Iter>
-    utf_32_to_16_out_iterator<Iter> utf_32_to_16_out(Iter it)
-    {
-        return utf_32_to_16_out_iterator<Iter>(it);
-    }
-
-    template<typename Iter>
-    utf_16_to_32_out_iterator<Iter> utf_16_to_32_out(Iter it)
-    {
-        return utf_16_to_32_out_iterator<Iter>(it);
-    }
-
-    template<typename Iter>
-    utf_16_to_8_out_iterator<Iter> utf_16_to_8_out(Iter it)
-    {
-        return utf_16_to_8_out_iterator<Iter>(it);
-    }
-
-    template<typename Iter>
-    utf_8_to_16_out_iterator<Iter> utf_8_to_16_out(Iter it)
-    {
-        return utf_8_to_16_out_iterator<Iter>(it);
-    }
-
-    template<typename Iter, typename Sentinel>
-    auto utf8_iterator(Iter first, Iter it, Sentinel last)
-    {
-        auto const unpacked = text::unpack_iterator_and_sentinel(first, last);
-        auto const unpacked_it =
-            text::unpack_iterator_and_sentinel(it, last).first;
-        constexpr format tag = unpacked.format_tag;
-        return detail::make_utf8_dispatch<tag>::call(
-            unpacked.first, unpacked_it, unpacked.last);
-    }
-
-    template<typename Iter, typename Sentinel>
-    auto utf16_iterator(Iter first, Iter it, Sentinel last)
-    {
-        auto const unpacked = text::unpack_iterator_and_sentinel(first, last);
-        auto const unpacked_it =
-            text::unpack_iterator_and_sentinel(it, last).first;
-        constexpr format tag = unpacked.format_tag;
-        return detail::make_utf16_dispatch<tag>::call(
-            unpacked.first, unpacked_it, unpacked.last);
-    }
-
-    template<typename Iter, typename Sentinel>
-    auto utf32_iterator(Iter first, Iter it, Sentinel last)
-    {
-        auto const unpacked = text::unpack_iterator_and_sentinel(first, last);
-        auto const unpacked_it =
-            text::unpack_iterator_and_sentinel(it, last).first;
-        constexpr format tag = unpacked.format_tag;
-        return detail::make_utf32_dispatch<tag>::call(
-            unpacked.first, unpacked_it, unpacked.last);
-    }
-
-    template<typename Cont>
-    auto from_utf8_inserter(Cont & c, typename Cont::iterator it)
-    {
-        using result_type = detail::from_utf8_dispatch_t<
-            Cont,
-            std::insert_iterator<Cont>,
-            utf_8_to_16_insert_iterator<Cont>,
-            utf_8_to_32_insert_iterator<Cont>>;
-        return result_type(c, it);
-    }
-
-    template<typename Cont>
-    auto from_utf16_inserter(Cont & c, typename Cont::iterator it)
-    {
-        using result_type = detail::from_utf16_dispatch_t<
-            Cont,
-            utf_16_to_8_insert_iterator<Cont>,
-            std::insert_iterator<Cont>,
-            utf_16_to_32_insert_iterator<Cont>>;
-        return result_type(c, it);
-    }
-
-    template<typename Cont>
-    auto from_utf32_inserter(Cont & c, typename Cont::iterator it)
-    {
-        using result_type = detail::from_utf32_dispatch_t<
-            Cont,
-            utf_32_to_8_insert_iterator<Cont>,
-            utf_32_to_16_insert_iterator<Cont>,
-            std::insert_iterator<Cont>>;
-        return result_type(c, it);
-    }
-
-    template<typename Cont>
-    auto from_utf8_back_inserter(Cont & c)
-    {
-        using result_type = detail::from_utf8_dispatch_t<
-            Cont,
-            std::back_insert_iterator<Cont>,
-            utf_8_to_16_back_insert_iterator<Cont>,
-            utf_8_to_32_back_insert_iterator<Cont>>;
-        return result_type(c);
-    }
-
-    template<typename Cont>
-    auto from_utf16_back_inserter(Cont & c)
-    {
-        using result_type = detail::from_utf16_dispatch_t<
-            Cont,
-            utf_16_to_8_back_insert_iterator<Cont>,
-            std::back_insert_iterator<Cont>,
-            utf_16_to_32_back_insert_iterator<Cont>>;
-        return result_type(c);
-    }
-
-    template<typename Cont>
-    auto from_utf32_back_inserter(Cont & c)
-    {
-        using result_type = detail::from_utf32_dispatch_t<
-            Cont,
-            utf_32_to_8_back_insert_iterator<Cont>,
-            utf_32_to_16_back_insert_iterator<Cont>,
-            std::back_insert_iterator<Cont>>;
-        return result_type(c);
-    }
-
-    template<typename Cont>
-    auto from_utf8_front_inserter(Cont & c)
-    {
-        using result_type = detail::from_utf8_dispatch_t<
-            Cont,
-            std::front_insert_iterator<Cont>,
-            utf_8_to_16_front_insert_iterator<Cont>,
-            utf_8_to_32_front_insert_iterator<Cont>>;
-        return result_type(c);
-    }
-
-    template<typename Cont>
-    auto from_utf16_front_inserter(Cont & c)
-    {
-        using result_type = detail::from_utf16_dispatch_t<
-            Cont,
-            utf_16_to_8_front_insert_iterator<Cont>,
-            std::front_insert_iterator<Cont>,
-            utf_16_to_32_front_insert_iterator<Cont>>;
-        return result_type(c);
-    }
-
-    template<typename Cont>
-    auto from_utf32_front_inserter(Cont & c)
-    {
-        using result_type = detail::from_utf32_dispatch_t<
-            Cont,
-            utf_32_to_8_front_insert_iterator<Cont>,
-            utf_32_to_16_front_insert_iterator<Cont>,
-            std::front_insert_iterator<Cont>>;
-        return result_type(c);
-    }
-
-}}}
-
-
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
+namespace boost { namespace text {
 
     template<std::output_iterator<char8_t> O>
     constexpr utf_32_to_8_out_iterator<O> utf_32_to_8_out(O it)
@@ -2293,19 +1823,34 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     template<std::input_iterator I, std::sentinel_for<I> S>
     constexpr auto utf8_iterator(I first, I it, S last)
     {
-        return v1::utf8_iterator(first, it, last);
+        auto const unpacked = text::unpack_iterator_and_sentinel(first, last);
+        auto const unpacked_it =
+            text::unpack_iterator_and_sentinel(it, last).first;
+        constexpr format tag = unpacked.format_tag;
+        return detail::make_utf8_dispatch<tag>::call(
+            unpacked.first, unpacked_it, unpacked.last);
     }
 
     template<std::input_iterator I, std::sentinel_for<I> S>
     constexpr auto utf16_iterator(I first, I it, S last)
     {
-        return v1::utf16_iterator(first, it, last);
+        auto const unpacked = text::unpack_iterator_and_sentinel(first, last);
+        auto const unpacked_it =
+            text::unpack_iterator_and_sentinel(it, last).first;
+        constexpr format tag = unpacked.format_tag;
+        return detail::make_utf16_dispatch<tag>::call(
+            unpacked.first, unpacked_it, unpacked.last);
     }
 
     template<std::input_iterator I, std::sentinel_for<I> S>
     constexpr auto utf32_iterator(I first, I it, S last)
     {
-        return v1::utf32_iterator(first, it, last);
+        auto const unpacked = text::unpack_iterator_and_sentinel(first, last);
+        auto const unpacked_it =
+            text::unpack_iterator_and_sentinel(it, last).first;
+        constexpr format tag = unpacked.format_tag;
+        return detail::make_utf32_dispatch<tag>::call(
+            unpacked.first, unpacked_it, unpacked.last);
     }
 
     template<typename Cont>
@@ -2452,7 +1997,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         }
     }
 
-}}}
+}}
 
 
 namespace boost { namespace text {

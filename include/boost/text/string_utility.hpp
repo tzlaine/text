@@ -10,42 +10,7 @@
 #include <boost/text/detail/sentinel_tag.hpp>
 
 
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
-
-#ifdef BOOST_TEXT_DOXYGEN
-
-    /** Returns a UTF-8-encoded string constructed from [first, last). */
-    template<code_point_iter I, std::sentinel_for<I> S>
-    std::string to_string(I first, S last);
-
-    /** Returns a UTF-8-encoded string constructed from range. */
-    template<code_point_range R>
-    std::string to_string(R const & r);
-
-#else
-
-    template<typename CPIter, typename Sentinel>
-    auto to_string(CPIter first, Sentinel last)
-        -> detail::cp_iter_ret_t<std::string, CPIter>
-    {
-        auto const r = boost::text::as_utf8(first, last);
-        return std::string(r.begin(), r.end());
-    }
-
-    template<typename CPRange>
-    auto to_string(CPRange const & range)
-        -> detail::cp_rng_alg_ret_t<std::string, CPRange>
-    {
-        return v1::to_string(
-            std::ranges::begin(range), std::ranges::end(range));
-    }
-
-#endif
-
-}}}
-
-
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
+namespace boost { namespace text {
 
     template<code_point_iter I, std::sentinel_for<I> S>
     std::string to_string(I first, S last)
@@ -75,7 +40,6 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
             std::ranges::begin(r), std::ranges::end(r));
     }
 
-}}}
-
+}}
 
 #endif

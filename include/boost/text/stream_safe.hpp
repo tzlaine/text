@@ -134,128 +134,7 @@ namespace boost { namespace text {
 
 }}
 
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V1 {
-
-#if defined(BOOST_TEXT_DOXYGEN)
-
-    /** Writes sequence `[first, last)` to `out`, ensuring Stream-Safe Text
-        Format.
-
-        \see https://unicode.org/reports/tr15/#Stream_Safe_Text_Format */
-    template<
-        code_point_iter I,
-        std::sentinel_for<I> S,
-        std::weakly_incrementable O>
-    requires std::indirectly_copyable<I, O>
-    constexpr copy_result<I, O> stream_safe_copy(I first, S last, O out);
-
-    /** Writes sequence `r` to `out`, ensuring Stream-Safe Text Format.
-
-        \see https://unicode.org/reports/tr15/#Stream_Safe_Text_Format */
-    template<code_point_range R, std::weakly_incrementable O>
-    requires std::indirectly_copyable<detail::iterator_t<R>, O>
-    constexpr copy_result<std::ranges::borrowed_iterator_t<R>, O>
-    stream_safe_copy(R && r, O out);
-
-    /** Copies the stream-safe portion of `[first, last)` to the beginning of
-        `[first, last)`, and returns an iterator to the end of the copied
-        range.  Note that the type returned may not be `I`, since the result
-        may be a new iterator that results from reconstituting unpacked
-        iterators out of the input.  The type returned will model
-        `code_point_iter`.
-
-        \see https://unicode.org/reports/tr15/#Stream_Safe_Text_Format */
-    template<code_point_iter I, std::sentinel_for<I> S>
-    constexpr code_point_iter auto stream_safe(I first, S last);
-
-    /** Copies the stream-safe portion of `r` to the beginning of `r`, and
-        returns an iterator to the end of the copied range.  Note that the
-        type returned may not be `I`, since the result may be a new iterator
-        that results from reconstituting unpacked iterators out of the input.
-        The type returned will model `code_point_iter`.  The result is
-        returned as a `borrowed_iterator_t` in C++20 and later.
-
-        \see https://unicode.org/reports/tr15/#Stream_Safe_Text_Format */
-    template<code_point_range R>
-    constexpr detail::unspecified stream_safe(R && r);
-
-    /** Returns true iff `[first, last)` is in stream-safe format.
-
-        \see https://unicode.org/reports/tr15/#Stream_Safe_Text_Format */
-    template<code_point_iter I, std::sentinel_for<I> S>
-    constexpr bool is_stream_safe(I first, S last);
-
-    /** Returns true iff `r` is in stream-safe format.
-
-        \see https://unicode.org/reports/tr15/#Stream_Safe_Text_Format */
-    template<code_point_range R>
-    constexpr bool is_stream_safe(R && r);
-
-    /** Returns a `stream_safe_view` of the range `[first, last)`.
-
-        \see https://unicode.org/reports/tr15/#Stream_Safe_Text_Format */
-    template<code_point_iter I, std::sentinel_for<I> S>
-    constexpr detail::unspecified as_stream_safe(I first, S last);
-
-    /** Returns a `stream_safe_view` of the range `r`.  The result is returned
-        as a `borrowed_view_t` in C++20 and later.
-
-        \see https://unicode.org/reports/tr15/#Stream_Safe_Text_Format */
-    template<code_point_range R>
-    constexpr detail::unspecified as_stream_safe(R && r);
-
-#endif
-
-    template<typename CPIter, typename Sentinel, typename OutIter>
-    constexpr auto stream_safe_copy(CPIter first, Sentinel last, OutIter out)
-        ->detail::cp_iter_ret_t<copy_result<CPIter, OutIter>, CPIter>
-    {
-        return detail::stream_safe_copy_impl(first, last, out);
-    }
-
-    template<typename CPRange, typename OutIter>
-    constexpr auto stream_safe_copy(CPRange && r, OutIter out)
-        ->decltype(boost::text::v1::stream_safe_copy(
-            std::ranges::begin(r), std::ranges::end(r), out))
-    {
-        return v1::stream_safe_copy(std::ranges::begin(r), std::ranges::end(r), out);
-    }
-
-    template<typename CPIter, typename Sentinel>
-    constexpr auto stream_safe(CPIter first, Sentinel last)
-        ->detail::cp_iter_ret_t<CPIter, CPIter>
-    {
-        return detail::stream_safe_impl(first, last);
-    }
-
-    template<typename CPRange>
-    constexpr auto stream_safe(CPRange && r)
-        ->decltype(boost::text::v1::stream_safe(
-            std::ranges::begin(r), std::ranges::end(r)))
-    {
-        return v1::stream_safe(std::ranges::begin(r), std::ranges::end(r));
-    }
-
-    template<typename CPIter, typename Sentinel>
-    constexpr auto is_stream_safe(CPIter first, Sentinel last)
-        ->detail::cp_iter_ret_t<bool, CPIter>
-    {
-        return detail::is_stream_safe_impl(first, last);
-    }
-
-    template<typename CPRange>
-    constexpr auto is_stream_safe(CPRange && r)
-        ->decltype(boost::text::v1::is_stream_safe(
-            std::ranges::begin(r), std::ranges::end(r)))
-    {
-        return boost::text::v1::is_stream_safe(
-            std::ranges::begin(r), std::ranges::end(r));
-    }
-
-}}}
-
-
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
+namespace boost { namespace text {
 
     template<
         code_point_iter I,
@@ -286,9 +165,9 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     constexpr auto stream_safe(R && r)
     {
         if constexpr (std::ranges::borrowed_range<R>) {
-            return v2::stream_safe(std::ranges::begin(r), std::ranges::end(r));
+            return text::stream_safe(std::ranges::begin(r), std::ranges::end(r));
         } else {
-            v2::stream_safe(std::ranges::begin(r), std::ranges::end(r));
+            text::stream_safe(std::ranges::begin(r), std::ranges::end(r));
             return std::ranges::dangling{};
         }
     }
@@ -478,12 +357,13 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
         concept can_stream_safe = requires { as_stream_safe(std::declval<R>()); };
     }
 
-}}}
+}}
 
 namespace std::ranges {
     template<class V>
-    inline constexpr bool enable_borrowed_range<boost::text::v2::stream_safe_view<V>> =
-        enable_borrowed_range<V>;
+    inline constexpr bool
+        enable_borrowed_range<boost::text::stream_safe_view<V>> =
+            enable_borrowed_range<V>;
 }
 
 

@@ -15,7 +15,7 @@
 #include <string_view>
 
 
-namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
+namespace boost { namespace text {
 
     //[ concepts_concepts
 
@@ -218,7 +218,7 @@ namespace boost { namespace text { BOOST_TEXT_NAMESPACE_V2 {
     concept indirectly_copyable = std::indirectly_copyable<In, Out>;
 #endif
 
-}}}
+}}
 
 
 namespace boost { namespace text { namespace detail {
